@@ -15,8 +15,8 @@
 <meta name="twitter:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone. Free download, no account needed.">
 <meta name="twitter:image" content="https://weektide.com/assets/icon-512.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C120E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FAF9F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFB" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,121 +33,121 @@
 :root {
   color-scheme: dark;
   /* ---- canvas & ink (scheme-dependent) ---- */
-  --paper: #0A0F0C;
-  --paper-2: #0C120E;
-  --ink: #EDF3EC;
-  --ink-2: #A7BDAF;
-  --ink-3: #7E9587;
-  --line: rgba(237, 243, 236, 0.11);
-  --line-2: rgba(237, 243, 236, 0.16);
-  --line-soft: rgba(237, 243, 236, 0.07);
+  --paper: #0A0E13;
+  --paper-2: #0C1218;
+  --ink: #EBF2F5;
+  --ink-2: #A5BCC6;
+  --ink-3: #7C929E;
+  --line: rgba(235, 242, 245, 0.11);
+  --line-2: rgba(235, 242, 245, 0.16);
+  --line-soft: rgba(235, 242, 245, 0.07);
   /* ---- the one signal accent: luminous leaf-green (rationed) ---- */
-  --accent: #6FDDA1;
-  --accent-2: #86E9B4;
-  --accent-ink: #052A1D;
-  --accent-soft: rgba(111, 221, 161, 0.14);
-  --accent-line: rgba(111, 221, 161, 0.34);
+  --accent: #66D3E2;
+  --accent-2: #8AE2F0;
+  --accent-ink: #04222E;
+  --accent-soft: rgba(102, 211, 226, 0.14);
+  --accent-line: rgba(102, 211, 226, 0.34);
   /* ---- calmer brand green: labels, icons, chips (NOT the accent) ---- */
-  --eyebrow: #4FC58A;
-  --grn: #2FA968;
-  --grn-deep: #17753F;
-  --grn-dark: #0B3D24;
+  --eyebrow: #4FB9CE;
+  --grn: #2C98B8;
+  --grn-deep: #105A8C;
+  --grn-dark: #0B3F63;
   /* ---- surfaces ---- */
-  --card: #10160F;
-  --card-2: #131B15;
-  --frame-bg: #0E140F;
-  --ring: rgba(237, 246, 239, 0.13);
+  --card: #0F151C;
+  --card-2: #121A22;
+  --frame-bg: #0D1319;
+  --ring: rgba(235, 244, 248, 0.13);
   /* ---- CTA ---- */
   --btn-bg: var(--accent);
   --btn-ink: var(--accent-ink);
   --btn-hover: var(--accent-2);
   /* ---- chips ---- */
-  --chip-grn-bg: rgba(47, 169, 104, 0.16);  --chip-grn-ink: #83DFA9;
+  --chip-grn-bg: rgba(44, 152, 184, 0.16);  --chip-grn-ink: #7FD4E8;
   --chip-amb-bg: rgba(232, 184, 75, 0.14);  --chip-amb-ink: #EACD84;
-  --chip-sage-bg: rgba(237, 243, 236, 0.08);--chip-sage-ink: #B9CBBE;
+  --chip-sage-bg: rgba(235, 242, 245, 0.08);--chip-sage-ink: #B4C8D1;
   /* ---- warm counterpoint ---- */
   --amber: #E8B84B;
   --amber-line: rgba(232, 184, 75, 0.45);
   --white: #FFFFFF;
-  --nav-bg: rgba(10, 15, 12, 0.72);
+  --nav-bg: rgba(9, 14, 19, 0.72);
   --focus: var(--accent);
-  --sel-bg: rgba(111, 221, 161, 0.30);
+  --sel-bg: rgba(102, 211, 226, 0.30);
   /* ---- glow (dark elevation = ring + green ambient, not black drop) ---- */
-  --glow: rgba(66, 200, 130, 0.24);
+  --glow: rgba(58, 180, 208, 0.24);
   --glow-warm: rgba(232, 184, 75, 0.10);
-  --frame-shadow: 0 40px 90px -40px rgba(3, 26, 15, 0.9);
-  --tile-shadow-hover: 0 26px 60px -34px rgba(2, 30, 17, 0.95);
-  --card-shadow: 0 24px 60px -34px rgba(2, 24, 14, 0.85);
-  --nav-shadow: 0 14px 40px -30px rgba(2, 24, 14, 0.7);
+  --frame-shadow: 0 40px 90px -40px rgba(2, 20, 30, 0.9);
+  --tile-shadow-hover: 0 26px 60px -34px rgba(1, 22, 34, 0.95);
+  --card-shadow: 0 24px 60px -34px rgba(1, 18, 28, 0.85);
+  --nav-shadow: 0 14px 40px -30px rgba(1, 18, 28, 0.7);
   --shot-shadow: 0 44px 100px -46px rgba(0, 0, 0, 0.8);
   --lb-shadow: drop-shadow(0 34px 70px rgba(0, 0, 0, 0.6));
-  --wn-shadow: 0 40px 90px -34px rgba(2, 20, 12, 0.85);
+  --wn-shadow: 0 40px 90px -34px rgba(1, 16, 25, 0.85);
   --img-shadow: none;
   /* ---- dark bands (Reef, Download, Plus card) — constant across schemes ---- */
-  --band-top: #0C3A23;
-  --band-bg: radial-gradient(120% 90% at 50% -10%, #12633F 0, transparent 60%),
-             linear-gradient(180deg, #0C3A23 0%, #0A2E1C 46%, #0A130D 100%);
-  --band-ink: #EDF6EF;
-  --band-mut: #A9C4B2;
-  --band-grn: #7FE3A8;
-  --band-line: rgba(237, 246, 239, 0.12);
-  --band-line-2: rgba(237, 246, 239, 0.18);
-  --band-sel-bg: rgba(127, 227, 168, 0.30);
-  --band-glow: rgba(94, 215, 151, 0.20);
-  --plus-bg: linear-gradient(168deg, #0E4029 0%, #082A1A 100%);
-  --on-grn: #052A1D;
+  --band-top: #0B3350;
+  --band-bg: radial-gradient(120% 90% at 50% -10%, #11577E 0, transparent 60%),
+             linear-gradient(180deg, #0B3350 0%, #092A42 46%, #0A1219 100%);
+  --band-ink: #EBF4F8;
+  --band-mut: #A7C2CE;
+  --band-grn: #7CD7EA;
+  --band-line: rgba(235, 244, 248, 0.12);
+  --band-line-2: rgba(235, 244, 248, 0.18);
+  --band-sel-bg: rgba(124, 215, 234, 0.30);
+  --band-glow: rgba(86, 200, 226, 0.20);
+  --plus-bg: linear-gradient(168deg, #0D3A5C 0%, #07243A 100%);
+  --on-grn: #04222E;
   /* ---- scrims (always dark) ---- */
-  --hint-bg: rgba(10, 16, 12, 0.7);
-  --backdrop: rgba(5, 14, 9, 0.66);
-  --scrim-mut: #CFE0D4;
-  --scrim-line: rgba(237, 246, 239, 0.24);
-  --scrim-btn: rgba(10, 16, 12, 0.55);
-  --scrim-btn-hover: rgba(10, 16, 12, 0.82);
-  --btn-shadow: 0 1px 2px rgba(3, 20, 12, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(3, 20, 12, 0.35), 0 18px 40px -16px rgba(66, 200, 130, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(3, 20, 12, 0.5);
+  --hint-bg: rgba(9, 15, 19, 0.7);
+  --backdrop: rgba(4, 11, 17, 0.66);
+  --scrim-mut: #CCDCE4;
+  --scrim-line: rgba(235, 244, 248, 0.24);
+  --scrim-btn: rgba(9, 15, 19, 0.55);
+  --scrim-btn-hover: rgba(9, 15, 19, 0.82);
+  --btn-shadow: 0 1px 2px rgba(2, 16, 25, 0.4);
+  --btn-shadow-hover: 0 2px 6px rgba(2, 16, 25, 0.35), 0 18px 40px -16px rgba(58, 180, 208, 0.45);
+  --btn-shadow-active: 0 1px 2px rgba(2, 16, 25, 0.5);
 }
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --paper: #FAF9F3;
-    --paper-2: #F4F2E8;
-    --ink: #0F1F16;
-    --ink-2: #43584C;
-    --ink-3: #5B6C61;
-    --line: rgba(15, 31, 22, 0.12);
-    --line-2: rgba(15, 31, 22, 0.18);
-    --line-soft: rgba(15, 31, 22, 0.07);
-    --accent: #17753F;
-    --accent-2: #0B3D24;
+    --paper: #F8FAFB;
+    --paper-2: #EFF3F6;
+    --ink: #0D1B24;
+    --ink-2: #40525F;
+    --ink-3: #576874;
+    --line: rgba(13, 27, 36, 0.12);
+    --line-2: rgba(13, 27, 36, 0.18);
+    --line-soft: rgba(13, 27, 36, 0.07);
+    --accent: #105A8C;
+    --accent-2: #0B3F63;
     --accent-ink: #FFFFFF;
-    --accent-soft: rgba(23, 117, 63, 0.10);
-    --accent-line: rgba(23, 117, 63, 0.30);
-    --eyebrow: #1C7A44;
+    --accent-soft: rgba(16, 90, 140, 0.10);
+    --accent-line: rgba(16, 90, 140, 0.30);
+    --eyebrow: #136B94;
     --card: #FFFFFF;
     --card-2: #FFFFFF;
     --frame-bg: #FFFFFF;
-    --ring: rgba(15, 31, 22, 0.14);
+    --ring: rgba(13, 27, 36, 0.14);
     --btn-bg: var(--accent);
     --btn-ink: #FFFFFF;
-    --btn-hover: #0B3D24;
-    --chip-grn-bg: #E3F1E8;  --chip-grn-ink: #17753F;
+    --btn-hover: #0B3F63;
+    --chip-grn-bg: #E1EFF5;  --chip-grn-ink: #105A8C;
     --chip-amb-bg: #F6ECD2;  --chip-amb-ink: #745510;
-    --chip-sage-bg: #E9F0EA; --chip-sage-ink: #3D5A48;
-    --nav-bg: rgba(250, 249, 243, 0.8);
-    --focus: #17753F;
-    --sel-bg: rgba(47, 169, 104, 0.24);
-    --glow: rgba(23, 117, 63, 0.14);
+    --chip-sage-bg: #E7EEF2; --chip-sage-ink: #3C5866;
+    --nav-bg: rgba(248, 250, 251, 0.8);
+    --focus: #105A8C;
+    --sel-bg: rgba(44, 152, 184, 0.24);
+    --glow: rgba(16, 90, 140, 0.14);
     --glow-warm: rgba(232, 184, 75, 0.16);
-    --frame-shadow: 0 3px 9px rgba(11, 61, 36, 0.10), 0 34px 74px -30px rgba(11, 61, 36, 0.34);
-    --tile-shadow-hover: 0 3px 8px rgba(11, 61, 36, 0.08), 0 26px 54px -28px rgba(11, 61, 36, 0.28);
-    --card-shadow: 0 2px 6px rgba(11, 61, 36, 0.06), 0 24px 50px -30px rgba(11, 61, 36, 0.26);
-    --nav-shadow: 0 12px 32px -26px rgba(11, 61, 36, 0.3);
-    --shot-shadow: 0 44px 100px -40px rgba(11, 61, 36, 0.4);
+    --frame-shadow: 0 3px 9px rgba(9, 48, 76, 0.10), 0 34px 74px -30px rgba(9, 48, 76, 0.34);
+    --tile-shadow-hover: 0 3px 8px rgba(9, 48, 76, 0.08), 0 26px 54px -28px rgba(9, 48, 76, 0.28);
+    --card-shadow: 0 2px 6px rgba(9, 48, 76, 0.06), 0 24px 50px -30px rgba(9, 48, 76, 0.26);
+    --nav-shadow: 0 12px 32px -26px rgba(9, 48, 76, 0.3);
+    --shot-shadow: 0 44px 100px -40px rgba(9, 48, 76, 0.4);
     --img-shadow: none;
-    --band-bg: radial-gradient(120% 90% at 50% -10%, #12633f 0, transparent 60%),
-               linear-gradient(180deg, #0C3A23 0%, #0A2E1C 55%, #072118 100%);
-    --backdrop: rgba(5, 14, 9, 0.82);
+    --band-bg: radial-gradient(120% 90% at 50% -10%, #11577e 0, transparent 60%),
+               linear-gradient(180deg, #0B3350 0%, #092A42 55%, #071D30 100%);
+    --backdrop: rgba(4, 11, 17, 0.82);
   }
 }
 
@@ -170,12 +170,12 @@ body::before {
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(70% 50% at 22% 0%, rgba(30, 110, 68, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(24, 96, 60, 0.12), transparent 62%);
+    radial-gradient(70% 50% at 22% 0%, rgba(22, 88, 124, 0.16), transparent 60%),
+    radial-gradient(60% 44% at 88% 8%, rgba(17, 77, 110, 0.12), transparent 62%);
 }
 @media (prefers-color-scheme: light) {
   body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(23, 117, 63, 0.05), transparent 60%),
+    radial-gradient(70% 50% at 20% 0%, rgba(16, 90, 140, 0.05), transparent 60%),
     radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -285,7 +285,7 @@ h1, h2, h3.row-head { text-wrap: balance; }
 .btn:hover svg { transform: translateY(2px); }
 .btn.sm { padding: 9px 19px; font-size: 14px; }
 .band .btn { background: var(--band-grn); color: var(--on-grn); }
-.band .btn:hover { background: #97ECBB; }
+.band .btn:hover { background: #8AE2F0; }
 .tlink {
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 15px; font-weight: 600; color: var(--ink);
@@ -552,7 +552,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .week .dl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3); text-transform: uppercase; text-align: center; margin-bottom: 4px; }
 .week .cell { height: 54px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); }
 .week .ev { min-height: 54px; display: flex; flex-direction: column; justify-content: center; border-radius: 8px; padding: 8px 9px; font-size: 11px; font-weight: 600; line-height: 1.2; }
-.week .ev.g { background: rgba(47,169,104,0.20); color: var(--chip-grn-ink); }
+.week .ev.g { background: rgba(44,152,184,0.20); color: var(--chip-grn-ink); }
 .week .ev.a { background: rgba(232,184,75,0.18); color: var(--chip-amb-ink); }
 .week .ev.busy { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
 .week .ev.share { background: var(--accent-soft); color: var(--accent); position: relative; }
@@ -590,7 +590,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 /* busy vignette */
 .stack { display: flex; flex-direction: column; gap: 7px; }
 .stack .blk { border-radius: 8px; padding: 8px 10px; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
-.stack .blk.g { background: rgba(47,169,104,0.18); color: var(--chip-grn-ink); }
+.stack .blk.g { background: rgba(44,152,184,0.18); color: var(--chip-grn-ink); }
 .stack .blk.busy { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
 .stack .blk .t { font-weight: 500; opacity: 0.7; }
 .lockico { width: 12px; height: 12px; }
@@ -610,9 +610,9 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 /* habits heatmap */
 .heat { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
 .heat i { aspect-ratio: 1; border-radius: 3px; background: var(--line); }
-.heat i.l1 { background: rgba(47,169,104,0.28); }
-.heat i.l2 { background: rgba(47,169,104,0.5); }
-.heat i.l3 { background: rgba(47,169,104,0.78); }
+.heat i.l1 { background: rgba(44,152,184,0.28); }
+.heat i.l2 { background: rgba(44,152,184,0.5); }
+.heat i.l3 { background: rgba(44,152,184,0.78); }
 
 /* lists reach the calendar (wide banner) */
 .reach { display: grid; grid-template-columns: minmax(120px, 0.8fr) 34px 1fr; align-items: center; gap: 6px; }
@@ -663,7 +663,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
   border: 3px solid var(--card);
   font-family: "Fraunces", Georgia, serif;
 }
-.share-av .a1 { background: linear-gradient(150deg, #2FA968, #17753F); }
+.share-av .a1 { background: linear-gradient(150deg, #2C98B8, #105A8C); }
 .share-av .a2 { background: linear-gradient(150deg, #E8B84B, #C79228); margin-left: -18px; }
 .share-av .link {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -745,7 +745,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .gfact svg { width: 22px; height: 22px; flex: none; color: var(--band-grn); }
 .gfact strong { color: var(--band-ink); font-weight: 600; }
 .grove-shot { margin: clamp(56px, 7vw, 84px) auto 0; max-width: 900px; }
-.grove-shot .frame { border-color: var(--band-line-2); background: #0A140E; box-shadow: var(--shot-shadow); }
+.grove-shot .frame { border-color: var(--band-line-2); background: #0A1218; box-shadow: var(--shot-shadow); }
 
 /* tiers with real plant badges */
 .tiers {
@@ -766,12 +766,12 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .tier-badge img { width: 62px; height: 62px; object-fit: contain; }
 .tier .name { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink); }
 /* green -> gold rarity ramp on the ring */
-.tier:nth-child(1) { --tier-ring: rgba(127,227,168,0.5); }
-.tier:nth-child(2) { --tier-ring: rgba(150,224,140,0.55); }
-.tier:nth-child(3) { --tier-ring: rgba(200,208,120,0.6); }
-.tier:nth-child(4) { --tier-ring: rgba(230,196,110,0.66); }
-.tier:nth-child(5) { --tier-ring: rgba(232,184,75,0.85); }
-.tier:nth-child(5) .tier-badge { box-shadow: 0 0 0 4px rgba(232,184,75,0.08), 0 0 30px -6px rgba(232,184,75,0.4); }
+.tier:nth-child(1) { --tier-ring: rgba(138,226,240,0.5); }
+.tier:nth-child(2) { --tier-ring: rgba(102,211,226,0.55); }
+.tier:nth-child(3) { --tier-ring: rgba(58,168,204,0.6); }
+.tier:nth-child(4) { --tier-ring: rgba(38,120,180,0.66); }
+.tier:nth-child(5) { --tier-ring: rgba(126,222,255,0.85); }
+.tier:nth-child(5) .tier-badge { box-shadow: 0 0 0 4px rgba(126,222,255,0.08), 0 0 30px -6px rgba(126,222,255,0.4); }
 .tiers-note { text-align: center; margin-top: 36px; font-size: 15px; color: var(--band-mut); }
 .tiers-note strong { color: var(--band-ink); font-weight: 600; }
 
@@ -888,7 +888,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .plan .btn { margin-top: auto; align-self: flex-start; }
 .plan.free .btn { margin-top: 28px; }
 .plan.plus .btn { background: var(--band-grn); color: var(--on-grn); margin-top: 28px; }
-.plan.plus .btn:hover { background: #97ECBB; }
+.plan.plus .btn:hover { background: #8AE2F0; }
 .plans-note { text-align: center; margin-top: 32px; font-size: 13px; color: var(--ink-3); }
 .promise {
   max-width: 620px; margin: 52px auto 0; padding: 30px 34px 28px;
@@ -1592,10 +1592,10 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <a class="btn" href="Weektide.dmg" download>Download free</a>
       </div>
       <div class="plan plus rv" style="--d:.08s">
-        <span class="trial-badge">30-day free trial</span>
+        <span class="trial-badge">1-month free trial</span>
         <span class="plan-name">Weektide Plus</span>
         <p class="price-num">US$1.99<span class="per"> / month</span></p>
-        <p class="plan-sub">Everything free for the first 30 days</p>
+        <p class="plan-sub">Everything free for the first month</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Everything in Free</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Cloud sync</strong> across your devices</span></li>
@@ -1652,7 +1652,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         </summary>
         <div class="ans">Plus adds cloud sync across your devices, sharing with
         the person you plan with, &ldquo;Show as Busy&rdquo; for tasks you keep private, task templates
-        and saved filters, and premium Reef scenes. US$1.99 a month, after a 30-day free
+        and saved filters, and premium Reef scenes. US$1.99 a month, after a 1-month free
         trial of everything.</div>
       </details>
       <details>

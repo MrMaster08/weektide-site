@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://weektide.com/building-next.html">
 <meta property="og:image" content="https://weektide.com/assets/icon-512.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C120E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FAF9F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFB" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,93 +27,93 @@
 :root {
   color-scheme: dark;
   /* ---- canvas & ink (scheme-dependent) ---- */
-  --paper: #0A0F0C;
-  --paper-2: #0C120E;
-  --ink: #EDF3EC;
-  --ink-2: #A7BDAF;
-  --ink-3: #7E9587;
-  --line: rgba(237, 243, 236, 0.11);
-  --line-2: rgba(237, 243, 236, 0.16);
-  --line-soft: rgba(237, 243, 236, 0.07);
+  --paper: #0A0E13;
+  --paper-2: #0C1218;
+  --ink: #EBF2F5;
+  --ink-2: #A5BCC6;
+  --ink-3: #7C929E;
+  --line: rgba(235, 242, 245, 0.11);
+  --line-2: rgba(235, 242, 245, 0.16);
+  --line-soft: rgba(235, 242, 245, 0.07);
   /* ---- the one signal accent: luminous leaf-green (rationed) ---- */
-  --accent: #6FDDA1;
-  --accent-2: #86E9B4;
-  --accent-ink: #052A1D;
-  --accent-soft: rgba(111, 221, 161, 0.14);
-  --accent-line: rgba(111, 221, 161, 0.34);
+  --accent: #66D3E2;
+  --accent-2: #8AE2F0;
+  --accent-ink: #04222E;
+  --accent-soft: rgba(102, 211, 226, 0.14);
+  --accent-line: rgba(102, 211, 226, 0.34);
   /* ---- calmer brand green: labels, icons, chips (NOT the accent) ---- */
-  --eyebrow: #4FC58A;
-  --grn: #2FA968;
-  --grn-deep: #17753F;
-  --grn-dark: #0B3D24;
+  --eyebrow: #4FB9CE;
+  --grn: #2C98B8;
+  --grn-deep: #105A8C;
+  --grn-dark: #0B3F63;
   /* ---- surfaces ---- */
-  --card: #10160F;
-  --card-2: #131B15;
-  --frame-bg: #0E140F;
-  --ring: rgba(237, 246, 239, 0.13);
+  --card: #0F151C;
+  --card-2: #121A22;
+  --frame-bg: #0D1319;
+  --ring: rgba(235, 244, 248, 0.13);
   /* ---- CTA ---- */
   --btn-bg: var(--accent);
   --btn-ink: var(--accent-ink);
   --btn-hover: var(--accent-2);
   /* ---- chips ---- */
-  --chip-grn-bg: rgba(47, 169, 104, 0.16);  --chip-grn-ink: #83DFA9;
+  --chip-grn-bg: rgba(44, 152, 184, 0.16);  --chip-grn-ink: #7FD4E8;
   --chip-amb-bg: rgba(232, 184, 75, 0.14);  --chip-amb-ink: #EACD84;
-  --chip-sage-bg: rgba(237, 243, 236, 0.08);--chip-sage-ink: #B9CBBE;
+  --chip-sage-bg: rgba(235, 242, 245, 0.08);--chip-sage-ink: #B4C8D1;
   /* ---- warm counterpoint ---- */
   --amber: #E8B84B;
   --amber-line: rgba(232, 184, 75, 0.45);
   --white: #FFFFFF;
-  --nav-bg: rgba(10, 15, 12, 0.72);
+  --nav-bg: rgba(9, 14, 19, 0.72);
   --focus: var(--accent);
-  --sel-bg: rgba(111, 221, 161, 0.30);
+  --sel-bg: rgba(102, 211, 226, 0.30);
   /* ---- glow (dark elevation = ring + green ambient, not black drop) ---- */
-  --glow: rgba(66, 200, 130, 0.24);
+  --glow: rgba(58, 180, 208, 0.24);
   --glow-warm: rgba(232, 184, 75, 0.10);
-  --tile-shadow-hover: 0 26px 60px -34px rgba(2, 30, 17, 0.95);
-  --card-shadow: 0 24px 60px -34px rgba(2, 24, 14, 0.85);
-  --nav-shadow: 0 14px 40px -30px rgba(2, 24, 14, 0.7);
+  --tile-shadow-hover: 0 26px 60px -34px rgba(1, 22, 34, 0.95);
+  --card-shadow: 0 24px 60px -34px rgba(1, 18, 28, 0.85);
+  --nav-shadow: 0 14px 40px -30px rgba(1, 18, 28, 0.7);
   /* ---- scrims (always dark) ---- */
-  --backdrop: rgba(5, 14, 9, 0.66);
-  --btn-shadow: 0 1px 2px rgba(3, 20, 12, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(3, 20, 12, 0.35), 0 18px 40px -16px rgba(66, 200, 130, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(3, 20, 12, 0.5);
+  --backdrop: rgba(4, 11, 17, 0.66);
+  --btn-shadow: 0 1px 2px rgba(2, 16, 25, 0.4);
+  --btn-shadow-hover: 0 2px 6px rgba(2, 16, 25, 0.35), 0 18px 40px -16px rgba(58, 180, 208, 0.45);
+  --btn-shadow-active: 0 1px 2px rgba(2, 16, 25, 0.5);
 }
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --paper: #FAF9F3;
-    --paper-2: #F4F2E8;
-    --ink: #0F1F16;
-    --ink-2: #43584C;
-    --ink-3: #5B6C61;
-    --line: rgba(15, 31, 22, 0.12);
-    --line-2: rgba(15, 31, 22, 0.18);
-    --line-soft: rgba(15, 31, 22, 0.07);
-    --accent: #17753F;
-    --accent-2: #0B3D24;
+    --paper: #F8FAFB;
+    --paper-2: #EFF3F6;
+    --ink: #0D1B24;
+    --ink-2: #40525F;
+    --ink-3: #576874;
+    --line: rgba(13, 27, 36, 0.12);
+    --line-2: rgba(13, 27, 36, 0.18);
+    --line-soft: rgba(13, 27, 36, 0.07);
+    --accent: #105A8C;
+    --accent-2: #0B3F63;
     --accent-ink: #FFFFFF;
-    --accent-soft: rgba(23, 117, 63, 0.10);
-    --accent-line: rgba(23, 117, 63, 0.30);
-    --eyebrow: #1C7A44;
+    --accent-soft: rgba(16, 90, 140, 0.10);
+    --accent-line: rgba(16, 90, 140, 0.30);
+    --eyebrow: #136B94;
     --card: #FFFFFF;
     --card-2: #FFFFFF;
     --frame-bg: #FFFFFF;
-    --ring: rgba(15, 31, 22, 0.14);
+    --ring: rgba(13, 27, 36, 0.14);
     --btn-bg: var(--accent);
     --btn-ink: #FFFFFF;
-    --btn-hover: #0B3D24;
-    --chip-grn-bg: #E3F1E8;  --chip-grn-ink: #17753F;
+    --btn-hover: #0B3F63;
+    --chip-grn-bg: #E1EFF5;  --chip-grn-ink: #105A8C;
     --chip-amb-bg: #F6ECD2;  --chip-amb-ink: #745510;
-    --chip-sage-bg: #E9F0EA; --chip-sage-ink: #3D5A48;
-    --nav-bg: rgba(250, 249, 243, 0.8);
-    --focus: #17753F;
-    --sel-bg: rgba(47, 169, 104, 0.24);
-    --glow: rgba(23, 117, 63, 0.14);
+    --chip-sage-bg: #E7EEF2; --chip-sage-ink: #3C5866;
+    --nav-bg: rgba(248, 250, 251, 0.8);
+    --focus: #105A8C;
+    --sel-bg: rgba(44, 152, 184, 0.24);
+    --glow: rgba(16, 90, 140, 0.14);
     --glow-warm: rgba(232, 184, 75, 0.16);
-    --tile-shadow-hover: 0 3px 8px rgba(11, 61, 36, 0.08), 0 26px 54px -28px rgba(11, 61, 36, 0.28);
-    --card-shadow: 0 2px 6px rgba(11, 61, 36, 0.06), 0 24px 50px -30px rgba(11, 61, 36, 0.26);
-    --nav-shadow: 0 12px 32px -26px rgba(11, 61, 36, 0.3);
-    --backdrop: rgba(5, 14, 9, 0.82);
+    --tile-shadow-hover: 0 3px 8px rgba(9, 48, 76, 0.08), 0 26px 54px -28px rgba(9, 48, 76, 0.28);
+    --card-shadow: 0 2px 6px rgba(9, 48, 76, 0.06), 0 24px 50px -30px rgba(9, 48, 76, 0.26);
+    --nav-shadow: 0 12px 32px -26px rgba(9, 48, 76, 0.3);
+    --backdrop: rgba(4, 11, 17, 0.82);
   }
 }
 
@@ -137,12 +137,12 @@ body::before {
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(70% 50% at 22% 0%, rgba(30, 110, 68, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(24, 96, 60, 0.12), transparent 62%);
+    radial-gradient(70% 50% at 22% 0%, rgba(22, 88, 124, 0.16), transparent 60%),
+    radial-gradient(60% 44% at 88% 8%, rgba(17, 77, 110, 0.12), transparent 62%);
 }
 @media (prefers-color-scheme: light) {
   body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(23, 117, 63, 0.05), transparent 60%),
+    radial-gradient(70% 50% at 20% 0%, rgba(16, 90, 140, 0.05), transparent 60%),
     radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
 }
 img { display: block; max-width: 100%; height: auto; }
