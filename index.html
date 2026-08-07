@@ -776,31 +776,6 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .tiers-note strong { color: var(--band-ink); font-weight: 600; }
 
 /* ================= Founder interlude ================= */
-.founder { padding: clamp(80px, 10vw, 130px) 0; }
-.founder-card {
-  position: relative;
-  max-width: 760px; margin: 0 auto; text-align: center;
-  border: 1px solid var(--line); border-radius: 28px; background: var(--card);
-  padding: clamp(40px, 6vw, 64px) clamp(28px, 5vw, 60px);
-  box-shadow: var(--card-shadow);
-}
-.founder-card .eyebrow { color: var(--eyebrow); }
-.founder-quote {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(24px, 3.4vw, 36px); line-height: 1.24; letter-spacing: -0.02em;
-  font-weight: 500; color: var(--ink); text-wrap: balance; margin-top: 4px;
-}
-.founder-quote .accent { color: var(--accent); font-style: italic; }
-.founder-meta { margin-top: 26px; display: inline-flex; align-items: center; gap: 12px; }
-.founder-meta .who { font-size: 13px; color: var(--ink-3); }
-.founder-link { margin-top: 22px; }
-/* hand-drawn arrow annotation */
-.founder-arrow {
-  position: absolute; right: clamp(6px, 4vw, 54px); bottom: clamp(-14px, -1vw, -6px);
-  width: 96px; height: 72px; color: var(--amber); pointer-events: none;
-}
-.founder-arrow svg { width: 100%; height: 100%; overflow: visible; }
-@media (max-width: 720px) { .founder-arrow { display: none; } }
 
 /* ================= Phones ================= */
 .phones {
@@ -1490,26 +1465,6 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
 <div class="hill bottom" aria-hidden="true">
   <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 0 L0 44 C240 84 480 84 720 48 C960 12 1200 12 1440 52 L1440 0 Z" fill="var(--band-top)"/></svg>
 </div>
-
-<!-- ============ Founder interlude ============ -->
-<section class="founder">
-  <div class="wrap">
-    <div class="founder-card rv rv-scale">
-      <span class="eyebrow">Built in the open</span>
-      <p class="founder-quote">Built by one person in Perth, in public, around one rule:
-      <span class="accent">nothing is marketed before it ships.</span></p>
-      <div class="founder-meta">
-        <span class="who">A uni timetable, a shared list, and the app that keeps both straight.</span>
-      </div>
-      <p class="founder-link"><a class="tlink" href="building-next.html">See what&rsquo;s shipped and what&rsquo;s next
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
-      </a></p>
-      <span class="founder-arrow" aria-hidden="true">
-        <svg viewBox="0 0 96 72" fill="none"><path d="M6 8 C36 6 74 14 84 40 C87 49 86 55 82 62" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M72 54 L82 63 L90 52" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/></svg>
-      </span>
-    </div>
-  </div>
-</section>
 
 <!-- ============ iPhone ============ -->
 <section id="iphone">
