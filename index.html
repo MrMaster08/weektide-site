@@ -83,7 +83,7 @@
   --lb-shadow: drop-shadow(0 34px 70px rgba(0, 0, 0, 0.6));
   --wn-shadow: 0 40px 90px -34px rgba(2, 20, 12, 0.85);
   --img-shadow: none;
-  /* ---- dark bands (Grove, Download, Plus card) — constant across schemes ---- */
+  /* ---- dark bands (Reef, Download, Plus card) — constant across schemes ---- */
   --band-top: #0C3A23;
   --band-bg: radial-gradient(120% 90% at 50% -10%, #12633F 0, transparent 60%),
              linear-gradient(180deg, #0C3A23 0%, #0A2E1C 46%, #0A130D 100%);
@@ -690,7 +690,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .hill.top svg { filter: drop-shadow(0 -14px 26px var(--band-glow)); }
 .hill.bottom { margin-top: -1px; }
 
-/* ================= Grove band ================= */
+/* ================= Reef band ================= */
 .band { background: var(--band-bg); color: var(--band-ink); position: relative; }
 .band .eyebrow { color: var(--band-grn); }
 .band .lede { color: var(--band-mut); }
@@ -1128,7 +1128,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <a class="brand" href="#"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
       <div class="nav-links">
         <a href="#features">Features</a>
-        <a href="#grove">Grove</a>
+        <a href="#grove">Reef</a>
         <a href="#pricing">Pricing</a>
         <a href="building-next.html">What&rsquo;s next</a>
         <a href="#faq">FAQ</a>
@@ -1420,18 +1420,18 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
   </div>
 </section>
 
-<!-- ============ The Grove ============ -->
+<!-- ============ The Reef ============ -->
 <div class="hill top" aria-hidden="true">
   <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100 L0 56 C240 8 480 8 720 44 C960 80 1200 84 1440 40 L1440 100 Z" fill="var(--band-top)"/></svg>
 </div>
 <section class="band" id="grove">
   <div class="wrap">
     <div class="grove-head rv">
-      <span class="eyebrow">The Grove</span>
-      <h2>Focus, planted.</h2>
-      <p class="lede">Start a focus session and a seedling begins to grow. Finish the session
-      and the plant joins your grove. Quit early and it withers.
-      <strong>The longer you focus, the bigger it grows.</strong></p>
+      <span class="eyebrow">The Reef</span>
+      <h2>Focus, grown on a reef.</h2>
+      <p class="lede">Start a focus session and a reef species begins to grow. Finish the session
+      and it joins your reef. Quit early and it bleaches.
+      <strong>The longer you focus, the grander it grows.</strong></p>
     </div>
 
     <div class="grow" id="grow" aria-hidden="true">
@@ -1443,7 +1443,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
           <img src="assets/plants/plant-sprout-5.png" alt="" data-s="3">
           <img src="assets/plants/plant-sprout-6.png" alt="" class="on" data-s="4">
         </div>
-        <p class="grow-cap">A plant grows for as long as you stay focused.</p>
+        <p class="grow-cap">It grows for as long as you stay focused.</p>
         <div class="grow-track" id="grow-track">
           <i class="on"></i><i></i><i></i><i></i><i></i>
         </div>
@@ -1453,11 +1453,11 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
     <div class="grove-facts rv">
       <p class="gfact">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.6 2.7-6.2 6.5-6.2-.2 3.8-2.9 6.2-6.5 6.2Z"/><path d="M12 13c0-3.6-2.7-6.2-6.5-6.2.2 3.8 2.9 6.2 6.5 6.2Z"/></svg>
-        <span><strong>Finish a session</strong> and the plant is yours.</span>
+        <span><strong>Finish a session</strong> and the species is yours.</span>
       </p>
       <p class="gfact">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c5.5 0 8-3.8 8-9V7"/><path d="M15 7c0-1.8 1.4-3.2 3.5-3.2C18.4 5.8 17 7.4 15 7Z"/><path d="m5 13 2.5 2.5M8 12l-2 3"/></svg>
-        <span><strong>Quit early</strong> and it withers.</span>
+        <span><strong>Quit early</strong> and it bleaches.</span>
       </p>
       <p class="gfact">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg>
@@ -1467,21 +1467,21 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
 
     <div class="grove-shot rv">
       <div class="frame">
-        <button class="shot" type="button" data-caption="A focus session in the Grove"
-          aria-label="Enlarge screenshot: a focus session in the Grove">
+        <button class="shot" type="button" data-caption="A focus session on the Reef"
+          aria-label="Enlarge screenshot: a focus session on the Reef">
           <img src="assets/mac-grove.png" width="1800" height="1125"
-            alt="The Grove on Mac: a dark focus screen with a session timer counting down and a plant growing in the middle of the scene.">
+            alt="The Reef on Mac: a dark focus screen with a session timer counting down and a reef species growing in the middle of the scene.">
           <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
         </button>
       </div>
     </div>
 
-    <div class="tiers rv" role="list" aria-label="Plant tiers, from common to rare">
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-daisy-6.png" alt="" aria-hidden="true"></span><span class="name">Meadow</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lavender-6.png" alt="" aria-hidden="true"></span><span class="name">Garden</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-maple-6.png" alt="" aria-hidden="true"></span><span class="name">Woodland</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-sakura-6.png" alt="" aria-hidden="true"></span><span class="name">Ancient</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lotus-6.png" alt="" aria-hidden="true"></span><span class="name">Mythic</span></div>
+    <div class="tiers rv" role="list" aria-label="Species tiers, from shallow to deep">
+      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-daisy-6.png" alt="" aria-hidden="true"></span><span class="name">Shallows</span></div>
+      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lavender-6.png" alt="" aria-hidden="true"></span><span class="name">Seagrass</span></div>
+      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-maple-6.png" alt="" aria-hidden="true"></span><span class="name">Reef</span></div>
+      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-sakura-6.png" alt="" aria-hidden="true"></span><span class="name">Deep Reef</span></div>
+      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lotus-6.png" alt="" aria-hidden="true"></span><span class="name">Abyss</span></div>
     </div>
     <p class="tiers-note rv"><strong>28 species · five tiers.</strong> Earn them with focus,
     or unlock the one you can&rsquo;t wait for.</p>
@@ -1517,7 +1517,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
     <div class="sec-head center rv">
       <span class="eyebrow">In your pocket</span>
       <h2>The same Weektide, pocket-sized.</h2>
-      <p class="lede">Tasks, calendar, habits and the Grove, built for iPhone.
+      <p class="lede">Tasks, calendar, habits and the Reef, built for iPhone.
       Pinch the calendar from a full year down to a single day. It arrives with the
       App&nbsp;Store release.</p>
     </div>
@@ -1554,13 +1554,13 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       </figure>
       <figure class="phone rv" style="--d:.24s">
         <div class="phone-frame">
-          <button class="shot" type="button" data-caption="A grove to grow"
+          <button class="shot" type="button" data-caption="A reef to grow"
             aria-label="Enlarge screenshot: the focus timer on iPhone">
-            <img src="assets/iphone-grove.png" width="560" height="1217" alt="The Grove's focus timer on iPhone: 25 minutes on the dial, a young plant previewed inside the ring, and the caption '25 min grows a mature Sprout'.">
+            <img src="assets/iphone-grove.png" width="560" height="1217" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, a young reef species previewed inside the ring, and the caption '25 min grows a mature Sea Sprout'.">
             <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
           </button>
         </div>
-        <figcaption>A grove to grow</figcaption>
+        <figcaption>A reef to grow</figcaption>
       </figure>
     </div>
   </div>
@@ -1586,7 +1586,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Boards, matrix</strong>, group &amp; sort, pins</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Apple Calendar</strong> on the same grid</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Habits</strong> with streaks and heatmaps</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>The <strong>full Grove</strong> focus system</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>The <strong>full Reef</strong> focus system</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Widgets</strong> and the menu-bar quick add</span></li>
         </ul>
         <a class="btn" href="Weektide.dmg" download>Download free</a>
@@ -1602,7 +1602,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Sharing</strong> with the person you plan with</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>&ldquo;Show as Busy&rdquo;</strong> shares the time and hides the task</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Task templates</strong> &amp; saved filters</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Premium Grove scenes</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Premium Reef scenes</strong></span></li>
         </ul>
         <a class="btn" href="Weektide.dmg" download>Start with the free app</a>
       </div>
@@ -1643,7 +1643,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         </summary>
         <div class="ans">Yes. The free app is the whole core. You get unlimited tasks,
         lists and tags, the natural-language quick add, Apple Calendar on the same grid,
-        habits with streaks and heatmaps, the entire Grove, widgets and the menu-bar quick
+        habits with streaks and heatmaps, the entire Reef, widgets and the menu-bar quick
         add. Nothing in Free expires.</div>
       </details>
       <details>
@@ -1652,7 +1652,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         </summary>
         <div class="ans">Plus adds cloud sync across your devices, sharing with
         the person you plan with, &ldquo;Show as Busy&rdquo; for tasks you keep private, task templates
-        and saved filters, and premium Grove scenes. US$1.99 a month, after a 30-day free
+        and saved filters, and premium Reef scenes. US$1.99 a month, after a 30-day free
         trial of everything.</div>
       </details>
       <details>
@@ -1669,7 +1669,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <summary>When is the iPhone app coming?
           <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <div class="ans">It&rsquo;s built: tasks, calendar, habits and the Grove all run on
+        <div class="ans">It&rsquo;s built: tasks, calendar, habits and the Reef all run on
         iPhone today, and it arrives with the App Store release. With sync turned on, your
         Mac and iPhone stay in step from day one.</div>
       </details>
@@ -1758,7 +1758,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
     </div>
     <div class="navsheet-links">
       <a href="#features">Features</a>
-      <a href="#grove">Grove</a>
+      <a href="#grove">Reef</a>
       <a href="#pricing">Pricing</a>
       <a href="building-next.html">What&rsquo;s next</a>
       <a href="#faq">FAQ</a>
@@ -1951,7 +1951,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
   }
 })();
 
-/* Grove growth — signature motion #2: the plant grows as you scroll through
+/* Reef growth — signature motion #2: the species grows as you scroll through
    the band. Crossfades sprout-2..6 by scroll progress. Reduced-motion pins
    the final stage. */
 (function () {
