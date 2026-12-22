@@ -182,6 +182,8 @@ a { color: inherit; }
 .btn svg { width: 17px; height: 17px; flex: none; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .btn:hover svg { transform: translateY(2px); }
 .btn.sm { padding: 9px 19px; font-size: 14px; }
+/* Holds the button's place until there is a store page to link to. */
+.btn.soon { pointer-events: none; white-space: nowrap; }
 .tlink {
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 15px; font-weight: 600; color: var(--ink);
@@ -374,7 +376,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
       <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
       <div class="nav-links">
         <a href="shared-life-planner.html">What is a shared life planner?</a>
-        <a class="btn sm" href="Weektide.dmg" download>Download</a>
+        <span class="btn sm soon">Coming to the App Store</span>
       </div>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -457,7 +459,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
         <span class="status building">Building</span>
       </div>
       <p>A two-hour gap after a long shift is not two hours of energy. The first slice
-      shipped: every calendar day now shows <strong>how much it really holds</strong>, and
+      shipped: the day view now shows <strong>how much a day really holds</strong>, and
       moving something in the re-plan shows what the target day already carries. Next comes
       the harder part: commutes, recovery, and the gap between time you have and time you
       can use.</p>
@@ -512,7 +514,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
         <li>A bad day is something to recover from.
           <span>No guilt-red backlogs. Recovery is built into the app.</span></li>
         <li>Gamification stays in your personal Reef.
-          <span>No points, streaks or scoreboards in shared spaces. Sharing is for working together.</span></li>
+          <span>No points or scoreboards in shared spaces. Sharing is for working together.</span></li>
         <li>What you pay for today never gets taken away.
           <span>Early supporters keep their price for life, and your data exports free, always.</span></li>
       </ul>
@@ -544,7 +546,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
     </div>
     <div class="navsheet-links">
       <a href="shared-life-planner.html">What is a shared life planner?</a>
-      <a class="btn" href="Weektide.dmg" download>Download</a>
+      <span class="btn soon">Coming to the App Store</span>
     </div>
   </div>
 </dialog>
@@ -590,24 +592,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
   } else if (navBtn) {
     navBtn.hidden = true;
   }
-})();
-
-/* Anonymous download counter — same fire-and-forget ping as the homepage. */
-(function () {
-  "use strict";
-  var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-  document.querySelectorAll('a[href$="Weektide.dmg"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        fetch(API_URL + "/api/telemetry/download", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "dmg" })
-        }).catch(function () {});
-      } catch (e) { /* never block the download */ }
-    });
-  });
 })();
 </script>
 

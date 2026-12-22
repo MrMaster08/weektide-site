@@ -145,6 +145,8 @@ a { color: inherit; }
 }
 .btn:active { transform: translateY(0); transition-duration: 0.1s; box-shadow: var(--btn-shadow-active); }
 .btn.sm { padding: 9px 19px; font-size: 14px; }
+/* Holds the button's place until there is a store page to link to. */
+.btn.soon { pointer-events: none; white-space: nowrap; }
 
 /* ================= Nav ================= */
 .navbar {
@@ -206,6 +208,7 @@ main a:not(.back) { color: var(--accent); font-weight: 600; }
 }
 @media (max-width: 640px) {
   .wrap, .navwrap { padding: 0 20px; }
+  .btn.sm { padding: 8px 14px; font-size: 13px; }
 }
 </style>
 </head>
@@ -218,7 +221,7 @@ main a:not(.back) { color: var(--accent); font-weight: 600; }
     <nav aria-label="Main">
       <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
       <div class="nav-links">
-        <a class="btn sm" href="Weektide.dmg" download>Download</a>
+        <span class="btn sm soon">Coming to the App Store</span>
       </div>
     </nav>
   </div>
@@ -228,56 +231,129 @@ main a:not(.back) { color: var(--accent); font-weight: 600; }
   <div class="wrap">
   <a class="back" href="index.html">← Weektide</a>
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated 2 July 2026</p>
+  <p class="updated">Last updated 22 December 2026</p>
 
-  <p>Weektide is built to keep your plans yours. This page describes everything the
-  app does with data. It's short because there isn't much to tell.</p>
+  <p>This page lists the data Weektide stores, the data it sends, and how you
+  delete it.</p>
 
   <h2>Your data lives on your device</h2>
-  <p>Tasks, lists, habits, focus sessions and settings are stored locally on your
-  Mac or iPhone. Weektide has no advertising, no tracking code, and never sells
-  data. The only thing the app reports home is an anonymous install counter: a
-  random install identifier with the platform, app version, OS version and
-  device model, plus a count of how many times the app has launched, so we know
-  how many devices run Weektide. It never includes your name, email, tasks, or
-  anything you write, and it is never joined to your account. Your content
-  never leaves your device unless you turn on sync.</p>
+  <p>Weektide stores your tasks, lists, habits, focus sessions and settings on
+  your Mac or iPhone. It has no ads and no tracking code, and Weektide does not
+  sell data. What you write stays on your device unless you turn on sync.</p>
 
-  <h2>If you create a sync account</h2>
-  <p>Cloud sync is optional. When you create an account, the following is stored
-  on the sync server so your devices (and, if you choose, the people you share with) can stay
-  in sync:</p>
+  <h2>The launch count</h2>
+  <p>Each time you open Weektide, the app sends a random identifier made for
+  this count, along with the platform, app version, OS version and device model.
+  The server keeps those details, the first and latest launch times, and the
+  number of launches. The app sends this with sync on or off. It leaves out your
+  name, email, account and everything you write.</p>
+
+  <h2>If you use iCloud sync</h2>
+  <p>iCloud sync is optional and free. Weektide stores your synced content in
+  your own private iCloud database. You don't need a Weektide account, and
+  nothing you sync this way goes to the Weektide server.</p>
+
+  <h2>If you create a Weektide account</h2>
+  <p>Weektide Cloud is optional too. It runs on Microsoft Azure. When you create
+  an account, the server stores:</p>
   <ul>
-    <li>Your email address and display name (to identify your account).</li>
-    <li>The content you sync: tasks, lists, habits, comments and related changes.</li>
-    <li>A securely hashed password, never the password itself.</li>
+    <li>Your email address and display name.</li>
+    <li>A hash of your password. The server does not store the password itself.</li>
+    <li>When you created the account and when you last signed in.</li>
+    <li>Whether you confirmed your email address, and any free Plus access we
+    gave your account.</li>
+    <li>A random identifier for each device that syncs.</li>
+    <li>The content you sync: tasks, lists, folders, tags, habits, comments,
+    focus sessions, templates, saved filters and shared activity. Files you
+    attach to a task are not uploaded. If you share the task, the server
+    stores the file names in the record of changes.</li>
+    <li>The people you connect with and any pending invitations.</li>
   </ul>
-  <p>Sharing only ever includes items you explicitly mark as shared. You can
-  disconnect anyone you share with at any time. You can also delete your
-  account, from Settings → Sync on your Mac or Settings → Account on your
-  iPhone, which immediately removes your account and everything it stores on
-  the sync server. Anything stored on your devices stays there until you delete
-  it on the device.</p>
+  <p>The server keeps a history of synced changes, including earlier versions of
+  items you edit or delete. That history stays until you delete your account.</p>
+  <p>To limit abuse, the server records the IP address behind each sign-up,
+  failed sign-in, password reset request, verification email request and
+  invitation. For all of these except sign-up, it also stores a hash of the
+  email address involved. It clears entries older than one day when it next
+  records a request of that type.</p>
+  <p>Weektide sends verification and password reset emails through Resend, which
+  receives your email address and the message.</p>
+
+  <h2>Sharing</h2>
+  <p>When you invite someone, they can see your email address and display name.
+  You can see their display name before they accept, and Weektide tells you if no
+  account uses that address.
+  Once they accept, they receive the items you share, comments on them and a
+  record of changes to them. A shared task also carries the names of its tags,
+  and the name of its list if you share that list. A shared list carries the name
+  of its folder. The record of changes includes the names of files you attach to a
+  shared task. If you mark a private task &ldquo;Show as Busy&rdquo;, they receive its
+  date, time and length without its title or notes. If you turn on sharing for
+  focus sessions, they see the length of each finished session and the name of its
+  task or subject.</p>
+  <p>Test versions from before the App Store release put two more things in that
+  record: the title of a task you marked as blocking a shared one, even a private
+  task, and the name or email address of each person you connected with or
+  disconnected from. Entries those versions made are still there.</p>
+  <p>When you stop sharing an item, Weektide removes it from their device the next
+  time they sync. The record of changes stays, including the item&rsquo;s name and the
+  start of each comment. Someone you connect with later receives that record too. A shared list stays on their device if they keep their own
+  tasks in it. You can disconnect from someone at any time. That stops new
+  changes, but items they already received can stay on their device.</p>
+
+  <h2>Blocking and reporting</h2>
+  <p>When you block someone, Weektide saves their account identifier, their
+  name and email address so you can recognise them, and the date. That list stays
+  on the device you used. It does not sync, and the Weektide server does not store it. While you are
+  signed in, the app on that device declines their invitations and ends any
+  connection with them. Block them on each device you use. Unblocking someone
+  removes them from the list.</p>
+  <p>Report opens an email to us. We receive your email address and what you
+  write.</p>
 
   <h2>Calendars</h2>
-  <p>Apple Calendar events are read directly on your device and never leave it.
-  Weektide only reads the calendars you choose to display, and your calendar
-  events are never uploaded to the sync server.</p>
+  <p>With your permission, Weektide reads the Apple calendars on your device. On Mac,
+  you can turn off the ones you don&rsquo;t want it to read, and if you set a calendar to two-way and edit an event in Weektide, the app saves
+  that edit to Apple Calendar. Weektide does not send your calendar events to
+  its server.</p>
 
   <h2>Purchases</h2>
-  <p>Weektide Plus subscriptions are processed entirely by Apple. Weektide never sees
-  your payment details.</p>
+  <p>Apple processes Weektide Plus subscriptions. Weektide never sees your payment
+  details.</p>
 
   <h2>Notifications</h2>
-  <p>Reminders and focus-session alerts are scheduled locally on your device.</p>
+  <p>Your device schedules reminders and focus-session alerts itself.</p>
+
+  <h2>This website</h2>
+  <p>This site sets no cookies and does not count visits or clicks. An earlier
+  version counted Mac downloads and recorded the time of each one, without storing
+  who you are. GitHub hosts the site and may log your IP address. The site loads its
+  fonts from Google, so your browser contacts Google when you open a page.</p>
 
   <h2>Deleting your data</h2>
-  <p>Settings → Data → Delete All Data erases everything stored by the app on
-  that device, including preferences. Deleting a sync account removes your data
-  from the server.</p>
+  <p>To erase what the app stores on a device, including preferences, go to
+  Settings → Data → Delete All Data. This does not delete your Weektide account
+  or the copy in your iCloud. You can remove the iCloud copy in your device&rsquo;s iCloud storage
+  settings.</p>
+  <p>To delete your account, go to Settings → Sync on your Mac or Settings →
+  Account &amp; Sync on your iPhone. The server deletes your account, your connections and
+  the changes your account synced. These things remain:</p>
+  <ul>
+    <li>Copies on your own devices, until you erase them there.</li>
+    <li>Copies of shared items on the devices of people you shared with, and any
+    versions of those items they edited, which belong to their accounts.</li>
+    <li>The abuse-prevention entries described above, until the server clears
+    them.</li>
+    <li>If you made your account before Weektide moved to Microsoft Azure, a copy from
+    that time may remain in a paused database at Supabase, our previous provider.
+    Email us to ask about it.</li>
+  </ul>
+  <p>Deleting your account does not cancel a Weektide Plus subscription. Cancel
+  that in your App Store subscription settings.</p>
 
   <h2>Contact</h2>
-  <p>Questions? Reach out via the <a href="https://github.com/MrMaster08/weektide-site/issues">Weektide support page</a>.</p>
+  <p>Email <a href="mailto:hello@weektide.com">hello@weektide.com</a> with any
+  privacy question.</p>
   </div>
 </main>
 
@@ -290,24 +366,6 @@ main a:not(.back) { color: var(--accent); font-weight: 600; }
   var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-})();
-
-/* Anonymous download counter — same fire-and-forget ping as the homepage. */
-(function () {
-  "use strict";
-  var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-  document.querySelectorAll('a[href$="Weektide.dmg"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        fetch(API_URL + "/api/telemetry/download", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "dmg" })
-        }).catch(function () {});
-      } catch (e) { /* never block the download */ }
-    });
-  });
 })();
 </script>
 

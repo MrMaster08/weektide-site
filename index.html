@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weektide — For weeks that don't repeat.</title>
-<meta name="description" content="Weektide keeps your changing schedule and the person you plan with in one place. Tasks, calendar, habits and focus for Mac and iPhone, built for roster drops, placement weeks and shift swaps. Free download, no account needed.">
+<meta name="description" content="Weektide keeps your changing schedule and the person you plan with in one place. Tasks, calendar, habits and focus for Mac and iPhone, built for roster drops, placement weeks and shift swaps. Coming to the App Store. Free, no account needed.">
 <meta property="og:title" content="Weektide — For weeks that don't repeat.">
-<meta property="og:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone, shared by choice with the person you plan with. Free download, no account needed.">
+<meta property="og:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone, shared by choice with the person you plan with. Coming to the App Store. Free, no account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weektide.com/">
 <meta property="og:image" content="https://weektide.com/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Weektide — For weeks that don't repeat.">
-<meta name="twitter:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone. Free download, no account needed.">
+<meta name="twitter:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone. Coming to the App Store. Free, no account needed.">
 <meta name="twitter:image" content="https://weektide.com/assets/icon-512.png">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0C1218" media="(prefers-color-scheme: dark)">
@@ -83,7 +83,7 @@
   --lb-shadow: drop-shadow(0 34px 70px rgba(0, 0, 0, 0.6));
   --wn-shadow: 0 40px 90px -34px rgba(1, 16, 25, 0.85);
   --img-shadow: none;
-  /* ---- dark bands (Reef, Download, Plus card) — constant across schemes ---- */
+  /* ---- dark bands (Reef, App Store, Plus card) — constant across schemes ---- */
   --band-top: #0B3350;
   --band-bg: radial-gradient(120% 90% at 50% -10%, #11577E 0, transparent 60%),
              linear-gradient(180deg, #0B3350 0%, #092A42 46%, #0A1219 100%);
@@ -284,6 +284,8 @@ h1, h2, h3.row-head { text-wrap: balance; }
 .btn svg { width: 17px; height: 17px; flex: none; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .btn:hover svg { transform: translateY(2px); }
 .btn.sm { padding: 9px 19px; font-size: 14px; }
+/* Holds the button's place until there is a store page to link to. */
+.btn.soon { pointer-events: none; white-space: nowrap; }
 .band .btn { background: var(--band-grn); color: var(--on-grn); }
 .band .btn:hover { background: #8AE2F0; }
 .tlink {
@@ -892,7 +894,7 @@ section { padding: clamp(84px, 9.5vw, 128px) 0; }
 .faq .ans { padding: 0 2px 26px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 66ch; }
 .faq .ans a { color: var(--accent); font-weight: 600; }
 
-/* ================= Download band ================= */
+/* ================= App Store band ================= */
 .dl-grid {
   display: grid; grid-template-columns: 6fr 5fr;
   gap: clamp(48px, 7vw, 96px); align-items: start;
@@ -1058,6 +1060,8 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
   .plans { grid-template-columns: minmax(0, 480px); }
   .dl-grid { grid-template-columns: 1fr; }
 }
+/* The full label doesn't fit beside five links; the hero repeats it. */
+@media (max-width: 820px) { .nav-links .btn.soon { display: none; } }
 @media (max-width: 680px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
@@ -1101,7 +1105,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <a href="#pricing">Pricing</a>
         <a href="building-next.html">What&rsquo;s next</a>
         <a href="#faq">FAQ</a>
-        <a class="btn sm" href="Weektide.dmg" download>Download</a>
+        <span class="btn sm soon">Coming to the App Store</span>
       </div>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1125,15 +1129,12 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
     <p class="lede">One quiet, quick app that keeps your changing schedule on the same grid
     as the person you plan with.</p>
     <div class="hero-ctas">
-      <a class="btn" href="Weektide.dmg" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-        Download for Mac, free
-      </a>
+      <span class="btn soon">Coming to the App Store</span>
       <a class="tlink" href="#features">See what&rsquo;s inside
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
       </a>
     </div>
-    <p class="hero-trust">Free download &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; no account needed</p>
+    <p class="hero-trust">Free &nbsp;·&nbsp; macOS 15+ and iOS 18+ &nbsp;·&nbsp; no account needed</p>
   </div>
 
   <div class="wrap">
@@ -1178,7 +1179,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <!-- flagship: shared week -->
       <article class="tile tile-flag rv rv-scale">
         <h3>The week you share</h3>
-        <p>See when you&rsquo;re both free before you promise anything new.</p>
+        <p>See each other&rsquo;s shared plans and Busy times before you promise anything new.</p>
         <div class="viz" aria-hidden="true">
           <div class="week">
             <div class="col">
@@ -1345,9 +1346,9 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <p>Your to-dos sit on the same month as your events, so you see what the week
         already holds before you add anything to it.</p>
         <ul class="row-points">
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Drag to reschedule.</strong> Drop a task on another day and it moves there.</li>
+          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Drag to reschedule on Mac.</strong> Drop a task on another day and it moves there.</li>
           <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Durations block real time.</strong> A 90-minute task takes 90 minutes on the timeline.</li>
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Apple Calendar built in</strong>, on the same grid from first launch.</li>
+          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Apple Calendar built in</strong>, on the same grid once you connect it.</li>
         </ul>
       </div>
     </div>
@@ -1378,9 +1379,9 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <h3 class="row-head">Share it with the person you plan with.</h3>
         <p>Connect with the people you plan with, each by their own invitation.
         You accept every connection, you choose what&rsquo;s shared, and everything
-        else stays yours.</p>
+        else stays yours. Each person needs Weektide Plus.</p>
         <ul class="row-points">
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>A shared calendar</strong>, so you can see when you&rsquo;re both free.</li>
+          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>A shared calendar</strong> of the tasks you share and the times you mark Busy. Your Apple Calendar events stay on your device.</li>
           <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Shared lists</strong> for groceries, chores, the trip. Hand a task over with a note.</li>
           <li><span class="dash" aria-hidden="true">&mdash;</span><strong>An activity feed</strong> of what changed, so nobody has to ask twice.</li>
         </ul>
@@ -1452,8 +1453,8 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-sakura-6.png" alt="" aria-hidden="true"></span><span class="name">Deep Reef</span></div>
       <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lotus-6.png" alt="" aria-hidden="true"></span><span class="name">Abyss</span></div>
     </div>
-    <p class="tiers-note rv"><strong>28 species · five tiers.</strong> Earn them with focus,
-    or unlock the one you can&rsquo;t wait for.</p>
+    <p class="tiers-note rv"><strong>28 species · five tiers.</strong> Focus to earn points,
+    then spend them on the species you want next.</p>
   </div>
 </section>
 <div class="hill bottom" aria-hidden="true">
@@ -1467,8 +1468,8 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <span class="eyebrow">In your pocket</span>
       <h2>The same Weektide, pocket-sized.</h2>
       <p class="lede">Tasks, calendar, habits and the Reef, built for iPhone.
-      Pinch the calendar from a full year down to a single day. It arrives with the
-      App&nbsp;Store release.</p>
+      Pinch the calendar from a full year down to a single day. It&rsquo;s coming to the
+      App&nbsp;Store with the Mac app.</p>
     </div>
     <div class="phones">
       <figure class="phone rv">
@@ -1505,7 +1506,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <div class="phone-frame">
           <button class="shot" type="button" data-caption="A reef to grow"
             aria-label="Enlarge screenshot: the focus timer on iPhone">
-            <img src="assets/iphone-grove.png" width="560" height="1217" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, a young reef species previewed inside the ring, and the caption '25 min grows a mature Sea Sprout'.">
+            <img src="assets/iphone-grove.png" width="560" height="1217" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, a young reef species previewed inside the ring, and the caption '25 min grows a mature Brain Coral'.">
             <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
           </button>
         </div>
@@ -1522,23 +1523,24 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <span class="eyebrow">Pricing</span>
       <h2>Free where it counts.</h2>
       <p class="lede">The free app is <strong>the complete core</strong>, and it stays free.
-      Plus adds sync and sharing.</p>
+      Plus adds Weektide Cloud sync and sharing.</p>
     </div>
     <div class="plans">
       <div class="plan free rv">
         <span class="plan-name">Free</span>
         <p class="price-num">$0</p>
-        <p class="plan-sub">Forever, on your Mac</p>
+        <p class="plan-sub">Forever, on Mac and iPhone</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Unlimited</strong> tasks, lists and tags</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Natural-language <strong>quick add</strong></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Boards, matrix</strong>, group &amp; sort, pins</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Apple Calendar</strong> on the same grid</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Habits</strong> with streaks and heatmaps</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>The <strong>full Reef</strong> focus system</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>The <strong>Reef</strong> focus timer and all 28 species</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Widgets</strong> and the menu-bar quick add</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>iCloud sync</strong> between your own devices</span></li>
         </ul>
-        <a class="btn" href="Weektide.dmg" download>Download free</a>
+        <span class="btn soon">Coming to the App Store</span>
       </div>
       <div class="plan plus rv" style="--d:.08s">
         <span class="trial-badge">1-month free trial</span>
@@ -1547,13 +1549,13 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <p class="plan-sub">Everything free for the first month</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Everything in Free</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Cloud sync</strong> across your devices</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Sharing</strong> with the person you plan with</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Weektide Cloud sync</strong> across your devices</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Sharing</strong> with the person you plan with, who needs Plus too</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>&ldquo;Show as Busy&rdquo;</strong> shares the time and hides the task</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Task templates</strong> &amp; saved filters</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Task templates</strong> &amp; saved filters, made on Mac</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Premium Reef scenes</strong></span></li>
         </ul>
-        <a class="btn" href="Weektide.dmg" download>Start with the free app</a>
+        <span class="btn soon">Coming to the App Store</span>
       </div>
     </div>
     <p class="plans-note rv">No ads, ever. Cancel anytime and your data stays on your device.</p>
@@ -1592,35 +1594,35 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         </summary>
         <div class="ans">Yes. The free app is the whole core. You get unlimited tasks,
         lists and tags, the natural-language quick add, Apple Calendar on the same grid,
-        habits with streaks and heatmaps, the entire Reef, widgets and the menu-bar quick
-        add. Nothing in Free expires.</div>
+        habits with streaks and heatmaps, the Reef and all 28 species, widgets, the menu-bar quick
+        add and iCloud sync between your own devices. Nothing in Free expires.</div>
       </details>
       <details>
         <summary>What does Plus add?
           <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <div class="ans">Plus adds cloud sync across your devices, sharing with
+        <div class="ans">Plus adds Weektide Cloud sync across your devices, sharing with
         the person you plan with, &ldquo;Show as Busy&rdquo; for tasks you keep private, task templates
-        and saved filters, and premium Reef scenes. US$1.99 a month, after a 1-month free
-        trial of everything.</div>
+        and saved filters you create on Mac, and premium Reef scenes. To share, each person
+        needs Plus on their own Apple Account. Syncing over your own iCloud is free. Plus is
+        US$1.99 a month after a 1-month free trial, and the App Store shows the price in
+        your currency.</div>
       </details>
       <details>
-        <summary>Why the extra step on first launch?
+        <summary>Where can I get Weektide?
           <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <div class="ans">Weektide is a direct download rather than an App Store build, so
-        macOS asks you to confirm the first launch. Open Weektide once (macOS shows a notice),
-        then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click
-        <strong>Open Anyway</strong>, and confirm. You do this exactly once. Every launch
-        after that is normal.</div>
+        <div class="ans">Weektide is coming to the App Store for Mac and iPhone. You&rsquo;ll need
+        macOS 15 or iOS 18, or anything newer. We&rsquo;ll put the link on this page when the
+        app is live.</div>
       </details>
       <details>
-        <summary>When is the iPhone app coming?
+        <summary>Is there an iPhone app?
           <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <div class="ans">It&rsquo;s built: tasks, calendar, habits and the Reef all run on
-        iPhone today, and it arrives with the App Store release. With sync turned on, your
-        Mac and iPhone stay in step from day one.</div>
+        <div class="ans">Yes. It has your tasks, calendar, habits and the Reef, and it&rsquo;s coming
+        to the App Store with the Mac app. Turn on sync and a change you make on one shows up
+        on the other.</div>
       </details>
       <details>
         <summary>Where is Weektide heading?
@@ -1638,39 +1640,37 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         <summary>Where does my data live?
           <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <div class="ans">On your device. Weektide works completely offline, and nothing leaves
-        your Mac unless you turn on sync or sharing. Both are optional and under your control.
-        The full detail is in the <a href="privacy.html">privacy policy</a>.</div>
+        <div class="ans">On your device. Weektide works offline, and what you write stays on
+        your device unless you turn on sync. Sync and sharing are optional. The app does send
+        a launch count with a random identifier, the platform, app version, OS version and
+        device model, and nothing you write. The full detail is in the <a href="privacy.html">privacy policy</a>.</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============ Download ============ -->
+<!-- ============ App Store ============ -->
 <div class="hill top" aria-hidden="true">
   <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100 L0 48 C240 84 480 88 720 52 C960 16 1200 12 1440 50 L1440 100 Z" fill="var(--band-top)"/></svg>
 </div>
-<section class="band" id="download">
+<section class="band" id="app-store">
   <div class="wrap">
     <div class="dl-grid">
       <div class="rv">
-        <span class="eyebrow">Download</span>
-        <h2>Slide it into Applications. That&rsquo;s the install.</h2>
+        <span class="eyebrow">App Store</span>
+        <h2>Coming to your Mac and iPhone.</h2>
         <div class="dl-cta">
-          <a class="btn" href="Weektide.dmg" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-            Download Weektide for Mac
-          </a>
-          <span class="dl-meta">About 9&nbsp;MB · macOS 15 or later</span>
+          <span class="btn soon">Coming to the App Store</span>
+          <span class="dl-meta">macOS 15 or later · iOS 18 or later</span>
         </div>
       </div>
       <ol class="steps rv" style="--d:.1s">
         <li><span class="step-num" aria-hidden="true">1</span>
-          <span><strong>Open the download.</strong> The installer window appears with everything you need.</span></li>
+          <span><strong>Open it and add a task.</strong> It&rsquo;s free, and you don&rsquo;t need an account.</span></li>
         <li><span class="step-num" aria-hidden="true">2</span>
-          <span><strong>Slide Weektide into Applications.</strong> The installer window shows the way, and that&rsquo;s the whole install.</span></li>
+          <span><strong>Connect Apple Calendar.</strong> Your events sit on the same grid as your tasks.</span></li>
         <li><span class="step-num" aria-hidden="true">3</span>
-          <span><strong>First launch:</strong> open Weektide, dismiss the macOS notice, then click <strong>Open Anyway</strong> in System Settings → Privacy &amp; Security. You do this once, then it opens normally.</span></li>
+          <span><strong>Invite the person you plan with.</strong> Sharing uses Weektide Plus, and each of you needs it.</span></li>
       </ol>
     </div>
   </div>
@@ -1708,7 +1708,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <a href="#pricing">Pricing</a>
       <a href="building-next.html">What&rsquo;s next</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="Weektide.dmg" download>Download for Mac, free</a>
+      <span class="btn soon">Coming to the App Store</span>
     </div>
   </div>
 </dialog>
@@ -1743,10 +1743,10 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
       <li><span><strong>Share with more than one person.</strong> Family, a housemate,
       whoever you plan with: each connection is its own invitation.</span></li>
       <li><span><strong>A calendar that shows its load.</strong> List items land in their
-      list&rsquo;s colour, each day shows how full it is, and you can see who&rsquo;s
+      list&rsquo;s colour, the day view shows how full a day is, and you can see who&rsquo;s
       taking what.</span></li>
     </ul>
-    <p class="wn-foot">All in today&rsquo;s free download.</p>
+    <p class="wn-foot">Sharing and &ldquo;Show as Busy&rdquo; need Weektide Plus. The rest is free.</p>
   </div>
 </dialog>
 
@@ -1797,25 +1797,6 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
     window.addEventListener("scroll", rescue, { passive: true });
     var rescueTimer = window.setInterval(rescue, 900);
   }
-})();
-
-/* Anonymous download counter: fire-and-forget ping when the DMG button is
-   clicked. The endpoint just inserts a timestamped row. */
-(function () {
-  "use strict";
-  var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-  document.querySelectorAll('a[href$="Weektide.dmg"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        fetch(API_URL + "/api/telemetry/download", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "dmg" })
-        }).catch(function () {});
-      } catch (e) { /* never block the download */ }
-    });
-  });
 })();
 
 /* Hero glow parallax — the single sanctioned hero parallax: the radial glow
