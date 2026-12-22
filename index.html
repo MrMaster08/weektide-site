@@ -68,7 +68,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">A planner for Mac + iPhone</p>
+      <p class="kicker wave">A planner for Mac + iPhone</p>
       <h1>For weeks that <em>don&rsquo;t repeat.</em></h1>
       <p class="lede">One quiet, quick app that keeps your changing schedule on the same grid
       as the person you plan with.</p>
@@ -128,10 +128,10 @@
 <section class="scenarios" aria-label="Made for weeks like these">
   <div class="wrap">
     <ul>
-      <li><span>01</span>When the roster drops on a Thursday</li>
-      <li><span>02</span>Placement weeks and exam weeks</li>
-      <li><span>03</span>Knowing when you&rsquo;re both free</li>
-      <li><span>04</span>Groceries, bills, and whose turn the bins are</li>
+      <li>When the roster drops on a Thursday</li>
+      <li>Placement weeks and exam weeks</li>
+      <li>Knowing when you&rsquo;re both free</li>
+      <li>Groceries, bills, and whose turn the bins are</li>
     </ul>
   </div>
 </section>
@@ -142,15 +142,15 @@
     <div class="showcase-panel">
       <div class="showcase-bar">
         <div class="seg" role="tablist" aria-label="Screens">
-          <button type="button" role="tab" aria-selected="true" aria-controls="showcase-stage" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority.">Today</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="Tasks and events on the same month. On Mac, drop a task on another day and it moves there.">Calendar</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="The same list as a board, with every list one swipe away on iPhone.">Board</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="A focus session on the Reef. Stay with it and something grows.">Reef</button>
+          <button type="button" role="tab" id="tab-today" aria-selected="true" aria-controls="showcase-stage" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority.">Today</button>
+          <button type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="Tasks and events on the same month. On Mac, drop a task on another day and it moves there.">Calendar</button>
+          <button type="button" role="tab" id="tab-board" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="The same list as a board, with every list one swipe away on iPhone.">Board</button>
+          <button type="button" role="tab" id="tab-reef" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="A focus session on the Reef. Stay with it and something grows.">Reef</button>
         </div>
         <p class="showcase-cap" id="showcase-cap" aria-live="polite">Today on Mac and iPhone. Every task with its time, tags and priority.</p>
       </div>
-      <div class="showcase-stage" id="showcase-stage" role="tabpanel">
-        <button class="window" type="button" data-full="assets/img/mac-tasks-2560.webp" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority." aria-label="Enlarge screenshot">
+      <div class="showcase-stage" id="showcase-stage" role="tabpanel" aria-labelledby="tab-today">
+        <button class="window" type="button" data-full="assets/img/mac-tasks-2560.webp" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority." aria-label="Enlarge screenshot: Weektide on Mac: the Today view with a clean list of tasks, each with its time, tags and priority.">
           <img class="on" src="assets/img/mac-tasks-1440.webp" data-full="assets/img/mac-tasks-2560.webp" width="1440" height="900" alt="Weektide on Mac: the Today view with a clean list of tasks, each with its time, tags and priority.">
           <img src="assets/img/mac-calendar-1440.webp" data-full="assets/img/mac-calendar-2560.webp" width="1440" height="900" loading="lazy" alt="Weektide's calendar on Mac showing July in month view, with tasks and events together on one grid.">
           <img src="assets/img/mac-board-1440.webp" data-full="assets/img/mac-board-2560.webp" width="1440" height="900" loading="lazy" alt="Weektide's board view on Mac: today's tasks in columns by priority.">
@@ -184,7 +184,7 @@
       <!-- 01 Quick add -->
       <article class="feature">
         <div class="feature-copy">
-          <p class="num">01 <span aria-hidden="true">/</span> Capture</p>
+          <p class="num">Capture</p>
           <h3>Add in a sentence.</h3>
           <p>Type it like you&rsquo;d say it. Weektide files the date, time, tag, priority and
           repeat rule before you finish the sentence.</p>
@@ -204,7 +204,7 @@
                 placeholder="Pay rent tomorrow 5pm #bills !high every month"
                 data-example="Pay rent tomorrow 5pm #bills !high every month">
             </label>
-            <div class="qa-ticket" aria-live="polite">
+            <div class="qa-ticket">
               <p class="qa-title" id="qa-title">Pay rent</p>
               <dl class="qa-rows">
                 <div><dt>When</dt><dd id="qa-when"><b>Tomorrow, 5 pm</b></dd></div>
@@ -227,7 +227,7 @@
       <!-- 02 Calendar -->
       <article class="feature flip" id="calendar">
         <div class="feature-copy">
-          <p class="num">02 <span aria-hidden="true">/</span> Plan</p>
+          <p class="num">Plan</p>
           <h3>Tasks and calendar, one grid.</h3>
           <p>Your to-dos sit on the same month as your events, so you see what the week
           already holds before you add anything to it.</p>
@@ -247,7 +247,7 @@
       <!-- 03 Sharing -->
       <article class="feature" id="sharing">
         <div class="feature-copy">
-          <p class="num">03 <span aria-hidden="true">/</span> Share</p>
+          <p class="num">Share</p>
           <h3>Share it with the person you plan with.</h3>
           <p>Connect with the people you plan with, each by their own invitation.
           You accept every connection, you choose what&rsquo;s shared, and everything
@@ -291,7 +291,7 @@
       <div class="fallapart" id="new">
         <div class="fallapart-head">
           <div>
-            <p class="num">04 <span aria-hidden="true">/</span> Recover <span class="tag">New</span></p>
+            <p class="num">Recover <span class="tag">New</span></p>
             <h3>For days that fall apart.</h3>
           </div>
           <p>Every planner is designed for the day that goes well. These are for the other
@@ -299,16 +299,20 @@
         </div>
         <div class="cards four">
           <div class="card">
+            <div>
             <h4>Didn&rsquo;t go to plan?</h4>
             <p>One calm review of everything hanging over today: move it, shorten it, hand it over, or drop it.</p>
+            </div>
             <div class="viz" aria-hidden="true">
               <div class="mini"><span class="check"></span><span class="grow">Submit lab report</span><span class="pill">Tomorrow</span></div>
               <div class="mini"><span class="check"></span><span class="grow">Water the plants</span><span class="pill quiet">Let go</span></div>
             </div>
           </div>
           <div class="card">
+            <div>
             <h4>Add from text</h4>
             <p>Paste an email, a roster or an announcement. Only what you approve is added, all on your device.</p>
+            </div>
             <div class="viz" aria-hidden="true">
               <div class="paper">Hi all, placement <mark>starts Mon 7am</mark>. Uniform fitting is <mark>Wed 2pm</mark>&hellip;</div>
               <svg class="arrow-down" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m0 0 4-4m-4 4-4-4"/></svg>
@@ -317,16 +321,20 @@
             </div>
           </div>
           <div class="card">
+            <div>
             <h4>A day that shows its load</h4>
             <p>The day view shows how full a day is, before you put more on it.</p>
+            </div>
             <div class="viz" aria-hidden="true">
               <div class="dayload full"><div><span>Wednesday</span><span class="pill clay">6h 30m planned</span></div><i style="--h:86%"></i></div>
               <div class="dayload"><div><span>Thursday</span><span class="pill">1h planned</span></div><i style="--h:14%"></i></div>
             </div>
           </div>
           <div class="card">
+            <div>
             <h4>More than one person</h4>
             <p>Family, a housemate, whoever you plan with. Each connection is its own invitation.</p>
+            </div>
             <div class="viz" aria-hidden="true">
               <div class="mini"><span class="avatars"><i>A</i></span><span class="grow">Alex</span><span class="pill">Connected</span></div>
               <div class="mini"><span class="avatars"><i>M</i></span><span class="grow">Mum</span><span class="pill">Connected</span></div>
@@ -386,15 +394,15 @@
   <div class="wrap">
     <div class="reef-top">
       <div>
-        <p class="kicker">The Reef</p>
+        <p class="kicker wave">The Reef</p>
         <h2>Focus, grown on a reef.</h2>
         <p class="lede">Start a focus session and a reef species begins to grow. Finish the session
         and it joins your reef. Quit early and it bleaches.
         <strong>The longer you focus, the grander it grows.</strong></p>
         <ul class="reef-facts">
-          <li><span>01</span><span><strong>Finish a session</strong> and the species is yours.</span></li>
-          <li><span>02</span><span><strong>Quit early</strong> and it bleaches.</span></li>
-          <li><span>03</span><span><strong>Finished minutes</strong> become points.</span></li>
+          <li><strong>Finish a session</strong> and the species is yours.</li>
+          <li><strong>Quit early</strong> and it bleaches.</li>
+          <li><strong>Finished minutes</strong> become points.</li>
         </ul>
       </div>
       <div class="timer" id="timer" role="img" aria-label="Illustration: a 25-minute focus timer. As it counts down, a Sea Sprout grows through five stages.">
@@ -529,7 +537,7 @@
     </div>
     <div class="plans">
       <div class="plan">
-        <div class="plan-top"><span class="plan-name">Free</span></div>
+        <div class="plan-top"><h3 class="plan-name">Free</h3></div>
         <p class="price"><sup>$</sup>0</p>
         <p class="plan-sub">Forever, on Mac and iPhone</p>
         <ul>
@@ -545,7 +553,7 @@
         <span class="btn soon">Coming to the App Store</span>
       </div>
       <div class="plan plus">
-        <div class="plan-top"><span class="plan-name">Weektide Plus</span><span class="tag">1-month free trial</span></div>
+        <div class="plan-top"><h3 class="plan-name">Weektide Plus</h3><span class="tag">1-month free trial</span></div>
         <p class="price"><sup>US$</sup>1.99<small>/ month</small></p>
         <p class="plan-sub">Everything free for the first month</p>
         <ul>

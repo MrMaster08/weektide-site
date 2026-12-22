@@ -26,6 +26,9 @@
     sheet.addEventListener("click", function (e) {
       if (e.target === sheet || e.target.closest("[data-close]") || e.target.closest("a")) { sheet.close(); }
     });
+    var wide = window.matchMedia("(min-width: 821px)");
+    var closeIfWide = function () { if (wide.matches && sheet.open) { sheet.close(); } };
+    if (wide.addEventListener) { wide.addEventListener("change", closeIfWide); } else if (wide.addListener) { wide.addListener(closeIfWide); }
   })();
 
   /* ---------- Hero roster: three weeks, no two alike ----------
@@ -81,25 +84,32 @@
 
     render(0);
 
-    /* Cycle on its own until someone takes the wheel. */
-    var timer = null;
+    /* Shows each week once, then rests on the first. It stops for good as
+       soon as the visitor points at it, focuses it or picks a week. */
+    var timer = null, done = false, inView = false, steps = 0;
     var stop = function () { if (timer) { window.clearInterval(timer); timer = null; } };
+    var finish = function () { done = true; stop(); };
     var start = function () {
-      if (reduceMotion || timer) { return; }
-      timer = window.setInterval(function () { render((current + 1) % WEEKS.length); }, 4200);
+      if (reduceMotion || done || timer || !inView || document.hidden) { return; }
+      timer = window.setInterval(function () {
+        render((current + 1) % WEEKS.length);
+        steps += 1;
+        if (steps >= WEEKS.length) { finish(); }
+      }, 4200);
     };
-    var userTook = false;
     tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { userTook = true; stop(); render(i); });
+      tab.addEventListener("click", function () { finish(); render(i); });
     });
+    root.addEventListener("pointerenter", finish);
+    root.addEventListener("focusin", finish);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
-        if (userTook) { return; }
-        if (entries[0].isIntersecting) { start(); } else { stop(); }
+        inView = entries[0].isIntersecting;
+        if (inView) { start(); } else { stop(); }
       }, { threshold: 0.35 }).observe(root);
-    } else { start(); }
+    } else { inView = true; start(); }
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { stop(); } else if (!userTook) { start(); }
+      if (document.hidden) { stop(); } else { start(); }
     });
   })();
 
@@ -123,6 +133,8 @@
       macShots.forEach(function (img, i) { img.classList.toggle("on", i === index); });
       phoneShots.forEach(function (img, i) { img.classList.toggle("on", i === index); });
       var tab = tabs[index];
+      var panel = $('[role="tabpanel"]', root);
+      if (panel && tab.id) { panel.setAttribute("aria-labelledby", tab.id); }
       if (caption) { caption.textContent = tab.getAttribute("data-caption"); }
       if (win) {
         win.setAttribute("data-full", macShots[index].getAttribute("data-full"));
@@ -209,6 +221,7 @@
       take(new RegExp("\\s(?:at\\s+)?(\\d{1,2})(?:[:.](\\d{2}))?\\s?(am|pm)" + END, "i"), function (m) {
         var hour = parseInt(m[1], 10);
         if (hour < 1 || hour > 12) { return false; }
+        if (m[2] && parseInt(m[2], 10) > 59) { return false; }
         var pm = m[3].toLowerCase() === "pm";
         if (pm && hour !== 12) { hour += 12; }
         if (!pm && hour === 12) { hour = 0; }
@@ -259,6 +272,7 @@
         if (month < 0 || n < 1 || n > 31) { return false; }
         var candidate = new Date(today.getFullYear(), month, n);
         if (candidate < today) { candidate = new Date(today.getFullYear() + 1, month, n); }
+        if (candidate.getMonth() !== month) { return false; }
         day = candidate;
       };
       take(new RegExp("\\s(" + MONTH_RE + ")\\s+(\\d{1,2})" + END, "i"), function (m) { return monthDay(m[1], m[2]); });
@@ -376,7 +390,7 @@
     var stages = $$(".timer-stage img", root);
     var LENGTH = 2 * Math.PI * 47;
     var SESSION = 25 * 60;
-    var PLAY = 11000, HOLD = 2600;
+    var PLAY = 9000;
 
     ring.style.strokeDasharray = LENGTH;
     var paint = function (p) {
@@ -392,21 +406,20 @@
     if (reduceMotion) { paint(1); return; }
     paint(0);
 
-    var startTime = null, raf = null, running = false;
+    var startTime = null, played = false;
     var frame = function (now) {
-      if (!running) { return; }
       if (startTime === null) { startTime = now; }
-      var elapsed = (now - startTime) % (PLAY + HOLD);
-      paint(Math.min(1, elapsed / PLAY));
-      raf = window.requestAnimationFrame(frame);
+      var p = Math.min(1, (now - startTime) / PLAY);
+      paint(p);
+      if (p < 1) { window.requestAnimationFrame(frame); }
     };
+    var play = function () { if (played) { return; } played = true; window.requestAnimationFrame(frame); };
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        var visible = entries[0].isIntersecting;
-        if (visible && !running) { running = true; startTime = null; raf = window.requestAnimationFrame(frame); }
-        if (!visible && running) { running = false; window.cancelAnimationFrame(raf); }
-      }, { threshold: 0.3 }).observe(root);
-    } else { running = true; raf = window.requestAnimationFrame(frame); }
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { seen.disconnect(); play(); }
+      }, { threshold: 0.5 });
+      seen.observe(root);
+    } else { play(); }
   })();
 
   /* ---------- Lightbox for screenshots ---------- */
@@ -415,7 +428,9 @@
     if (!box || typeof box.showModal !== "function") { return; }
     var img = $("img", box);
     var cap = $("figcaption", box);
-    $$("[data-full]").forEach(function (trigger) {
+    var fig = $("figure", box);
+    img.addEventListener("load", function () { fig.classList.toggle("pan", img.naturalWidth > img.naturalHeight); });
+    $$("button[data-full]").forEach(function (trigger) {
       trigger.addEventListener("click", function () {
         var inner = $("img.on", trigger) || $("img", trigger);
         img.src = trigger.getAttribute("data-full");
