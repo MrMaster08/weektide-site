@@ -5,403 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is a shared life planner? — Weektide</title>
 <meta name="description" content="A shared life planner keeps the changing schedules of the people you plan with, and everything planned around them, in one place you choose to share. The five things that make one, and how Weektide measures up today.">
+<link rel="canonical" href="https://weektide.com/shared-life-planner.html">
+<meta property="og:site_name" content="Weektide">
 <meta property="og:title" content="What is a shared life planner?">
 <meta property="og:description" content="Not a to-do app, not a family calendar, not a work tool at home. The five criteria of a shared life planner, and how Weektide measures up.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://weektide.com/shared-life-planner.html">
-<meta property="og:image" content="https://weektide.com/assets/icon-512.png">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C120E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FAF9F3" media="(prefers-color-scheme: light)">
+<meta property="og:image" content="https://weektide.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D2228" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   WEEKTIDE — botanical premium, dark-first.
-   Tokens are copied verbatim from index.html so every page reads
-   as one system; the warm-cream light scheme overrides below.
-   ============================================================ */
-:root {
-  color-scheme: dark;
-  /* ---- canvas & ink (scheme-dependent) ---- */
-  --paper: #0A0F0C;
-  --paper-2: #0C120E;
-  --ink: #EDF3EC;
-  --ink-2: #A7BDAF;
-  --ink-3: #7E9587;
-  --line: rgba(237, 243, 236, 0.11);
-  --line-2: rgba(237, 243, 236, 0.16);
-  --line-soft: rgba(237, 243, 236, 0.07);
-  /* ---- the one signal accent: luminous leaf-green (rationed) ---- */
-  --accent: #6FDDA1;
-  --accent-2: #86E9B4;
-  --accent-ink: #052A1D;
-  --accent-soft: rgba(111, 221, 161, 0.14);
-  --accent-line: rgba(111, 221, 161, 0.34);
-  /* ---- calmer brand green: labels, icons, chips (NOT the accent) ---- */
-  --eyebrow: #4FC58A;
-  --grn: #2FA968;
-  --grn-deep: #17753F;
-  --grn-dark: #0B3D24;
-  /* ---- surfaces ---- */
-  --card: #10160F;
-  --card-2: #131B15;
-  --frame-bg: #0E140F;
-  --ring: rgba(237, 246, 239, 0.13);
-  /* ---- CTA ---- */
-  --btn-bg: var(--accent);
-  --btn-ink: var(--accent-ink);
-  --btn-hover: var(--accent-2);
-  /* ---- chips ---- */
-  --chip-grn-bg: rgba(47, 169, 104, 0.16);  --chip-grn-ink: #83DFA9;
-  --chip-amb-bg: rgba(232, 184, 75, 0.14);  --chip-amb-ink: #EACD84;
-  --chip-sage-bg: rgba(237, 243, 236, 0.08);--chip-sage-ink: #B9CBBE;
-  /* ---- warm counterpoint ---- */
-  --amber: #E8B84B;
-  --amber-line: rgba(232, 184, 75, 0.45);
-  --white: #FFFFFF;
-  --nav-bg: rgba(10, 15, 12, 0.72);
-  --focus: var(--accent);
-  --sel-bg: rgba(111, 221, 161, 0.30);
-  /* ---- glow (dark elevation = ring + green ambient, not black drop) ---- */
-  --glow: rgba(66, 200, 130, 0.24);
-  --glow-warm: rgba(232, 184, 75, 0.10);
-  --tile-shadow-hover: 0 26px 60px -34px rgba(2, 30, 17, 0.95);
-  --card-shadow: 0 24px 60px -34px rgba(2, 24, 14, 0.85);
-  --nav-shadow: 0 14px 40px -30px rgba(2, 24, 14, 0.7);
-  /* ---- scrims (always dark) ---- */
-  --backdrop: rgba(5, 14, 9, 0.66);
-  --btn-shadow: 0 1px 2px rgba(3, 20, 12, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(3, 20, 12, 0.35), 0 18px 40px -16px rgba(66, 200, 130, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(3, 20, 12, 0.5);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --paper: #FAF9F3;
-    --paper-2: #F4F2E8;
-    --ink: #0F1F16;
-    --ink-2: #43584C;
-    --ink-3: #5B6C61;
-    --line: rgba(15, 31, 22, 0.12);
-    --line-2: rgba(15, 31, 22, 0.18);
-    --line-soft: rgba(15, 31, 22, 0.07);
-    --accent: #17753F;
-    --accent-2: #0B3D24;
-    --accent-ink: #FFFFFF;
-    --accent-soft: rgba(23, 117, 63, 0.10);
-    --accent-line: rgba(23, 117, 63, 0.30);
-    --eyebrow: #1C7A44;
-    --card: #FFFFFF;
-    --card-2: #FFFFFF;
-    --frame-bg: #FFFFFF;
-    --ring: rgba(15, 31, 22, 0.14);
-    --btn-bg: var(--accent);
-    --btn-ink: #FFFFFF;
-    --btn-hover: #0B3D24;
-    --chip-grn-bg: #E3F1E8;  --chip-grn-ink: #17753F;
-    --chip-amb-bg: #F6ECD2;  --chip-amb-ink: #745510;
-    --chip-sage-bg: #E9F0EA; --chip-sage-ink: #3D5A48;
-    --nav-bg: rgba(250, 249, 243, 0.8);
-    --focus: #17753F;
-    --sel-bg: rgba(47, 169, 104, 0.24);
-    --glow: rgba(23, 117, 63, 0.14);
-    --glow-warm: rgba(232, 184, 75, 0.16);
-    --tile-shadow-hover: 0 3px 8px rgba(11, 61, 36, 0.08), 0 26px 54px -28px rgba(11, 61, 36, 0.28);
-    --card-shadow: 0 2px 6px rgba(11, 61, 36, 0.06), 0 24px 50px -30px rgba(11, 61, 36, 0.26);
-    --nav-shadow: 0 12px 32px -26px rgba(11, 61, 36, 0.3);
-    --backdrop: rgba(5, 14, 9, 0.82);
-  }
-}
-
-/* ================= Base ================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-html.modal-open { overflow: hidden; }
-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.6;
-  font-size: 15px;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-/* Green-cast ambient wash on the dark canvas (behind everything). */
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 22% 0%, rgba(30, 110, 68, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(24, 96, 60, 0.12), transparent 62%);
-}
-@media (prefers-color-scheme: light) {
-  body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(23, 117, 63, 0.05), transparent 60%),
-    radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
-.navwrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--sel-bg); color: var(--ink); }
-::-moz-selection { background: var(--sel-bg); color: var(--ink); }
-
-.skip {
-  position: absolute; left: -9999px; top: 0; z-index: 200;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 10px 18px; border-radius: 0 0 10px 0;
-  font-weight: 600; text-decoration: none; font-size: 14px;
-}
-.skip:focus-visible { left: 0; }
-
-/* ================= Buttons & links ================= */
-.btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 14px 28px; border-radius: 999px;
-  font-size: 15px; font-weight: 600; text-decoration: none;
-  box-shadow: var(--btn-shadow);
-  transition: background 0.22s ease,
-              transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn:hover {
-  background: var(--btn-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--btn-shadow-hover);
-}
-.btn:active { transform: translateY(0); transition-duration: 0.1s; box-shadow: var(--btn-shadow-active); }
-.btn svg { width: 17px; height: 17px; flex: none; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.btn:hover svg { transform: translateY(2px); }
-.btn.sm { padding: 9px 19px; font-size: 14px; }
-/* Holds the button's place until there is a store page to link to. */
-.btn.soon { pointer-events: none; white-space: nowrap; }
-.tlink {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 15px; font-weight: 600; color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--line-2); text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-.tlink:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-/* ================= Nav ================= */
-.navbar {
-  position: sticky; top: 0; z-index: 90;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-.navbar.scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: var(--nav-shadow);
-}
-.navbar nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
-.brand span { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links a:not(.btn) {
-  font-size: 14px; font-weight: 500; color: var(--ink-2);
-  text-decoration: none; padding: 8px 13px; border-radius: 8px;
-  transition: color 0.15s ease;
-}
-.nav-links a:not(.btn):hover { color: var(--ink); }
-.nav-links .btn { margin-left: 10px; }
-.nav-toggle {
-  display: none;
-  width: 42px; height: 42px; border-radius: 11px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--ink);
-  align-items: center; justify-content: center; cursor: pointer;
-}
-.nav-toggle svg { width: 20px; height: 20px; }
-
-/* Mobile nav sheet */
-dialog.navsheet {
-  position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
-  width: 100%; max-width: none; height: auto; max-height: none;
-  background: transparent;
-}
-dialog.navsheet::backdrop {
-  background: var(--backdrop);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.navsheet-panel {
-  background: var(--card); border-bottom: 1px solid var(--line-2);
-  padding: 16px 22px 24px;
-  box-shadow: var(--nav-shadow);
-}
-.navsheet-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 14px; }
-.navsheet-links { display: flex; flex-direction: column; gap: 2px; }
-.navsheet-links a:not(.btn) {
-  font-size: 17px; font-weight: 500; color: var(--ink);
-  text-decoration: none; padding: 13px 6px; border-radius: 10px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.navsheet-links .btn { margin-top: 16px; justify-content: center; }
-.nav-close {
-  width: 40px; height: 40px; border-radius: 999px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--ink-2);
-  display: grid; place-items: center; cursor: pointer;
-}
-.nav-close svg { width: 16px; height: 16px; }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes dlg-fade { from { opacity: 0; } to { opacity: 1; } }
-  dialog.navsheet[open]::backdrop { animation: dlg-fade 0.32s ease both; }
-  @keyframes sheet-in { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
-  dialog.navsheet[open] .navsheet-panel { animation: sheet-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-}
-
-/* ================= Page header ================= */
-header.page { position: relative; padding: clamp(72px, 9vw, 110px) 0 clamp(40px, 5vw, 56px); }
-header.page::before {
-  content: ""; position: absolute; left: 50%; top: -140px; transform: translateX(-50%);
-  width: min(960px, 120%); height: 520px; z-index: -1; pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 42%, var(--glow), transparent 70%);
-  filter: blur(24px);
-}
-.eyebrow {
-  display: block; font-size: 13px; font-weight: 600;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--eyebrow); margin-bottom: 20px;
-}
-h1 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(40px, 6.6vw, 64px); line-height: 1.02;
-  letter-spacing: -0.03em; font-weight: 600; text-wrap: balance;
-}
-.lede { margin-top: 22px; font-size: 21px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; }
-.lede strong { color: var(--ink); font-weight: 600; }
-
-/* ================= Article ================= */
-main { padding-bottom: clamp(84px, 10vw, 128px); }
-main p { color: var(--ink-2); }
-main p + p { margin-top: 14px; }
-main p strong { color: var(--ink); font-weight: 600; }
-
-.not-list { list-style: none; margin: 26px 0 0; }
-.not-list li {
-  border-top: 1px solid var(--line-soft); padding: 15px 2px;
-  color: var(--ink-2); font-size: 15px; line-height: 1.55;
-}
-.not-list li:last-child { border-bottom: 1px solid var(--line-soft); }
-.not-list strong {
-  color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px;
-}
-.not-list em { font-style: italic; }
-
-h2.crit-head {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.02em; font-weight: 600;
-  margin-top: clamp(56px, 7vw, 76px);
-}
-.crit-sub { margin-top: 12px; font-size: 15px; }
-
-/* The five criteria — card grammar from the homepage bento tiles. */
-.crit { counter-reset: crit; list-style: none; margin-top: 26px; }
-.crit li {
-  counter-increment: crit;
-  border: 1px solid var(--line); border-radius: 24px;
-  background: var(--card); box-shadow: var(--card-shadow);
-  padding: 26px 30px 24px; margin-top: 18px;
-  position: relative;
-  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.26s cubic-bezier(0.2, 0.7, 0.2, 1),
-              border-color 0.26s ease;
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .crit li:hover { transform: translateY(-4px); box-shadow: var(--tile-shadow-hover); border-color: var(--line-2); }
-}
-.crit li::before {
-  content: "0" counter(crit);
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: 15px; font-style: italic; font-weight: 500; color: var(--eyebrow);
-  letter-spacing: 0.04em;
-  display: block; margin-bottom: 8px;
-}
-.crit h3 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(20px, 2.6vw, 24px); line-height: 1.2;
-  letter-spacing: -0.015em; font-weight: 600; text-wrap: balance;
-  padding-right: 96px;
-}
-.crit p { margin-top: 10px; font-size: 15px; }
-.status {
-  position: absolute; top: 26px; right: 26px;
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 5px 12px; border-radius: 999px; white-space: nowrap;
-}
-.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status.shipped  { background: var(--chip-grn-bg);  color: var(--chip-grn-ink); }
-.status.building { background: var(--chip-amb-bg);  color: var(--chip-amb-ink); }
-.status.planned  { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
-@media (max-width: 560px) {
-  .crit h3 { padding-right: 0; }
-  .status { position: static; margin-top: 12px; }
-}
-
-.close { margin-top: clamp(56px, 7vw, 76px); }
-.close .ctas { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
-
-/* ================= Footer ================= */
-footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.foot p { font-size: 13px; color: var(--ink-3); }
-.foot .links { display: flex; gap: 26px; flex-wrap: wrap; }
-.foot .links a { font-size: 13px; color: var(--ink-3); text-decoration: none; }
-.foot .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-/* ================= Reduced motion & responsive ================= */
-@media (prefers-reduced-motion: reduce) {
-  .btn, .btn svg, .navbar, .crit li { transition: none; }
-  .btn:hover, .btn:hover svg, .crit li:hover { transform: none; }
-}
-@media (max-width: 680px) {
-  .nav-links { display: none; }
-  .nav-toggle { display: inline-flex; }
-}
-@media (max-width: 640px) {
-  .wrap, .navwrap { padding: 0 20px; }
-  .lede { font-size: 19px; }
-  .crit li { padding: 22px 22px 22px; }
-  .status { top: 22px; right: 22px; }
-}
-</style>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className = "js";</script>
 </head>
-<body>
-
+<body class="plain">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="navbar" id="navbar">
-  <div class="navwrap">
+<header class="site-head">
+  <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
+      <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
       <div class="nav-links">
-        <a href="building-next.html">Building next</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#reef">The Reef</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="building-next.html">What&rsquo;s next</a>
+        <a href="index.html#faq">FAQ</a>
         <span class="btn sm soon">Coming to the App Store</span>
       </div>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="nav-toggle" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg>
       </button>
     </nav>
   </div>
-</div>
+</header>
 
-<header class="page">
+<main id="main">
+<header class="page-head">
   <div class="wrap">
-    <span class="eyebrow">The idea Weektide is built around</span>
+    <a class="back" href="./"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7H3m0 0 3.5-3.5M3 7l3.5 3.5"/></svg>Weektide</a>
+    <p class="kicker">The idea Weektide is built around</p>
     <h1>What is a shared life planner?</h1>
     <p class="lede">Most people don't plan their life in an app. They plan it across
     <strong>a calendar, a list app, a group chat, and one person's memory</strong>, and the
@@ -409,154 +58,146 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
   </div>
 </header>
 
-<main id="main">
+<div class="article wide">
   <div class="wrap">
-
-    <p>It's easiest to define by what it isn't:</p>
-    <ul class="not-list">
-      <li><strong>Not a to-do app with sharing bolted on.</strong> To-do apps are built for
-      one person; "sharing" usually means someone forwards you a screenshot of their list.</li>
-      <li><strong>Not a family calendar display.</strong> A calendar that shows the plan
-      still leaves one person to do all the noticing, entering and maintaining.
-      <em>The calendar shows your week; it doesn't plan it.</em></li>
-      <li><strong>Not a work tool that follows you home.</strong> The moment dinner plans
-      come with a board and someone to answer to, the relationship has a manager. Nobody
-      wants to be someone's direct report at home.</li>
-      <li><strong>Not a scheduler that assumes your week repeats.</strong> Rosters drop,
-      placements start, shifts swap. A planner built on "weekly recurring" breaks exactly
-      when life gets hard.</li>
+    <div class="prose">
+      <p>It's easiest to define by what it isn't:</p>
+    </div>
+    <ul class="nots">
+      <li><span aria-hidden="true">Not</span><div><strong>A to-do app with sharing bolted on.</strong>
+      To-do apps are built for one person; "sharing" usually means someone forwards you a
+      screenshot of their list.</div></li>
+      <li><span aria-hidden="true">Not</span><div><strong>A family calendar display.</strong>
+      A calendar that shows the plan still leaves one person to do all the noticing, entering
+      and maintaining. <em>The calendar shows your week; it doesn't plan it.</em></div></li>
+      <li><span aria-hidden="true">Not</span><div><strong>A work tool that follows you home.</strong>
+      The moment dinner plans come with a board and someone to answer to, the relationship has
+      a manager. Nobody wants to be someone's direct report at home.</div></li>
+      <li><span aria-hidden="true">Not</span><div><strong>A scheduler that assumes your week repeats.</strong>
+      Rosters drop, placements start, shifts swap. A planner built on "weekly recurring" breaks
+      exactly when life gets hard.</div></li>
     </ul>
 
-    <h2 class="crit-head">The five criteria</h2>
-    <p class="crit-sub">A shared life planner is an app that meets all five. Weektide is being
-    built to meet them, and this page says honestly how far along each one is.</p>
+    <section class="rules" style="padding-block:0">
+      <h2>The five criteria</h2>
+      <p>A shared life planner is an app that meets all five. Weektide is being
+      built to meet them, and this page says honestly how far along each one is.</p>
+    </section>
+    <div class="ledger" style="margin-top:30px">
+      <article class="entry">
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <div class="entry-top">
+            <h3>A task and its time are one object.</h3>
+            <span class="status shipped">Shipped</span>
+          </div>
+          <p>A to-do with a date isn't a note about time; it <strong>is</strong> time. In Weektide,
+          tasks carry durations and sit on the same grid as events, so a 90-minute job takes
+          90 minutes of your week. List items land on the calendar in their list's colour,
+          on both calendars when the list is shared.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <div class="entry-top">
+            <h3>Sharing is consent-based, with a privacy gradient.</h3>
+            <span class="status shipped">Shipped · deepening</span>
+          </div>
+          <p>Sharing is an invitation you accept, not an account you're conscripted into.
+          You choose which lists are shared; habits and focus stay yours unless you share them too.
+          The first rung of the gradient shipped: mark a private task &ldquo;Show as
+          Busy&rdquo; and they see you're <em>busy</em> from 3 to 5, but not <em>why</em>.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <div class="entry-top">
+            <h3>Plans are made against real capacity.</h3>
+            <span class="status building">Building</span>
+          </div>
+          <p>A two-hour gap after a long shift is not two hours of energy. The first slice
+          shipped: the day view shows how much a day really holds before you put more on it.
+          The harder part is still being built: energy, commutes, recovery.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <span class="n" aria-hidden="true">04</span>
+        <div>
+          <div class="entry-top">
+            <h3>When a day collapses, the plan recovers.</h3>
+            <span class="status shipped">Shipped</span>
+          </div>
+          <p>Instead of a wall of overdue red or a silent reshuffle behind your back, Weektide
+          asks a calm question, &ldquo;didn't go to plan?&rdquo;, then walks you through a
+          re-plan you approve, move by move. A bad day is something to recover from.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <span class="n" aria-hidden="true">05</span>
+        <div>
+          <div class="entry-top">
+            <h3>The app does the noticing, so no person has to.</h3>
+            <span class="status shipped">Shipped · v0</span>
+          </div>
+          <p>The heaviest work in a shared life isn't doing the tasks; it's noticing them.
+          &ldquo;Add from Text&rdquo; turns pasted emails, rosters and announcements into
+          proposals you approve, on your device. Photos and PDFs come next, so the plan
+          stops living in one person's head.</p>
+        </div>
+      </article>
+    </div>
 
-    <ol class="crit">
-      <li>
-        <h3>A task and its time are one object.</h3>
-        <span class="status shipped">Shipped</span>
-        <p>A to-do with a date isn't a note about time; it <strong>is</strong> time. In Weektide,
-        tasks carry durations and sit on the same grid as events, so a 90-minute job takes
-        90 minutes of your week. List items land on the calendar in their list's colour,
-        on both calendars when the list is shared.</p>
-      </li>
-      <li>
-        <h3>Sharing is consent-based, with a privacy gradient.</h3>
-        <span class="status shipped">Shipped · deepening</span>
-        <p>Sharing is an invitation you accept, not an account you're conscripted into.
-        You choose which lists are shared; habits and focus stay yours unless you share them too.
-        The first rung of the gradient shipped: mark a private task &ldquo;Show as
-        Busy&rdquo; and they see you're <em>busy</em> from 3 to 5, but not <em>why</em>.</p>
-      </li>
-      <li>
-        <h3>Plans are made against real capacity.</h3>
-        <span class="status building">Building</span>
-        <p>A two-hour gap after a long shift is not two hours of energy. The first slice
-        shipped: the day view shows how much a day really holds before you put more on it.
-        The harder part is still being built: energy, commutes, recovery.</p>
-      </li>
-      <li>
-        <h3>When a day collapses, the plan recovers.</h3>
-        <span class="status shipped">Shipped</span>
-        <p>Instead of a wall of overdue red or a silent reshuffle behind your back, Weektide
-        asks a calm question, &ldquo;didn't go to plan?&rdquo;, then walks you through a
-        re-plan you approve, move by move. A bad day is something to recover from.</p>
-      </li>
-      <li>
-        <h3>The app does the noticing, so no person has to.</h3>
-        <span class="status shipped">Shipped · v0</span>
-        <p>The heaviest work in a shared life isn't doing the tasks; it's noticing them.
-        &ldquo;Add from Text&rdquo; turns pasted emails, rosters and announcements into
-        proposals you approve, on your device. Photos and PDFs come next, so the plan
-        stops living in one person's head.</p>
-      </li>
-    </ol>
-
-    <div class="close">
+    <div class="closing">
       <p><strong>Who counts as "the people you plan with"?</strong> Whoever carries the
       load alongside you: family, a housemate, the person you split the bills with. Weektide
       connects you with each of them individually — every connection is its own invitation,
       accepted by them, and everyone sees only what you've marked shared.</p>
-      <div class="ctas">
+      <div class="hero-ctas">
         <span class="btn soon">Coming to the App Store</span>
-        <a class="tlink" href="building-next.html">See what's shipped and what's next</a>
+        <a class="link" href="building-next.html">See what's shipped and what's next
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4"/></svg>
+        </a>
       </div>
     </div>
-
   </div>
+</div>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <p>© 2026 Weektide · Built in Perth</p>
-    <div class="links">
-      <a href="index.html">Home</a>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="shared-life-planner.html">What is a shared life planner?</a>
       <a href="building-next.html">Building next</a>
       <a href="privacy.html">Privacy</a>
-      <a href="https://github.com/MrMaster08/weektide-site/issues">Support</a>
-    </div>
+      <a href="index.html#support">Support</a>
+    </nav>
+    <p class="foot-note">© 2026 Weektide · Built in Perth</p>
   </div>
 </footer>
 
-<!-- ============ Mobile nav sheet ============ -->
-<dialog class="navsheet" id="navsheet" aria-label="Menu">
-  <div class="navsheet-panel">
-    <div class="navsheet-top">
-      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
-      <button class="nav-close" type="button" aria-label="Close menu" autofocus>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+<!-- Mobile menu -->
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <a class="brand" href="./"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
       </button>
     </div>
-    <div class="navsheet-links">
-      <a href="building-next.html">Building next</a>
+    <div class="sheet-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#reef">The Reef</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="building-next.html">What&rsquo;s next</a>
+      <a href="index.html#faq">FAQ</a>
       <span class="btn soon">Coming to the App Store</span>
     </div>
   </div>
 </dialog>
 
-<script>
-(function () {
-  "use strict";
-
-  /* Sticky nav: hairline appears once the page scrolls — same as the homepage. */
-  var bar = document.getElementById("navbar");
-  var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* Mobile nav sheet — same behaviour as the homepage. */
-  var sheet = document.getElementById("navsheet");
-  var navBtn = document.getElementById("nav-toggle");
-  if (sheet && navBtn && typeof sheet.showModal === "function") {
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var lock = function () {
-      var gap = window.innerWidth - document.documentElement.clientWidth;
-      document.documentElement.classList.add("modal-open");
-      if (gap > 0) document.body.style.paddingRight = gap + "px";
-    };
-    var unlock = function () {
-      document.documentElement.classList.remove("modal-open");
-      document.body.style.paddingRight = "";
-    };
-    var closeSheet = function () {
-      if (sheet.classList.contains("closing")) return;
-      if (reduced.matches) { sheet.close(); return; }
-      sheet.classList.add("closing");
-      window.setTimeout(function () { sheet.classList.remove("closing"); sheet.close(); }, 220);
-    };
-    navBtn.addEventListener("click", function () { lock(); sheet.showModal(); });
-    sheet.addEventListener("close", unlock);
-    sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(); });
-    sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
-    sheet.querySelector(".nav-close").addEventListener("click", closeSheet);
-    sheet.querySelectorAll(".navsheet-links a").forEach(function (a) {
-      a.addEventListener("click", function () { closeSheet(); });
-    });
-  } else if (navBtn) {
-    navBtn.hidden = true;
-  }
-})();
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -4,370 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Weektide</title>
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C120E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FAF9F3" media="(prefers-color-scheme: light)">
+<meta name="description" content="The data Weektide stores, the data it sends, and how you delete it.">
+<link rel="canonical" href="https://weektide.com/privacy.html">
+<meta property="og:site_name" content="Weektide">
+<meta property="og:title" content="Privacy — Weektide">
+<meta property="og:description" content="The data Weektide stores, the data it sends, and how you delete it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weektide.com/privacy.html">
+<meta property="og:image" content="https://weektide.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D2228" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   WEEKTIDE — botanical premium, dark-first.
-   Tokens are copied verbatim from index.html so every page reads
-   as one system; the warm-cream light scheme overrides below.
-   ============================================================ */
-:root {
-  color-scheme: dark;
-  --paper: #0A0F0C;
-  --paper-2: #0C120E;
-  --ink: #EDF3EC;
-  --ink-2: #A7BDAF;
-  --ink-3: #7E9587;
-  --line: rgba(237, 243, 236, 0.11);
-  --line-2: rgba(237, 243, 236, 0.16);
-  --line-soft: rgba(237, 243, 236, 0.07);
-  --accent: #6FDDA1;
-  --accent-2: #86E9B4;
-  --accent-ink: #052A1D;
-  --accent-soft: rgba(111, 221, 161, 0.14);
-  --accent-line: rgba(111, 221, 161, 0.34);
-  --eyebrow: #4FC58A;
-  --grn: #2FA968;
-  --grn-deep: #17753F;
-  --grn-dark: #0B3D24;
-  --card: #10160F;
-  --card-2: #131B15;
-  --ring: rgba(237, 246, 239, 0.13);
-  --btn-bg: var(--accent);
-  --btn-ink: var(--accent-ink);
-  --btn-hover: var(--accent-2);
-  --amber: #E8B84B;
-  --nav-bg: rgba(10, 15, 12, 0.72);
-  --focus: var(--accent);
-  --sel-bg: rgba(111, 221, 161, 0.30);
-  --glow: rgba(66, 200, 130, 0.24);
-  --nav-shadow: 0 14px 40px -30px rgba(2, 24, 14, 0.7);
-  --btn-shadow: 0 1px 2px rgba(3, 20, 12, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(3, 20, 12, 0.35), 0 18px 40px -16px rgba(66, 200, 130, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(3, 20, 12, 0.5);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --paper: #FAF9F3;
-    --paper-2: #F4F2E8;
-    --ink: #0F1F16;
-    --ink-2: #43584C;
-    --ink-3: #5B6C61;
-    --line: rgba(15, 31, 22, 0.12);
-    --line-2: rgba(15, 31, 22, 0.18);
-    --line-soft: rgba(15, 31, 22, 0.07);
-    --accent: #17753F;
-    --accent-2: #0B3D24;
-    --accent-ink: #FFFFFF;
-    --accent-soft: rgba(23, 117, 63, 0.10);
-    --accent-line: rgba(23, 117, 63, 0.30);
-    --eyebrow: #1C7A44;
-    --card: #FFFFFF;
-    --card-2: #FFFFFF;
-    --ring: rgba(15, 31, 22, 0.14);
-    --btn-bg: var(--accent);
-    --btn-ink: #FFFFFF;
-    --btn-hover: #0B3D24;
-    --nav-bg: rgba(250, 249, 243, 0.8);
-    --focus: #17753F;
-    --sel-bg: rgba(47, 169, 104, 0.24);
-    --glow: rgba(23, 117, 63, 0.14);
-    --nav-shadow: 0 12px 32px -26px rgba(11, 61, 36, 0.3);
-  }
-}
-
-/* ================= Base ================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.7;
-  font-size: 15px;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-/* Green-cast ambient wash on the dark canvas (behind everything). */
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 22% 0%, rgba(30, 110, 68, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(24, 96, 60, 0.12), transparent 62%);
-}
-@media (prefers-color-scheme: light) {
-  body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(23, 117, 63, 0.05), transparent 60%),
-    radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
-.navwrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--sel-bg); color: var(--ink); }
-::-moz-selection { background: var(--sel-bg); color: var(--ink); }
-
-.skip {
-  position: absolute; left: -9999px; top: 0; z-index: 200;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 10px 18px; border-radius: 0 0 10px 0;
-  font-weight: 600; text-decoration: none; font-size: 14px;
-}
-.skip:focus-visible { left: 0; }
-
-/* ================= Buttons ================= */
-.btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 14px 28px; border-radius: 999px;
-  font-size: 15px; font-weight: 600; text-decoration: none;
-  box-shadow: var(--btn-shadow);
-  transition: background 0.22s ease,
-              transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn:hover {
-  background: var(--btn-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--btn-shadow-hover);
-}
-.btn:active { transform: translateY(0); transition-duration: 0.1s; box-shadow: var(--btn-shadow-active); }
-.btn.sm { padding: 9px 19px; font-size: 14px; }
-/* Holds the button's place until there is a store page to link to. */
-.btn.soon { pointer-events: none; white-space: nowrap; }
-
-/* ================= Nav ================= */
-.navbar {
-  position: sticky; top: 0; z-index: 90;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-.navbar.scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: var(--nav-shadow);
-}
-.navbar nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
-.brand span { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links .btn { margin-left: 10px; }
-
-/* ================= Policy page ================= */
-main { position: relative; padding: clamp(48px, 7vw, 72px) 0 clamp(84px, 10vw, 128px); }
-main::before {
-  content: ""; position: absolute; left: 50%; top: -180px; transform: translateX(-50%);
-  width: min(960px, 120%); height: 520px; z-index: -1; pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 42%, var(--glow), transparent 70%);
-  filter: blur(24px);
-}
-.back {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 14px; font-weight: 600; color: var(--ink-2);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-h1 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(38px, 6vw, 56px); line-height: 1.04;
-  letter-spacing: -0.03em; font-weight: 600; text-wrap: balance;
-  margin: 22px 0 8px;
-}
-h2 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(21px, 2.8vw, 25px); line-height: 1.2;
-  letter-spacing: -0.015em; font-weight: 600; text-wrap: balance;
-  margin: 38px 0 8px;
-}
-p, li { font-size: 15px; color: var(--ink-2); }
-p strong, li strong { color: var(--ink); font-weight: 600; }
-ul { padding-left: 22px; margin-top: 6px; }
-main a:not(.back) { color: var(--accent); font-weight: 600; }
-.updated { font-size: 13px; color: var(--ink-3); margin-bottom: 26px; }
-
-/* ================= Reduced motion & responsive ================= */
-@media (prefers-reduced-motion: reduce) {
-  .btn, .navbar { transition: none; }
-  .btn:hover { transform: none; }
-}
-@media (max-width: 640px) {
-  .wrap, .navwrap { padding: 0 20px; }
-  .btn.sm { padding: 8px 14px; font-size: 13px; }
-}
-</style>
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className = "js";</script>
 </head>
-<body>
-
+<body class="plain">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="navbar" id="navbar">
-  <div class="navwrap">
+<header class="site-head">
+  <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
+      <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
       <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#reef">The Reef</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="building-next.html">What&rsquo;s next</a>
+        <a href="index.html#faq">FAQ</a>
         <span class="btn sm soon">Coming to the App Store</span>
       </div>
+      <button class="nav-toggle" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="./"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7H3m0 0 3.5-3.5M3 7l3.5 3.5"/></svg>Weektide</a>
+    <p class="kicker">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated 22 December 2026</p>
+  </div>
+</header>
+
+<div class="article with-toc">
+  <div class="wrap">
+    <div class="prose">
+      <p>This page lists the data Weektide stores, the data it sends, and how you
+      delete it.</p>
+
+      <h2 id="your-data-lives-on-your-device">Your data lives on your device</h2>
+      <p>Weektide stores your tasks, lists, habits, focus sessions and settings on
+      your Mac or iPhone. It has no ads and no tracking code, and Weektide does not
+      sell data. What you write stays on your device unless you turn on sync.</p>
+
+      <h2 id="the-launch-count">The launch count</h2>
+      <p>Each time you open Weektide, the app sends a random identifier made for
+      this count, along with the platform, app version, OS version and device model.
+      The server keeps those details, the first and latest launch times, and the
+      number of launches. The app sends this with sync on or off. It leaves out your
+      name, email, account and everything you write.</p>
+
+      <h2 id="if-you-use-icloud-sync">If you use iCloud sync</h2>
+      <p>iCloud sync is optional and free. Weektide stores your synced content in
+      your own private iCloud database. You don't need a Weektide account, and
+      nothing you sync this way goes to the Weektide server.</p>
+
+      <h2 id="if-you-create-a-weektide-account">If you create a Weektide account</h2>
+      <p>Weektide Cloud is optional too. It runs on Microsoft Azure. When you create
+      an account, the server stores:</p>
+      <ul>
+        <li>Your email address and display name.</li>
+        <li>A hash of your password. The server does not store the password itself.</li>
+        <li>When you created the account and when you last signed in.</li>
+        <li>Whether you confirmed your email address, and any free Plus access we
+        gave your account.</li>
+        <li>A random identifier for each device that syncs.</li>
+        <li>The content you sync: tasks, lists, folders, tags, habits, comments,
+        focus sessions, templates, saved filters and shared activity. Files you
+        attach to a task are not uploaded. If you share the task, the server
+        stores the file names in the record of changes.</li>
+        <li>The people you connect with and any pending invitations.</li>
+      </ul>
+      <p>The server keeps a history of synced changes, including earlier versions of
+      items you edit or delete. That history stays until you delete your account.</p>
+      <p>To limit abuse, the server records the IP address behind each sign-up,
+      failed sign-in, password reset request, verification email request and
+      invitation. For all of these except sign-up, it also stores a hash of the
+      email address involved. It clears entries older than one day when it next
+      records a request of that type.</p>
+      <p>Weektide sends verification and password reset emails through Resend, which
+      receives your email address and the message.</p>
+
+      <h2 id="sharing">Sharing</h2>
+      <p>When you invite someone, they can see your email address and display name.
+      You can see their display name before they accept, and Weektide tells you if no
+      account uses that address.
+      Once they accept, they receive the items you share, comments on them and a
+      record of changes to them. A shared task also carries the names of its tags,
+      and the name of its list if you share that list. A shared list carries the name
+      of its folder. The record of changes includes the names of files you attach to a
+      shared task. If you mark a private task &ldquo;Show as Busy&rdquo;, they receive its
+      date, time and length without its title or notes. If you turn on sharing for
+      focus sessions, they see the length of each finished session and the name of its
+      task or subject.</p>
+      <p>Test versions from before the App Store release put two more things in that
+      record: the title of a task you marked as blocking a shared one, even a private
+      task, and the name or email address of each person you connected with or
+      disconnected from. Entries those versions made are still there.</p>
+      <p>When you stop sharing an item, Weektide removes it from their device the next
+      time they sync. The record of changes stays, including the item&rsquo;s name and the
+      start of each comment. Someone you connect with later receives that record too. A shared list stays on their device if they keep their own
+      tasks in it. You can disconnect from someone at any time. That stops new
+      changes, but items they already received can stay on their device.</p>
+
+      <h2 id="blocking-and-reporting">Blocking and reporting</h2>
+      <p>When you block someone, Weektide saves their account identifier, their
+      name and email address so you can recognise them, and the date. That list stays
+      on the device you used. It does not sync, and the Weektide server does not store it. While you are
+      signed in, the app on that device declines their invitations and ends any
+      connection with them. Block them on each device you use. Unblocking someone
+      removes them from the list.</p>
+      <p>Report opens an email to us. We receive your email address and what you
+      write.</p>
+
+      <h2 id="calendars">Calendars</h2>
+      <p>With your permission, Weektide reads the Apple calendars on your device. On Mac,
+      you can turn off the ones you don&rsquo;t want it to read, and if you set a calendar to two-way and edit an event in Weektide, the app saves
+      that edit to Apple Calendar. Weektide does not send your calendar events to
+      its server.</p>
+
+      <h2 id="purchases">Purchases</h2>
+      <p>Apple processes Weektide Plus subscriptions. Weektide never sees your payment
+      details.</p>
+
+      <h2 id="notifications">Notifications</h2>
+      <p>Your device schedules reminders and focus-session alerts itself.</p>
+
+      <h2 id="this-website">This website</h2>
+      <p>This site sets no cookies and does not count visits or clicks. An earlier
+      version counted Mac downloads and recorded the time of each one, without storing
+      who you are. GitHub hosts the site and may log your IP address. The site serves its
+      own fonts and loads nothing from other companies.</p>
+
+      <h2 id="deleting-your-data">Deleting your data</h2>
+      <p>To erase what the app stores on a device, including preferences, go to
+      Settings → Data → Delete All Data. This does not delete your Weektide account
+      or the copy in your iCloud. You can remove the iCloud copy in your device&rsquo;s iCloud storage
+      settings.</p>
+      <p>To delete your account, go to Settings → Sync on your Mac or Settings →
+      Account &amp; Sync on your iPhone. The server deletes your account, your connections and
+      the changes your account synced. These things remain:</p>
+      <ul>
+        <li>Copies on your own devices, until you erase them there.</li>
+        <li>Copies of shared items on the devices of people you shared with, and any
+        versions of those items they edited, which belong to their accounts.</li>
+        <li>The abuse-prevention entries described above, until the server clears
+        them.</li>
+        <li>If you made your account before Weektide moved to Microsoft Azure, a copy from
+        that time may remain in a paused database at Supabase, our previous provider.
+        Email us to ask about it.</li>
+      </ul>
+      <p>Deleting your account does not cancel a Weektide Plus subscription. Cancel
+      that in your App Store subscription settings.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Email <a href="mailto:hello@weektide.com">hello@weektide.com</a> with any
+      privacy question.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#your-data-lives-on-your-device">Your data lives on your device</a>
+      <a href="#the-launch-count">The launch count</a>
+      <a href="#if-you-use-icloud-sync">If you use iCloud sync</a>
+      <a href="#if-you-create-a-weektide-account">If you create a Weektide account</a>
+      <a href="#sharing">Sharing</a>
+      <a href="#blocking-and-reporting">Blocking and reporting</a>
+      <a href="#calendars">Calendars</a>
+      <a href="#purchases">Purchases</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#this-website">This website</a>
+      <a href="#deleting-your-data">Deleting your data</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </div>
-
-<main id="main">
-  <div class="wrap">
-  <a class="back" href="index.html">← Weektide</a>
-  <h1>Privacy policy</h1>
-  <p class="updated">Last updated 22 December 2026</p>
-
-  <p>This page lists the data Weektide stores, the data it sends, and how you
-  delete it.</p>
-
-  <h2>Your data lives on your device</h2>
-  <p>Weektide stores your tasks, lists, habits, focus sessions and settings on
-  your Mac or iPhone. It has no ads and no tracking code, and Weektide does not
-  sell data. What you write stays on your device unless you turn on sync.</p>
-
-  <h2>The launch count</h2>
-  <p>Each time you open Weektide, the app sends a random identifier made for
-  this count, along with the platform, app version, OS version and device model.
-  The server keeps those details, the first and latest launch times, and the
-  number of launches. The app sends this with sync on or off. It leaves out your
-  name, email, account and everything you write.</p>
-
-  <h2>If you use iCloud sync</h2>
-  <p>iCloud sync is optional and free. Weektide stores your synced content in
-  your own private iCloud database. You don't need a Weektide account, and
-  nothing you sync this way goes to the Weektide server.</p>
-
-  <h2>If you create a Weektide account</h2>
-  <p>Weektide Cloud is optional too. It runs on Microsoft Azure. When you create
-  an account, the server stores:</p>
-  <ul>
-    <li>Your email address and display name.</li>
-    <li>A hash of your password. The server does not store the password itself.</li>
-    <li>When you created the account and when you last signed in.</li>
-    <li>Whether you confirmed your email address, and any free Plus access we
-    gave your account.</li>
-    <li>A random identifier for each device that syncs.</li>
-    <li>The content you sync: tasks, lists, folders, tags, habits, comments,
-    focus sessions, templates, saved filters and shared activity. Files you
-    attach to a task are not uploaded. If you share the task, the server
-    stores the file names in the record of changes.</li>
-    <li>The people you connect with and any pending invitations.</li>
-  </ul>
-  <p>The server keeps a history of synced changes, including earlier versions of
-  items you edit or delete. That history stays until you delete your account.</p>
-  <p>To limit abuse, the server records the IP address behind each sign-up,
-  failed sign-in, password reset request, verification email request and
-  invitation. For all of these except sign-up, it also stores a hash of the
-  email address involved. It clears entries older than one day when it next
-  records a request of that type.</p>
-  <p>Weektide sends verification and password reset emails through Resend, which
-  receives your email address and the message.</p>
-
-  <h2>Sharing</h2>
-  <p>When you invite someone, they can see your email address and display name.
-  You can see their display name before they accept, and Weektide tells you if no
-  account uses that address.
-  Once they accept, they receive the items you share, comments on them and a
-  record of changes to them. A shared task also carries the names of its tags,
-  and the name of its list if you share that list. A shared list carries the name
-  of its folder. The record of changes includes the names of files you attach to a
-  shared task. If you mark a private task &ldquo;Show as Busy&rdquo;, they receive its
-  date, time and length without its title or notes. If you turn on sharing for
-  focus sessions, they see the length of each finished session and the name of its
-  task or subject.</p>
-  <p>Test versions from before the App Store release put two more things in that
-  record: the title of a task you marked as blocking a shared one, even a private
-  task, and the name or email address of each person you connected with or
-  disconnected from. Entries those versions made are still there.</p>
-  <p>When you stop sharing an item, Weektide removes it from their device the next
-  time they sync. The record of changes stays, including the item&rsquo;s name and the
-  start of each comment. Someone you connect with later receives that record too. A shared list stays on their device if they keep their own
-  tasks in it. You can disconnect from someone at any time. That stops new
-  changes, but items they already received can stay on their device.</p>
-
-  <h2>Blocking and reporting</h2>
-  <p>When you block someone, Weektide saves their account identifier, their
-  name and email address so you can recognise them, and the date. That list stays
-  on the device you used. It does not sync, and the Weektide server does not store it. While you are
-  signed in, the app on that device declines their invitations and ends any
-  connection with them. Block them on each device you use. Unblocking someone
-  removes them from the list.</p>
-  <p>Report opens an email to us. We receive your email address and what you
-  write.</p>
-
-  <h2>Calendars</h2>
-  <p>With your permission, Weektide reads the Apple calendars on your device. On Mac,
-  you can turn off the ones you don&rsquo;t want it to read, and if you set a calendar to two-way and edit an event in Weektide, the app saves
-  that edit to Apple Calendar. Weektide does not send your calendar events to
-  its server.</p>
-
-  <h2>Purchases</h2>
-  <p>Apple processes Weektide Plus subscriptions. Weektide never sees your payment
-  details.</p>
-
-  <h2>Notifications</h2>
-  <p>Your device schedules reminders and focus-session alerts itself.</p>
-
-  <h2>This website</h2>
-  <p>This site sets no cookies and does not count visits or clicks. An earlier
-  version counted Mac downloads and recorded the time of each one, without storing
-  who you are. GitHub hosts the site and may log your IP address. The site loads its
-  fonts from Google, so your browser contacts Google when you open a page.</p>
-
-  <h2>Deleting your data</h2>
-  <p>To erase what the app stores on a device, including preferences, go to
-  Settings → Data → Delete All Data. This does not delete your Weektide account
-  or the copy in your iCloud. You can remove the iCloud copy in your device&rsquo;s iCloud storage
-  settings.</p>
-  <p>To delete your account, go to Settings → Sync on your Mac or Settings →
-  Account &amp; Sync on your iPhone. The server deletes your account, your connections and
-  the changes your account synced. These things remain:</p>
-  <ul>
-    <li>Copies on your own devices, until you erase them there.</li>
-    <li>Copies of shared items on the devices of people you shared with, and any
-    versions of those items they edited, which belong to their accounts.</li>
-    <li>The abuse-prevention entries described above, until the server clears
-    them.</li>
-    <li>If you made your account before Weektide moved to Microsoft Azure, a copy from
-    that time may remain in a paused database at Supabase, our previous provider.
-    Email us to ask about it.</li>
-  </ul>
-  <p>Deleting your account does not cancel a Weektide Plus subscription. Cancel
-  that in your App Store subscription settings.</p>
-
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:hello@weektide.com">hello@weektide.com</a> with any
-  privacy question.</p>
-  </div>
 </main>
 
-<script>
-(function () {
-  "use strict";
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="shared-life-planner.html">What is a shared life planner?</a>
+      <a href="building-next.html">Building next</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#support">Support</a>
+    </nav>
+    <p class="foot-note">© 2026 Weektide · Built in Perth</p>
+  </div>
+</footer>
 
-  /* Sticky nav: hairline appears once the page scrolls — same as the homepage. */
-  var bar = document.getElementById("navbar");
-  var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+<!-- Mobile menu -->
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <a class="brand" href="./"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+      </button>
+    </div>
+    <div class="sheet-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#reef">The Reef</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="building-next.html">What&rsquo;s next</a>
+      <a href="index.html#faq">FAQ</a>
+      <span class="btn soon">Coming to the App Store</span>
+    </div>
+  </div>
+</dialog>
 
+<script src="assets/site.js" defer></script>
 </body>
 </html>
