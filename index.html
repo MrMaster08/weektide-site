@@ -5,1609 +5,618 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weektide — For weeks that don't repeat.</title>
 <meta name="description" content="Weektide keeps your changing schedule and the person you plan with in one place. Tasks, calendar, habits and focus for Mac and iPhone, built for roster drops, placement weeks and shift swaps. Free download, no account needed.">
+<link rel="canonical" href="https://weektide.com/">
+<meta property="og:site_name" content="Weektide">
 <meta property="og:title" content="Weektide — For weeks that don't repeat.">
 <meta property="og:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone, shared by choice with the person you plan with. Free download, no account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weektide.com/">
-<meta property="og:image" content="https://weektide.com/assets/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://weektide.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Weektide — For weeks that don't repeat.">
 <meta name="twitter:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone. Free download, no account needed.">
-<meta name="twitter:image" content="https://weektide.com/assets/icon-512.png">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C1218" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F8FAFB" media="(prefers-color-scheme: light)">
+<meta name="twitter:image" content="https://weektide.com/assets/og.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F6F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06161F" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   WEEKTIDE — botanical premium, dark-first.
-   Dark is the art-directed default; the warm-cream light scheme
-   is the editorial twin (overrides below). Every colour is a
-   custom property; the sole exception is the amber pen-ring SVG
-   in the hero, whose data-URI cannot read CSS variables.
-   ============================================================ */
-:root {
-  color-scheme: dark;
-  /* ---- canvas & ink (scheme-dependent) ---- */
-  --paper: #0A0E13;
-  --paper-2: #0C1218;
-  --ink: #EBF2F5;
-  --ink-2: #A5BCC6;
-  --ink-3: #7C929E;
-  --line: rgba(235, 242, 245, 0.11);
-  --line-2: rgba(235, 242, 245, 0.16);
-  --line-soft: rgba(235, 242, 245, 0.07);
-  /* ---- the one signal accent: luminous leaf-green (rationed) ---- */
-  --accent: #66D3E2;
-  --accent-2: #8AE2F0;
-  --accent-ink: #04222E;
-  --accent-soft: rgba(102, 211, 226, 0.14);
-  --accent-line: rgba(102, 211, 226, 0.34);
-  /* ---- calmer brand green: labels, icons, chips (NOT the accent) ---- */
-  --eyebrow: #4FB9CE;
-  --grn: #2C98B8;
-  --grn-deep: #105A8C;
-  --grn-dark: #0B3F63;
-  /* ---- surfaces ---- */
-  --card: #0F151C;
-  --card-2: #121A22;
-  --frame-bg: #0D1319;
-  --ring: rgba(235, 244, 248, 0.13);
-  /* ---- CTA ---- */
-  --btn-bg: var(--accent);
-  --btn-ink: var(--accent-ink);
-  --btn-hover: var(--accent-2);
-  /* ---- chips ---- */
-  --chip-grn-bg: rgba(44, 152, 184, 0.16);  --chip-grn-ink: #7FD4E8;
-  --chip-amb-bg: rgba(232, 184, 75, 0.14);  --chip-amb-ink: #EACD84;
-  --chip-sage-bg: rgba(235, 242, 245, 0.08);--chip-sage-ink: #B4C8D1;
-  /* ---- warm counterpoint ---- */
-  --amber: #E8B84B;
-  --amber-line: rgba(232, 184, 75, 0.45);
-  --white: #FFFFFF;
-  --nav-bg: rgba(9, 14, 19, 0.72);
-  --focus: var(--accent);
-  --sel-bg: rgba(102, 211, 226, 0.30);
-  /* ---- glow (dark elevation = ring + green ambient, not black drop) ---- */
-  --glow: rgba(58, 180, 208, 0.24);
-  --glow-warm: rgba(232, 184, 75, 0.10);
-  --frame-shadow: 0 40px 90px -40px rgba(2, 20, 30, 0.9);
-  --tile-shadow-hover: 0 26px 60px -34px rgba(1, 22, 34, 0.95);
-  --card-shadow: 0 24px 60px -34px rgba(1, 18, 28, 0.85);
-  --nav-shadow: 0 14px 40px -30px rgba(1, 18, 28, 0.7);
-  --shot-shadow: 0 44px 100px -46px rgba(0, 0, 0, 0.8);
-  --lb-shadow: drop-shadow(0 34px 70px rgba(0, 0, 0, 0.6));
-  --wn-shadow: 0 40px 90px -34px rgba(1, 16, 25, 0.85);
-  --img-shadow: none;
-  /* ---- dark bands (Reef, Download, Plus card) — constant across schemes ---- */
-  --band-top: #0B3350;
-  --band-bg: radial-gradient(120% 90% at 50% -10%, #11577E 0, transparent 60%),
-             linear-gradient(180deg, #0B3350 0%, #092A42 46%, #0A1219 100%);
-  --band-ink: #EBF4F8;
-  --band-mut: #A7C2CE;
-  --band-grn: #7CD7EA;
-  --band-line: rgba(235, 244, 248, 0.12);
-  --band-line-2: rgba(235, 244, 248, 0.18);
-  --band-sel-bg: rgba(124, 215, 234, 0.30);
-  --band-glow: rgba(86, 200, 226, 0.20);
-  --plus-bg: linear-gradient(168deg, #0D3A5C 0%, #07243A 100%);
-  --on-grn: #04222E;
-  /* ---- scrims (always dark) ---- */
-  --hint-bg: rgba(9, 15, 19, 0.7);
-  --backdrop: rgba(4, 11, 17, 0.66);
-  --scrim-mut: #CCDCE4;
-  --scrim-line: rgba(235, 244, 248, 0.24);
-  --scrim-btn: rgba(9, 15, 19, 0.55);
-  --scrim-btn-hover: rgba(9, 15, 19, 0.82);
-  --btn-shadow: 0 1px 2px rgba(2, 16, 25, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(2, 16, 25, 0.35), 0 18px 40px -16px rgba(58, 180, 208, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(2, 16, 25, 0.5);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --paper: #F8FAFB;
-    --paper-2: #EFF3F6;
-    --ink: #0D1B24;
-    --ink-2: #40525F;
-    --ink-3: #576874;
-    --line: rgba(13, 27, 36, 0.12);
-    --line-2: rgba(13, 27, 36, 0.18);
-    --line-soft: rgba(13, 27, 36, 0.07);
-    --accent: #105A8C;
-    --accent-2: #0B3F63;
-    --accent-ink: #FFFFFF;
-    --accent-soft: rgba(16, 90, 140, 0.10);
-    --accent-line: rgba(16, 90, 140, 0.30);
-    --eyebrow: #136B94;
-    --card: #FFFFFF;
-    --card-2: #FFFFFF;
-    --frame-bg: #FFFFFF;
-    --ring: rgba(13, 27, 36, 0.14);
-    --btn-bg: var(--accent);
-    --btn-ink: #FFFFFF;
-    --btn-hover: #0B3F63;
-    --chip-grn-bg: #E1EFF5;  --chip-grn-ink: #105A8C;
-    --chip-amb-bg: #F6ECD2;  --chip-amb-ink: #745510;
-    --chip-sage-bg: #E7EEF2; --chip-sage-ink: #3C5866;
-    --nav-bg: rgba(248, 250, 251, 0.8);
-    --focus: #105A8C;
-    --sel-bg: rgba(44, 152, 184, 0.24);
-    --glow: rgba(16, 90, 140, 0.14);
-    --glow-warm: rgba(232, 184, 75, 0.16);
-    --frame-shadow: 0 3px 9px rgba(9, 48, 76, 0.10), 0 34px 74px -30px rgba(9, 48, 76, 0.34);
-    --tile-shadow-hover: 0 3px 8px rgba(9, 48, 76, 0.08), 0 26px 54px -28px rgba(9, 48, 76, 0.28);
-    --card-shadow: 0 2px 6px rgba(9, 48, 76, 0.06), 0 24px 50px -30px rgba(9, 48, 76, 0.26);
-    --nav-shadow: 0 12px 32px -26px rgba(9, 48, 76, 0.3);
-    --shot-shadow: 0 44px 100px -40px rgba(9, 48, 76, 0.4);
-    --img-shadow: none;
-    --band-bg: radial-gradient(120% 90% at 50% -10%, #11577e 0, transparent 60%),
-               linear-gradient(180deg, #0B3350 0%, #092A42 55%, #071D30 100%);
-    --backdrop: rgba(4, 11, 17, 0.82);
-  }
-}
-
-/* ================= Base ================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.6;
-  font-size: 15px;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-/* Green-cast ambient wash on the dark canvas (behind everything). */
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 22% 0%, rgba(22, 88, 124, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(17, 77, 110, 0.12), transparent 62%);
-}
-@media (prefers-color-scheme: light) {
-  body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(16, 90, 140, 0.05), transparent 60%),
-    radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-.band :focus-visible { outline-color: var(--band-grn); }
-::selection { background: var(--sel-bg); color: var(--ink); }
-::-moz-selection { background: var(--sel-bg); color: var(--ink); }
-.band ::selection, .plan.plus ::selection { background: var(--band-sel-bg); color: var(--band-ink); }
-.band ::-moz-selection, .plan.plus ::-moz-selection { background: var(--band-sel-bg); color: var(--band-ink); }
-
-.skip {
-  position: absolute; left: -9999px; top: 0; z-index: 200;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 10px 18px; border-radius: 0 0 10px 0;
-  font-weight: 600; text-decoration: none; font-size: 14px;
-}
-.skip:focus-visible { left: 0; }
-
-/* ================= Type ================= */
-.display, h1, h2, .price-num, .step-num {
-  font-family: "Fraunces", Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-}
-h1 {
-  font-size: clamp(46px, 8.4vw, 90px);
-  line-height: 1.0;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-}
-h1 .accent {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--accent);
-}
-/* Hand-drawn pen ring around "don't repeat" — the amber SVG cannot read vars. */
-.pen {
-  position: relative;
-  display: inline-block;
-  padding: 0 0.16em;
-  /* The ring needs breathing room inside the span, but the trailing period
-     must sit tight against "repeat" — pull it back by the same amount. */
-  margin-right: -0.16em;
-}
-.pen svg {
-  position: absolute;
-  left: -0.14em; right: -0.14em; top: -0.16em; bottom: -0.14em;
-  width: calc(100% + 0.28em); height: calc(100% + 0.30em);
-  overflow: visible; pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pen svg path {
-    stroke-dasharray: 760; stroke-dashoffset: 760;
-    animation: pendraw 1.05s cubic-bezier(0.6, 0.1, 0.3, 1) 0.7s forwards;
-  }
-  @keyframes pendraw { to { stroke-dashoffset: 0; } }
-}
-h2 {
-  font-size: clamp(33px, 4.6vw, 54px);
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-  font-weight: 600;
-}
-h3.row-head {
-  font-family: "Fraunces", Georgia, serif;
-  font-optical-sizing: auto;
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-h1, h2, h3.row-head { text-wrap: balance; }
-.eyebrow {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--eyebrow);
-  margin-bottom: 22px;
-}
-/* Collapsed supporting scale: 13 caption / 15 body / 17 emphasized / 21 lede */
-.lede { font-size: 21px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; }
-.small { font-size: 13px; color: var(--ink-3); }
-
-/* ================= Buttons & links ================= */
-.btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 14px 28px; border-radius: 999px;
-  font-size: 15px; font-weight: 600; text-decoration: none;
-  box-shadow: var(--btn-shadow);
-  transition: background 0.22s ease,
-              transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn:hover {
-  background: var(--btn-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--btn-shadow-hover);
-}
-.btn:active { transform: translateY(0); transition-duration: 0.1s; box-shadow: var(--btn-shadow-active); }
-.btn svg { width: 17px; height: 17px; flex: none; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.btn:hover svg { transform: translateY(2px); }
-.btn.sm { padding: 9px 19px; font-size: 14px; }
-.band .btn { background: var(--band-grn); color: var(--on-grn); }
-.band .btn:hover { background: #8AE2F0; }
-.tlink {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 15px; font-weight: 600; color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--line-2); text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-.tlink:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.tlink svg { width: 15px; height: 15px; transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.tlink:hover svg { transform: translateY(2px); }
-
-/* ================= Nav ================= */
-.navbar {
-  position: sticky; top: 0; z-index: 90;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-.navbar.scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: var(--nav-shadow);
-}
-.navbar nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
-.brand span { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links a:not(.btn) {
-  font-size: 14px; font-weight: 500; color: var(--ink-2);
-  text-decoration: none; padding: 8px 13px; border-radius: 8px;
-  transition: color 0.15s ease;
-}
-.nav-links a:not(.btn):hover { color: var(--ink); }
-.nav-links .btn { margin-left: 10px; }
-.nav-toggle {
-  display: none;
-  width: 42px; height: 42px; border-radius: 11px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--ink);
-  align-items: center; justify-content: center; cursor: pointer;
-}
-.nav-toggle svg { width: 20px; height: 20px; }
-
-/* Mobile nav sheet */
-dialog.navsheet {
-  position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
-  width: 100%; max-width: none; height: auto; max-height: none;
-  background: transparent;
-}
-dialog.navsheet::backdrop {
-  background: var(--backdrop);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.navsheet-panel {
-  background: var(--card); border-bottom: 1px solid var(--line-2);
-  padding: 16px 22px 24px;
-  box-shadow: var(--nav-shadow);
-}
-.navsheet-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 14px; }
-.navsheet-links { display: flex; flex-direction: column; gap: 2px; }
-.navsheet-links a:not(.btn) {
-  font-size: 17px; font-weight: 500; color: var(--ink);
-  text-decoration: none; padding: 13px 6px; border-radius: 10px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.navsheet-links .btn { margin-top: 16px; justify-content: center; }
-.nav-close {
-  width: 40px; height: 40px; border-radius: 999px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--ink-2);
-  display: grid; place-items: center; cursor: pointer;
-}
-.nav-close svg { width: 16px; height: 16px; }
-
-/* ================= Hero ================= */
-.hero { padding: clamp(52px, 8vw, 92px) 0 0; text-align: center; position: relative; }
-.hero-glow {
-  position: absolute; left: 50%; top: -8%; transform: translateX(-50%);
-  width: min(1000px, 120%); height: 620px; z-index: -1; pointer-events: none;
-  background: radial-gradient(48% 50% at 50% 42%, var(--glow), transparent 70%);
-  filter: blur(20px);
-  will-change: transform;
-}
-.hero .newpill {
-  display: inline-flex; align-items: center; gap: 9px;
-  border: 0; background: none; padding: 0; cursor: pointer; font: inherit;
-  margin-bottom: 24px;
-}
-.newpill .dot {
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--accent-ink); background: var(--accent);
-  padding: 3px 9px; border-radius: 999px;
-}
-.newpill .lab {
-  font-size: 13px; font-weight: 600; color: var(--ink-2);
-  text-decoration: underline; text-decoration-color: var(--line-2);
-  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-.newpill:hover .lab { color: var(--ink); text-decoration-color: var(--ink-3); }
-.hero .eyebrow { margin-bottom: 20px; }
-.hero .lede { margin: 24px auto 0; max-width: 40ch; text-align: center; }
-.hero-ctas {
-  display: flex; align-items: center; justify-content: center;
-  gap: 24px; margin-top: 32px; flex-wrap: wrap;
-}
-.hero-trust { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
-
-/* Hero product composition */
-.hero-product {
-  position: relative;
-  max-width: 1000px;
-  margin: clamp(40px, 6vw, 68px) auto 0;
-  padding: 0 clamp(0px, 3vw, 40px);
-}
-.frame {
-  position: relative;
-  border-radius: 18px;
-  border: 1px solid var(--ring);
-  background: var(--frame-bg);
-  box-shadow: var(--frame-shadow);
-  overflow: hidden;
-}
-.frame::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-}
-.frame img { width: 100%; display: block; }
-.hero-product .glowpad {
-  position: absolute; inset: -10% -4% -14%; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 60% at 50% 40%, var(--glow), transparent 72%);
-  filter: blur(38px);
-}
-.hero-phone {
-  position: absolute;
-  right: clamp(-6px, -0.5vw, 6px); bottom: -9%;
-  width: 30%; max-width: 210px; min-width: 118px;
-}
-.hero-phone .phone-shell {
-  background: var(--frame-bg);
-  border: 1px solid var(--ring);
-  border-radius: 30px; padding: 6px;
-  box-shadow: var(--frame-shadow);
-}
-.hero-phone img { width: 100%; border-radius: 24px; }
-
-/* Scenario strip below product */
-.hero-scen {
-  display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center;
-  gap: 10px; margin: clamp(52px, 6vw, 76px) auto 0; max-width: 900px;
-}
-.hero-scen span {
-  font-size: 13px; font-weight: 500; color: var(--ink-2);
-  padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--card);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .hero > .wrap > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .newpill { animation-delay: 0.02s; }
-  .hero .eyebrow { animation-delay: 0.06s; }
-  .hero h1 { animation-delay: 0.12s; }
-  .hero .lede { animation-delay: 0.22s; }
-  .hero .hero-ctas { animation-delay: 0.3s; }
-  .hero .hero-trust { animation-delay: 0.36s; }
-  .hero-product { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
-  .hero-scen { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.56s both; }
-}
-
-/* ================= Reveal on scroll ================= */
-.js .rv {
-  opacity: 0; transform: translateY(15px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--d, 0s);
-}
-.js .rv.rv-scale { transform: translateY(10px) scale(0.985); }
-.js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .js .rv { opacity: 1; transform: none; transition: none; }
-  .hero > .wrap > *, .hero-product, .hero-scen { animation: none; }
-}
-
-/* ================= Sections ================= */
-section { padding: clamp(84px, 9.5vw, 128px) 0; }
-.sec-head { max-width: 720px; }
-.sec-head.center { margin: 0 auto; text-align: center; }
-.sec-head .lede { margin-top: 20px; }
-.sec-head.center .lede { margin-left: auto; margin-right: auto; }
-
-/* ================= Bento grid ================= */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: clamp(56px, 7vw, 84px);
-}
-.tile {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--card);
-  padding: 26px 26px 24px;
-  display: flex; flex-direction: column;
-  min-height: 210px;
-  overflow: hidden;
-  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.26s cubic-bezier(0.2, 0.7, 0.2, 1),
-              border-color 0.26s ease;
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .tile:hover { transform: translateY(-4px); box-shadow: var(--tile-shadow-hover); border-color: var(--line-2); }
-}
-.tile-flag { grid-column: span 2; grid-row: span 2; }
-.tile-flag .viz { margin-top: 24px; flex: 1; display: flex; align-items: center; }
-.tile-flag .week { width: 100%; }
-.tile-wide { grid-column: span 2; }
-.tile h3 {
-  font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink);
-}
-.tile-flag h3 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; line-height: 1.1;
-}
-.tile p { margin-top: 7px; font-size: 15px; line-height: 1.5; color: var(--ink-2); opacity: 0.75; max-width: 34ch; }
-.tile .viz { margin-top: auto; padding-top: 22px; }
-.tile-order { display: flex; flex-direction: column; }
-.tile-order .viz { order: 3; }
-.tile-icon {
-  width: 40px; height: 40px; border-radius: 12px;
-  display: grid; place-items: center; margin-bottom: 16px;
-  background: var(--accent-soft); color: var(--accent);
-  border: 1px solid var(--accent-line);
-}
-.tile-icon svg { width: 20px; height: 20px; }
-
-/* ---- vignette shared bits ---- */
-.viz, .viz * { -webkit-user-select: none; user-select: none; }
-.vz-card {
-  border: 1px solid var(--line-2); border-radius: 12px; background: var(--card-2);
-  padding: 12px;
-}
-.vz-row { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--ink-2); }
-.vz-check { width: 15px; height: 15px; border-radius: 50%; border: 1.6px solid var(--ink-3); flex: none; }
-.vz-check.done { border-color: var(--grn); background: var(--grn); position: relative; }
-.vz-check.done::after {
-  content: ""; position: absolute; left: 4px; top: 2px; width: 4px; height: 7px;
-  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg);
-}
-.vz-bar { height: 8px; border-radius: 4px; background: var(--line-2); }
-.vz-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-}
-.vz-mut { color: var(--ink-3); }
-
-/* flagship: shared week grid */
-.week {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-}
-.week .col { display: flex; flex-direction: column; gap: 6px; }
-.week .dl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3); text-transform: uppercase; text-align: center; margin-bottom: 4px; }
-.week .cell { height: 54px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); }
-.week .ev { min-height: 54px; display: flex; flex-direction: column; justify-content: center; border-radius: 8px; padding: 8px 9px; font-size: 11px; font-weight: 600; line-height: 1.2; }
-.week .ev.g { background: rgba(44,152,184,0.20); color: var(--chip-grn-ink); }
-.week .ev.a { background: rgba(232,184,75,0.18); color: var(--chip-amb-ink); }
-.week .ev.busy { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
-.week .ev.share { background: var(--accent-soft); color: var(--accent); position: relative; }
-.avdot {
-  position: absolute; right: 5px; bottom: 5px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--card-2);
-}
-.avpair { display: inline-flex; }
-.avpair i {
-  width: 15px; height: 15px; border-radius: 50%; display: inline-block; border: 2px solid var(--card-2);
-}
-.avpair i:nth-child(2) { margin-left: -6px; }
-
-/* quick-add typing tile */
-.qa-box {
-  border: 1px solid var(--line-2); border-radius: 12px; background: var(--card-2);
-  padding: 11px 13px; display: flex; align-items: center; gap: 9px; min-height: 44px;
-}
-.qa-plus { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); flex: none; position: relative; }
-.qa-plus::before, .qa-plus::after { content: ""; position: absolute; background: var(--accent-ink); border-radius: 1px; }
-.qa-plus::before { left: 4px; right: 4px; top: 8px; height: 2px; }
-.qa-plus::after { top: 4px; bottom: 4px; left: 8px; width: 2px; }
-.qa-typed { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; }
-.qa-caret { display: inline-block; width: 2px; height: 1.05em; background: var(--accent); border-radius: 1px; vertical-align: -2px; margin-left: 1px; }
-.qa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; min-height: 24px; }
-.qa-chips .vz-chip { opacity: 0; transform: translateY(4px) scale(0.9); transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2,0.7,0.2,1); }
-.qa-chips .vz-chip.on { opacity: 1; transform: none; }
-.c-date { background: var(--chip-grn-bg); color: var(--chip-grn-ink); }
-.c-tag { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
-.c-pri { background: var(--chip-amb-bg); color: var(--chip-amb-ink); }
-.c-rep { background: var(--accent-soft); color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { .qa-caret { animation: qablink 1.1s step-end infinite; } }
-@keyframes qablink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-
-/* busy vignette */
-.stack { display: flex; flex-direction: column; gap: 7px; }
-.stack .blk { border-radius: 8px; padding: 8px 10px; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
-.stack .blk.g { background: rgba(44,152,184,0.18); color: var(--chip-grn-ink); }
-.stack .blk.busy { background: var(--chip-sage-bg); color: var(--chip-sage-ink); }
-.stack .blk .t { font-weight: 500; opacity: 0.7; }
-.lockico { width: 12px; height: 12px; }
-
-/* recovery vignette */
-.recov { display: flex; flex-direction: column; gap: 8px; }
-.recov .pill {
-  align-self: flex-start; font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent);
-}
-
-/* paste vignette */
-.paste-lines { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
-.paste-lines .ln { height: 6px; border-radius: 3px; background: var(--line-2); }
-.arrow-down { display: block; margin: 2px auto 9px; width: 16px; height: 16px; color: var(--ink-3); }
-
-/* habits heatmap */
-.heat { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
-.heat i { aspect-ratio: 1; border-radius: 3px; background: var(--line); }
-.heat i.l1 { background: rgba(44,152,184,0.28); }
-.heat i.l2 { background: rgba(44,152,184,0.5); }
-.heat i.l3 { background: rgba(44,152,184,0.78); }
-
-/* lists reach the calendar (wide banner) */
-.reach { display: grid; grid-template-columns: minmax(120px, 0.8fr) 34px 1fr; align-items: center; gap: 6px; }
-.reach .list-item {
-  border: 1px solid var(--line-2); border-radius: 10px; background: var(--card-2); padding: 10px 12px;
-  display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; color: var(--ink);
-}
-.reach .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-.reach .go { color: var(--ink-3); justify-self: center; }
-.reach .go svg { width: 18px; height: 18px; }
-.mini-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.mini-month i { aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--line); background: var(--card-2); position: relative; }
-.mini-month i .d { position: absolute; left: 3px; top: 2px; font-size: 8px; color: var(--ink-3); }
-.mini-month i.mark { border-color: transparent; }
-.mini-month i .dot { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 5px; border-radius: 3px; }
-
-/* ================= Editorial rows ================= */
-.rows { display: flex; flex-direction: column; gap: clamp(96px, 12vw, 150px); margin-top: clamp(64px, 8vw, 100px); }
-.row { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(44px, 6vw, 84px); align-items: center; }
-.row .row-copy .eyebrow { margin-bottom: 16px; }
-.row .row-copy p { margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
-.row.flip .row-media { order: 2; }
-.row.flip .row-copy { order: 1; }
-.row-points { list-style: none; margin-top: 24px; }
-.row-points li {
-  padding: 12px 0; border-bottom: 1px solid var(--line-soft);
-  font-size: 15px; line-height: 1.55; color: var(--ink-2);
-}
-.row-points li:first-child { border-top: 1px solid var(--line-soft); }
-.row-points .dash { color: var(--grn); margin-right: 10px; font-weight: 600; }
-.row-points strong { color: var(--ink); font-weight: 600; }
-
-/* two-avatar sharing vignette */
-.share-viz {
-  display: flex; flex-direction: column; align-items: center; gap: 20px;
-  padding: clamp(28px, 5vw, 52px) 20px;
-  border: 1px solid var(--line); border-radius: 24px; background: var(--card);
-  box-shadow: var(--card-shadow); position: relative; overflow: hidden;
-}
-.share-viz::before {
-  content: ""; position: absolute; inset: -30% 20% 40%; z-index: 0;
-  background: radial-gradient(50% 60% at 50% 40%, var(--glow), transparent 72%); filter: blur(30px);
-}
-.share-av { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-.share-av .a {
-  width: 66px; height: 66px; border-radius: 50%;
-  display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 600;
-  border: 3px solid var(--card);
-  font-family: "Fraunces", Georgia, serif;
-}
-.share-av .a1 { background: linear-gradient(150deg, #2C98B8, #105A8C); }
-.share-av .a2 { background: linear-gradient(150deg, #E8B84B, #C79228); margin-left: -18px; }
-.share-av .link {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
-  display: grid; place-items: center; z-index: 2; border: 3px solid var(--card);
-}
-.share-av .link svg { width: 13px; height: 13px; color: var(--accent-ink); }
-.share-task {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; gap: 11px;
-  border: 1px solid var(--line-2); border-radius: 12px; background: var(--card-2);
-  padding: 12px 16px; font-size: 14px; color: var(--ink); box-shadow: var(--card-shadow);
-}
-.share-task .who {
-  font-size: 11px; font-weight: 600; color: var(--accent);
-  background: var(--accent-soft); padding: 3px 9px; border-radius: 999px;
-}
-.share-note { position: relative; z-index: 1; font-size: 13px; color: var(--ink-3); font-style: italic; }
-
-/* ================= Hill dividers ================= */
-.hill { display: block; width: 100%; line-height: 0; position: relative; z-index: 1; }
-.hill svg { display: block; width: 100%; height: clamp(58px, 7vw, 104px); }
-.hill.top { margin-bottom: -1px; }
-.hill.top svg { filter: drop-shadow(0 -14px 26px var(--band-glow)); }
-.hill.bottom { margin-top: -1px; }
-
-/* ================= Reef band ================= */
-.band { background: var(--band-bg); color: var(--band-ink); position: relative; }
-.band .eyebrow { color: var(--band-grn); }
-.band .lede { color: var(--band-mut); }
-.grove-head { max-width: 720px; }
-.grove-head .lede { margin-top: 22px; }
-.grove-head .lede strong { color: var(--band-ink); }
-
-/* growth moment */
-.grow {
-  position: relative;
-  min-height: clamp(720px, 155vh, 1180px);
-  margin-top: clamp(36px, 5vw, 60px);
-}
-.grow-inner {
-  position: sticky; top: 0;
-  height: min(100vh, 780px);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 24px;
-}
-.grow-stage {
-  position: relative;
-  width: clamp(220px, 34vw, 380px); height: clamp(220px, 34vw, 380px);
-}
-.grow-stage::before {
-  content: ""; position: absolute; inset: 4% 4% 10%; z-index: 0;
-  background: radial-gradient(48% 46% at 50% 52%, var(--band-glow), transparent 72%);
-  filter: blur(26px);
-}
-.grow-stage img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  opacity: 0; transition: opacity 0.35s ease;
-  filter: drop-shadow(0 26px 36px rgba(0,0,0,0.5));
-}
-.grow-stage img.on { opacity: 1; }
-.grow-cap {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(21px, 3vw, 30px); font-style: italic; font-weight: 500;
-  color: var(--band-ink); letter-spacing: -0.01em; text-align: center; max-width: 20ch;
-}
-.grow-track {
-  display: flex; gap: 8px; align-items: center;
-}
-.grow-track i { width: 26px; height: 4px; border-radius: 2px; background: var(--band-line-2); transition: background 0.3s ease; }
-.grow-track i.on { background: var(--band-grn); }
-
-.grove-facts {
-  display: flex; flex-wrap: wrap; gap: 14px 52px;
-  margin-top: clamp(20px, 4vw, 40px); padding-top: 28px;
-  border-top: 1px solid var(--band-line);
-}
-.gfact { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--band-mut); }
-.gfact svg { width: 22px; height: 22px; flex: none; color: var(--band-grn); }
-.gfact strong { color: var(--band-ink); font-weight: 600; }
-.grove-shot { margin: clamp(56px, 7vw, 84px) auto 0; max-width: 900px; }
-.grove-shot .frame { border-color: var(--band-line-2); background: #0A1218; box-shadow: var(--shot-shadow); }
-
-/* tiers with real plant badges */
-.tiers {
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
-  gap: 8px; margin-top: clamp(56px, 7vw, 82px);
-}
-.tier {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  padding: 0 clamp(14px, 3vw, 34px);
-}
-.tier-badge {
-  width: 76px; height: 76px; border-radius: 50%;
-  display: grid; place-items: center; position: relative;
-  background: rgba(255,255,255,0.03);
-  border: 1.5px solid var(--tier-ring, var(--band-line-2));
-  box-shadow: 0 0 0 4px rgba(255,255,255,0.02), 0 14px 30px -18px rgba(0,0,0,0.6);
-}
-.tier-badge img { width: 62px; height: 62px; object-fit: contain; }
-.tier .name { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink); }
-/* green -> gold rarity ramp on the ring */
-.tier:nth-child(1) { --tier-ring: rgba(138,226,240,0.5); }
-.tier:nth-child(2) { --tier-ring: rgba(102,211,226,0.55); }
-.tier:nth-child(3) { --tier-ring: rgba(58,168,204,0.6); }
-.tier:nth-child(4) { --tier-ring: rgba(38,120,180,0.66); }
-.tier:nth-child(5) { --tier-ring: rgba(126,222,255,0.85); }
-.tier:nth-child(5) .tier-badge { box-shadow: 0 0 0 4px rgba(126,222,255,0.08), 0 0 30px -6px rgba(126,222,255,0.4); }
-.tiers-note { text-align: center; margin-top: 36px; font-size: 15px; color: var(--band-mut); }
-.tiers-note strong { color: var(--band-ink); font-weight: 600; }
-
-/* ================= Founder interlude ================= */
-
-/* ================= Phones ================= */
-.phones {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: clamp(20px, 3vw, 34px);
-  margin-top: clamp(60px, 8vw, 92px);
-  align-items: start;
-}
-.phone { margin: 0; text-align: center; }
-.phone:nth-child(2) { margin-top: 40px; }
-.phone:nth-child(3) { margin-top: 12px; }
-.phone:nth-child(4) { margin-top: 52px; }
-.phone-frame {
-  position: relative;
-  background: var(--frame-bg);
-  border: 1px solid var(--ring);
-  border-radius: 40px;
-  padding: 8px;
-  box-shadow: var(--frame-shadow);
-}
-.phone-frame::before {
-  content: ""; position: absolute; inset: -18% -8%; z-index: -1;
-  background: radial-gradient(50% 50% at 50% 40%, var(--glow), transparent 72%); filter: blur(30px);
-}
-.phone-frame img { width: 100%; border-radius: 31px; }
-.phone figcaption { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .phone-frame { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .phone:nth-child(odd) .phone-frame { transform: rotate(-1.1deg); }
-  .phone:nth-child(even) .phone-frame { transform: rotate(1.1deg); }
-  .phone:hover .phone-frame,
-  .phone:focus-within .phone-frame { transform: rotate(0deg) scale(1.015); }
-}
-
-/* ================= Pricing ================= */
-.plans {
-  display: grid; grid-template-columns: repeat(2, minmax(300px, 480px));
-  justify-content: center; gap: 24px;
-  margin-top: clamp(56px, 7vw, 80px);
-}
-.plan {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--card);
-  padding: clamp(32px, 4vw, 46px);
-  display: flex; flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.plan:hover { transform: translateY(-4px); box-shadow: var(--card-shadow); }
-.plan-name { font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.price-num { font-size: clamp(40px, 5vw, 52px); letter-spacing: -0.02em; line-height: 1.1; margin-top: 14px; }
-.price-num .per { font-family: "Inter", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
-.plan-sub { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
-.plan ul { list-style: none; margin-top: 26px; }
-.plan li {
-  display: flex; gap: 12px; align-items: baseline;
-  padding: 9px 0; font-size: 15px; color: var(--ink-2);
-}
-.plan li svg { width: 15px; height: 15px; flex: none; transform: translateY(2px); color: var(--eyebrow); }
-.plan li strong { color: var(--ink); font-weight: 600; }
-.plan.plus {
-  position: relative;
-  background: var(--plus-bg);
-  border-color: var(--band-line-2);
-  color: var(--band-ink);
-}
-.plan.plus::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1;
-  box-shadow: 0 0 60px -18px var(--band-glow);
-}
-.plan.plus .plan-name { color: var(--band-grn); }
-.plan.plus .plan-sub { color: var(--band-mut); }
-.plan.plus li { color: var(--band-mut); }
-.plan.plus li strong { color: var(--band-ink); }
-.plan.plus li svg { color: var(--band-grn); }
-.plan.plus :focus-visible { outline-color: var(--band-grn); }
-.trial-badge {
-  position: absolute; top: 26px; right: 26px;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--amber);
-  border: 1px solid var(--amber-line);
-  padding: 5px 12px; border-radius: 999px;
-}
-.plan .btn { margin-top: auto; align-self: flex-start; }
-.plan.free .btn { margin-top: 28px; }
-.plan.plus .btn { background: var(--band-grn); color: var(--on-grn); margin-top: 28px; }
-.plan.plus .btn:hover { background: #8AE2F0; }
-.plans-note { text-align: center; margin-top: 32px; font-size: 13px; color: var(--ink-3); }
-.promise {
-  max-width: 620px; margin: 52px auto 0; padding: 30px 34px 28px;
-  text-align: center; background: var(--card);
-  border: 1px solid var(--line); border-radius: 22px;
-  box-shadow: var(--card-shadow);
-}
-.promise .eyebrow { margin-bottom: 12px; }
-.promise-line { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
-.promise-line strong { color: var(--ink); }
-
-/* ================= FAQ ================= */
-.faq { max-width: 780px; margin: clamp(48px, 6vw, 72px) auto 0; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary {
-  list-style: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  padding: 24px 2px;
-  font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover { color: var(--accent); }
-.faq .cross { flex: none; width: 18px; height: 18px; color: var(--accent); transition: transform 0.25s ease; }
-.faq details[open] .cross { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .faq .cross { transition: none; } }
-.faq .ans { padding: 0 2px 26px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 66ch; }
-.faq .ans a { color: var(--accent); font-weight: 600; }
-
-/* ================= Download band ================= */
-.dl-grid {
-  display: grid; grid-template-columns: 6fr 5fr;
-  gap: clamp(48px, 7vw, 96px); align-items: start;
-}
-.dl-grid h2 { max-width: 12ch; }
-.dl-cta { margin-top: 34px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.dl-meta { font-size: 13px; color: var(--band-mut); }
-.steps { list-style: none; border-top: 1px solid var(--band-line); }
-.steps li {
-  display: grid; grid-template-columns: 52px 1fr; gap: 20px;
-  padding: 24px 0; border-bottom: 1px solid var(--band-line);
-  font-size: 15px; color: var(--band-mut);
-}
-.steps li strong { color: var(--band-ink); font-weight: 600; }
-.step-num { font-size: 26px; font-style: italic; font-weight: 500; color: var(--band-grn); line-height: 1.3; }
-
-/* ================= Footer ================= */
-footer { border-top: 1px solid var(--line); padding: 40px 0 52px; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.foot-brand { display: flex; align-items: center; gap: 9px; }
-.foot-brand img { width: 26px; height: 26px; border-radius: 7px; }
-.foot-brand span { font-size: 14px; font-weight: 700; }
-.foot p { font-size: 13px; color: var(--ink-3); }
-.foot .links { display: flex; gap: 26px; flex-wrap: wrap; }
-.foot .links a { font-size: 13px; color: var(--ink-3); text-decoration: none; }
-.foot .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-/* ================= Screenshot buttons ================= */
-main [id] { scroll-margin-top: 84px; }
-html.modal-open { overflow: hidden; }
-.shot {
-  display: block; position: relative; width: 100%;
-  padding: 0; border: 0; background: none;
-  color: inherit; font: inherit; text-align: inherit;
-  border-radius: inherit; cursor: default;
-}
-.shot img { width: 100%; }
-.lbx .shot { cursor: zoom-in; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.lbx .hero-product .shot:hover, .lbx .row-media .shot:hover, .lbx .grove-shot .shot:hover { transform: translateY(-3px); }
-.shot-hint {
-  position: absolute; left: 50%; bottom: 16px;
-  transform: translate(-50%, 4px);
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 13px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; white-space: nowrap;
-  background: var(--hint-bg); color: var(--band-ink);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.shot-hint svg { width: 13px; height: 13px; flex: none; }
-.lbx .shot:hover .shot-hint, .lbx .shot:focus-visible .shot-hint { opacity: 1; transform: translate(-50%, 0); }
-.phone-frame .shot-hint { bottom: 22px; }
-
-/* ================= Dialogs (lightbox + what's new) ================= */
-dialog.lb, dialog.wn {
-  position: fixed; inset: 0;
-  width: auto; height: auto; max-width: none; max-height: none;
-  margin: 0; border: 0; padding: 0;
-  background: transparent; overscroll-behavior: contain;
-}
-dialog.lb[open], dialog.wn[open] { display: grid; place-items: center; }
-dialog.lb::backdrop, dialog.wn::backdrop, dialog.navsheet::backdrop {
-  background: var(--backdrop);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1);
-}
-.lb-fig { display: grid; gap: 16px; justify-items: center; padding: 24px; }
-.lb-img {
-  max-width: min(1180px, calc(100vw - 48px));
-  max-height: calc(100vh - 132px);
-  width: auto; height: auto;
-  border-radius: 16px; filter: var(--lb-shadow); will-change: transform;
-}
-.lb-cap { font-size: 14px; font-weight: 600; color: var(--scrim-mut); text-align: center; }
-.lb-close {
-  position: absolute; top: 20px; right: 20px; z-index: 1;
-  width: 42px; height: 42px; border-radius: 999px;
-  border: 1px solid var(--scrim-line);
-  background: var(--scrim-btn); color: var(--band-ink);
-  display: grid; place-items: center; cursor: pointer;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.lb-close:hover { background: var(--scrim-btn-hover); transform: scale(1.06); }
-.lb-close svg { width: 16px; height: 16px; }
-dialog.lb :focus-visible { outline-color: var(--band-grn); }
-
-.wn-panel {
-  position: relative;
-  width: min(470px, calc(100vw - 40px));
-  max-height: calc(100vh - 48px); overflow: auto;
-  background: var(--card); color: var(--ink);
-  border: 1px solid var(--line-2); border-radius: 24px;
-  padding: 36px 36px 30px;
-  box-shadow: var(--wn-shadow);
-}
-.wn-panel .eyebrow { margin-bottom: 14px; }
-.wn-title {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: 29px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance;
-}
-.wn-list { list-style: none; margin-top: 22px; border-top: 1px solid var(--line-soft); }
-.wn-list li {
-  padding: 14px 0; border-bottom: 1px solid var(--line-soft);
-  font-size: 15px; line-height: 1.55; color: var(--ink-2);
-  display: flex; gap: 12px; align-items: baseline;
-}
-.wn-list li::before { content: "—"; color: var(--grn); flex: none; }
-.wn-list strong { color: var(--ink); font-weight: 600; }
-.wn-foot { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
-.wn-close {
-  position: absolute; top: 16px; right: 16px;
-  width: 36px; height: 36px; border-radius: 999px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--ink-2);
-  display: grid; place-items: center; cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-.wn-close:hover { color: var(--ink); background: var(--line-soft); }
-.wn-close svg { width: 14px; height: 14px; }
-
-/* Dialog motion */
-@media (prefers-reduced-motion: no-preference) {
-  .lb-img { transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  dialog.lb[open].closing .lb-img { transition-duration: 0.32s; }
-  @keyframes dlg-fade { from { opacity: 0; } to { opacity: 1; } }
-  dialog.lb[open]::backdrop, dialog.wn[open]::backdrop, dialog.navsheet[open]::backdrop { animation: dlg-fade 0.32s ease both; }
-  dialog.lb[open].closing::backdrop { animation: dlg-fade 0.32s ease both reverse; }
-  dialog.wn[open].closing::backdrop { animation: dlg-fade 0.24s ease both reverse; }
-  dialog.lb[open] .lb-cap, dialog.lb[open] .lb-close { animation: dlg-fade 0.35s ease 0.12s both; }
-  dialog.lb[open].closing .lb-cap, dialog.lb[open].closing .lb-close { animation: dlg-fade 0.15s ease both reverse; }
-  @keyframes wn-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
-  @keyframes wn-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(6px) scale(0.98); } }
-  dialog.wn[open] .wn-panel { animation: wn-in 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  dialog.wn[open].closing .wn-panel { animation: wn-out 0.22s ease both; }
-  @keyframes sheet-in { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
-  dialog.navsheet[open] .navsheet-panel { animation: sheet-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .btn, .btn svg, .tlink svg, .plan, .navbar, .tile,
-  .lbx .shot, .shot-hint, .lb-close, .wn-close { transition: none; }
-  .btn:hover, .btn:hover svg, .tlink:hover svg, .plan:hover, .tile:hover,
-  .lbx .hero-product .shot:hover, .lbx .row-media .shot:hover, .lbx .grove-shot .shot:hover,
-  .lb-close:hover { transform: none; }
-  .lbx .shot:hover .shot-hint, .lbx .shot:focus-visible .shot-hint { transform: translate(-50%, 0); }
-  .grow { min-height: 0; margin-top: clamp(32px, 4vw, 56px); }
-  .grow-inner { position: static; height: auto; }
-}
-
-/* ================= Responsive ================= */
-@media (max-width: 980px) {
-  .bento { grid-template-columns: repeat(2, 1fr); }
-  .tile-flag { grid-column: span 2; grid-row: span 1; }
-  .tile-wide { grid-column: span 2; }
-  .row, .row.flip { grid-template-columns: 1fr; }
-  .row.flip .row-media { order: 1; }
-  .row.flip .row-copy { order: 2; }
-  .row-media { max-width: 620px; }
-  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; margin-left: auto; margin-right: auto; }
-  .phone:nth-child(n) { margin-top: 0; }
-  .phone:nth-child(even) { margin-top: 36px; }
-  .plans { grid-template-columns: minmax(0, 480px); }
-  .dl-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 680px) {
-  .nav-links { display: none; }
-  .nav-toggle { display: inline-flex; }
-}
-@media (max-width: 640px) {
-  section { padding: 84px 0; }
-  .wrap { padding: 0 20px; }
-  .bento { grid-template-columns: 1fr; gap: 14px; }
-  .tile-flag, .tile-wide { grid-column: span 1; }
-  .tile { min-height: 0; }
-  .hero-ctas { gap: 16px; }
-  .hero-scen span { font-size: 12.5px; padding: 8px 13px; }
-  .tier { padding: 0 12px; }
-  .tier-badge { width: 62px; height: 62px; }
-  .tier-badge img { width: 50px; height: 50px; }
-  .tier .name { font-size: 11px; letter-spacing: 0.06em; }
-  .faq summary { font-size: 15px; padding: 20px 2px; }
-  .steps li { grid-template-columns: 44px 1fr; gap: 14px; }
-  .lede { font-size: 19px; }
-}
-@media (max-width: 460px) {
-  .phones { grid-template-columns: minmax(0, 260px); justify-content: center; }
-  .phone:nth-child(even) { margin-top: 0; }
-  .reach { grid-template-columns: 1fr; gap: 12px; }
-  .reach .go { transform: rotate(90deg); }
-}
-</style>
-<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Weektide",
+  "url": "https://weektide.com/",
+  "description": "A planner for weeks that don't repeat: tasks, calendar, habits and focus on Mac and iPhone, shared by choice with the person you plan with.",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "macOS 15 or later",
+  "image": "https://weektide.com/assets/icon-512.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="navbar" id="navbar">
+<header class="site-head">
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
+      <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
       <div class="nav-links">
         <a href="#features">Features</a>
-        <a href="#grove">Reef</a>
+        <a href="#reef">The Reef</a>
         <a href="#pricing">Pricing</a>
         <a href="building-next.html">What&rsquo;s next</a>
         <a href="#faq">FAQ</a>
         <a class="btn sm" href="Weektide.dmg" download>Download</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="nav-toggle" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg>
       </button>
     </nav>
   </div>
-</div>
+</header>
 
 <main id="main">
 
-<!-- ============ Hero ============ -->
-<header class="hero">
-  <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <button type="button" class="newpill" id="wn-open" aria-haspopup="dialog">
-      <span class="dot" aria-hidden="true">New</span>
-      <span class="lab">For days that fall apart, see what&rsquo;s new</span>
-    </button>
-    <span class="eyebrow">For Mac + iPhone</span>
-    <h1>For weeks that<br><span class="accent">don&rsquo;t <span class="pen">repeat<svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M172 16 C104 4 40 12 24 38 C13 60 52 82 156 82 C262 82 306 60 298 34 C292 12 224 6 150 15 C130 17.5 112 20 100 25" fill="none" stroke="#E8B84B" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</span></h1>
-    <p class="lede">One quiet, quick app that keeps your changing schedule on the same grid
-    as the person you plan with.</p>
-    <div class="hero-ctas">
-      <a class="btn" href="Weektide.dmg" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-        Download for Mac, free
-      </a>
-      <a class="tlink" href="#features">See what&rsquo;s inside
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
-      </a>
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">A planner for Mac + iPhone</p>
+      <h1>For weeks that <em>don&rsquo;t repeat.</em></h1>
+      <p class="lede">One quiet, quick app that keeps your changing schedule on the same grid
+      as the person you plan with.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="Weektide.dmg" download>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>
+          Download for Mac, free
+        </a>
+        <a class="link down" href="#features">See what&rsquo;s inside
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9"/></svg>
+        </a>
+      </div>
+      <ul class="hero-meta">
+        <li>Free download</li>
+        <li>macOS 15+</li>
+        <li>No account needed</li>
+      </ul>
     </div>
-    <p class="hero-trust">Free download &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; no account needed</p>
+
+    <figure class="roster" id="roster" role="group" aria-label="Illustration: three weeks of two people's rosters. No two weeks match, and the times they are both free are highlighted.">
+      <div class="roster-head">
+        <div class="roster-tabs">
+          <button type="button" aria-pressed="true">This week</button>
+          <button type="button" aria-pressed="false">Next week</button>
+          <button type="button" aria-pressed="false">Week after</button>
+        </div>
+        <div class="roster-legend" aria-hidden="true">
+          <span><i class="k-you"></i>You</span>
+          <span><i class="k-them"></i>Alex</span>
+          <span><i class="k-free"></i>Both free</span>
+        </div>
+      </div>
+      <div class="roster-grid" aria-hidden="true">
+        <div class="roster-axis">
+          <span style="left:0">6am</span><span style="left:16.667%">9</span><span style="left:33.333%">noon</span><span style="left:50%">3</span><span style="left:66.667%">6pm</span><span style="left:83.333%">9</span><span style="left:100%">12</span>
+        </div>
+        <div class="rrow"><span class="rday">Mon</span><div class="rtrack"><i class="free" style="--l: 61.11%; --w: 27.78%;"><span>Both free</span></i><b class="bar you" style="--l: 5.56%; --w: 47.22%;">Placement</b><b class="bar you off" style="--w: 0%;"></b><b class="bar them" style="--l: 16.67%; --w: 44.44%;">Work</b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Tue</span><div class="rtrack"><i class="free off"><span>Both free</span></i><b class="bar you" style="--l: 5.56%; --w: 47.22%;">Placement</b><b class="bar you off" style="--w: 0%;"></b><b class="bar them" style="--l: 38.89%; --w: 44.44%;">Late</b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Wed</span><div class="rtrack"><i class="free off"><span>Both free</span></i><b class="bar you" style="--l: 22.22%; --w: 11.11%;">Lecture</b><b class="bar you" style="--l: 44.44%; --w: 16.67%;">Lab</b><b class="bar them" style="--l: 38.89%; --w: 44.44%;">Late</b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Thu</span><div class="rtrack"><i class="free" style="--l: 52.78%; --w: 36.11%;"><span>Both free</span></i><b class="bar you" style="--l: 5.56%; --w: 47.22%;">Placement</b><b class="bar you off" style="--w: 0%;"></b><b class="bar them off" style="--w: 0%;"></b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Fri</span><div class="rtrack"><i class="free off"><span>Both free</span></i><b class="bar you" style="--l: 83.33%; --w: 16.67%;">Night</b><b class="bar you off" style="--w: 0%;"></b><b class="bar them" style="--l: 16.67%; --w: 44.44%;">Work</b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Sat</span><div class="rtrack"><i class="free" style="--l: 50.00%; --w: 38.89%;"><span>Both free</span></i><b class="bar you off" style="--w: 0%;"></b><b class="bar you off" style="--w: 0%;"></b><b class="bar them" style="--l: 5.56%; --w: 44.44%;">Early</b><b class="bar them off" style="--w: 0%;"></b></div></div>
+        <div class="rrow"><span class="rday">Sun</span><div class="rtrack"><i class="free" style="--l: 5.56%; --w: 27.77%;"><span>Both free</span></i><b class="bar you" style="--l: 33.33%; --w: 44.45%;">Shift</b><b class="bar you off" style="--w: 0%;"></b><b class="bar them off" style="--w: 0%;"></b><b class="bar them off" style="--w: 0%;"></b></div></div>
+      </div>
+      <figcaption class="roster-foot">
+        <span id="roster-summary"><strong>Both free 4 times.</strong> Longest: Sat, 3 pm to 10 pm.</span>
+        <span class="mono">Three weeks. No two alike.</span>
+      </figcaption>
+    </figure>
   </div>
 
+  <svg class="tideline" viewBox="0 0 1400 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="fill" d="M0 38.4L5 38.6L10 39.4L15 40.8L20 42.3L25 43.9L30 45.4L35 46.5L40 47.3L45 47.7L50 47.8L55 47.9L60 47.9L65 48.2L70 48.9L75 50.2L80 52.3L85 55.3L90 59L95 63.5L100 68.5L105 73.8L110 79.2L115 84.2L120 88.7L125 92.2L130 94.5L135 95.4L140 94.8L145 92.7L150 89.2L155 84.4L160 78.7L165 72.4L170 65.8L175 59.3L180 53.2L185 47.8L190 43.4L195 40.1L200 37.9L205 36.8L210 36.8L215 37.6L220 39L225 40.7L230 42.6L235 44.4L240 45.9L245 47.1L250 47.8L255 48.3L260 48.4L265 48.5L270 48.7L275 49.2L280 50.1L285 51.7L290 54.1L295 57.1L300 60.9L305 65.2L310 69.9L315 74.7L320 79.3L325 83.4L330 86.7L335 89L340 90L345 89.7L350 88L355 85.1L360 81L365 76L370 70.5L375 64.8L380 59.2L385 54L390 49.6L395 46L400 43.6L405 42.3L410 42.1L415 42.8L420 44.3L425 46.3L430 48.5L435 50.8L440 52.8L445 54.3L450 55.3L455 55.7L460 55.5L465 54.8L470 53.9L475 52.9L480 52L485 51.4L490 51.5L495 52.2L500 53.8L505 56.1L510 59.1L515 62.7L520 66.6L525 70.6L530 74.3L535 77.6L540 80L545 81.5L550 81.8L555 81L560 79L565 76L570 72.2L575 67.8L580 63.1L585 58.6L590 54.4L595 50.8L600 48L605 46.2L610 45.5L615 45.6L620 46.7L625 48.4L630 50.5L635 52.7L640 54.9L645 56.8L650 58.1L655 58.9L660 58.9L665 58.3L670 57.3L675 55.9L680 54.3L685 52.9L690 51.9L695 51.5L700 51.9L705 53.1L710 55.2L715 58.1L720 61.7L725 65.8L730 70.1L735 74.2L740 77.9L745 80.9L750 82.9L755 83.8L760 83.4L765 81.8L770 79L775 75.3L780 70.8L785 65.9L790 60.8L795 56L800 51.6L805 47.9L810 45.1L815 43.2L820 42.4L825 42.4L830 43.2L835 44.5L840 46.2L845 47.9L850 49.5L855 50.9L860 51.8L865 52.2L870 52.1L875 51.7L880 51.1L885 50.5L890 50.1L895 50.1L900 50.8L905 52.2L910 54.5L915 57.7L920 61.7L925 66.4L930 71.4L935 76.5L940 81.4L945 85.8L950 89.3L955 91.7L960 92.7L965 92.3L970 90.4L975 87.2L980 82.7L985 77.4L990 71.3L995 65L1000 58.7L1005 52.9L1010 47.7L1015 43.4L1020 40.1L1025 38L1030 36.9L1035 36.7L1040 37.4L1045 38.6L1050 40.1L1055 41.8L1060 43.4L1065 44.7L1070 45.7L1075 46.4L1080 46.8L1085 47.1L1090 47.3L1095 47.7L1100 48.5L1105 49.8L1110 51.9L1115 54.7L1120 58.4L1125 62.7L1130 67.6L1135 72.8L1140 78.1L1145 83.1L1150 87.5L1155 91.1L1160 93.5L1165 94.6L1170 94.2L1175 92.3L1180 89L1185 84.5L1190 79L1195 72.9L1200 66.5L1205 60.1L1210 54.1L1215 48.9L1220 44.6L1225 41.4L1230 39.3L1235 38.4L1240 38.5L1245 39.5L1250 41L1255 43L1260 45L1265 46.9L1270 48.5L1275 49.7L1280 50.4L1285 50.7L1290 50.6L1295 50.4L1300 50.2L1305 50.1L1310 50.5L1315 51.4L1320 53.1L1325 55.5L1330 58.6L1335 62.3L1340 66.5L1345 70.9L1350 75.3L1355 79.2L1360 82.5L1365 84.9L1370 86.2L1375 86.2L1380 85L1385 82.5L1390 79L1395 74.6L1400 69.6L1400 110L0 110Z"/>
+    <path class="curve" d="M0 38.4L5 38.6L10 39.4L15 40.8L20 42.3L25 43.9L30 45.4L35 46.5L40 47.3L45 47.7L50 47.8L55 47.9L60 47.9L65 48.2L70 48.9L75 50.2L80 52.3L85 55.3L90 59L95 63.5L100 68.5L105 73.8L110 79.2L115 84.2L120 88.7L125 92.2L130 94.5L135 95.4L140 94.8L145 92.7L150 89.2L155 84.4L160 78.7L165 72.4L170 65.8L175 59.3L180 53.2L185 47.8L190 43.4L195 40.1L200 37.9L205 36.8L210 36.8L215 37.6L220 39L225 40.7L230 42.6L235 44.4L240 45.9L245 47.1L250 47.8L255 48.3L260 48.4L265 48.5L270 48.7L275 49.2L280 50.1L285 51.7L290 54.1L295 57.1L300 60.9L305 65.2L310 69.9L315 74.7L320 79.3L325 83.4L330 86.7L335 89L340 90L345 89.7L350 88L355 85.1L360 81L365 76L370 70.5L375 64.8L380 59.2L385 54L390 49.6L395 46L400 43.6L405 42.3L410 42.1L415 42.8L420 44.3L425 46.3L430 48.5L435 50.8L440 52.8L445 54.3L450 55.3L455 55.7L460 55.5L465 54.8L470 53.9L475 52.9L480 52L485 51.4L490 51.5L495 52.2L500 53.8L505 56.1L510 59.1L515 62.7L520 66.6L525 70.6L530 74.3L535 77.6L540 80L545 81.5L550 81.8L555 81L560 79L565 76L570 72.2L575 67.8L580 63.1L585 58.6L590 54.4L595 50.8L600 48L605 46.2L610 45.5L615 45.6L620 46.7L625 48.4L630 50.5L635 52.7L640 54.9L645 56.8L650 58.1L655 58.9L660 58.9L665 58.3L670 57.3L675 55.9L680 54.3L685 52.9L690 51.9L695 51.5L700 51.9L705 53.1L710 55.2L715 58.1L720 61.7L725 65.8L730 70.1L735 74.2L740 77.9L745 80.9L750 82.9L755 83.8L760 83.4L765 81.8L770 79L775 75.3L780 70.8L785 65.9L790 60.8L795 56L800 51.6L805 47.9L810 45.1L815 43.2L820 42.4L825 42.4L830 43.2L835 44.5L840 46.2L845 47.9L850 49.5L855 50.9L860 51.8L865 52.2L870 52.1L875 51.7L880 51.1L885 50.5L890 50.1L895 50.1L900 50.8L905 52.2L910 54.5L915 57.7L920 61.7L925 66.4L930 71.4L935 76.5L940 81.4L945 85.8L950 89.3L955 91.7L960 92.7L965 92.3L970 90.4L975 87.2L980 82.7L985 77.4L990 71.3L995 65L1000 58.7L1005 52.9L1010 47.7L1015 43.4L1020 40.1L1025 38L1030 36.9L1035 36.7L1040 37.4L1045 38.6L1050 40.1L1055 41.8L1060 43.4L1065 44.7L1070 45.7L1075 46.4L1080 46.8L1085 47.1L1090 47.3L1095 47.7L1100 48.5L1105 49.8L1110 51.9L1115 54.7L1120 58.4L1125 62.7L1130 67.6L1135 72.8L1140 78.1L1145 83.1L1150 87.5L1155 91.1L1160 93.5L1165 94.6L1170 94.2L1175 92.3L1180 89L1185 84.5L1190 79L1195 72.9L1200 66.5L1205 60.1L1210 54.1L1215 48.9L1220 44.6L1225 41.4L1230 39.3L1235 38.4L1240 38.5L1245 39.5L1250 41L1255 43L1260 45L1265 46.9L1270 48.5L1275 49.7L1280 50.4L1285 50.7L1290 50.6L1295 50.4L1300 50.2L1305 50.1L1310 50.5L1315 51.4L1320 53.1L1325 55.5L1330 58.6L1335 62.3L1340 66.5L1345 70.9L1350 75.3L1355 79.2L1360 82.5L1365 84.9L1370 86.2L1375 86.2L1380 85L1385 82.5L1390 79L1395 74.6L1400 69.6"/>
+    <path class="tick" d="M200 96v14M400 96v14M600 96v14M800 96v14M1000 96v14M1200 96v14"/>
+  </svg>
+</section>
+
+<!-- ================= Scenarios ================= -->
+<section class="scenarios" aria-label="Made for weeks like these">
   <div class="wrap">
-    <div class="hero-product">
-      <span class="glowpad" aria-hidden="true"></span>
-      <div class="frame">
-        <button class="shot" type="button" data-caption="The Today view on Mac"
-          aria-label="Enlarge screenshot: the Today view on Mac">
-          <img src="assets/mac-tasks.png" width="2560" height="1600"
-            alt="Weektide on Mac: the Today view with a clean list of tasks, each with its time, tags and priority, next to the day's schedule.">
-          <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-        </button>
+    <ul>
+      <li class="rv"><span>01</span>When the roster drops on a Thursday</li>
+      <li class="rv" style="--d:.06s"><span>02</span>Placement weeks and exam weeks</li>
+      <li class="rv" style="--d:.12s"><span>03</span>Knowing when you&rsquo;re both free</li>
+      <li class="rv" style="--d:.18s"><span>04</span>Groceries, bills, and whose turn the bins are</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Showcase ================= -->
+<section class="showcase" id="showcase" aria-label="Weektide on Mac and iPhone">
+  <div class="wrap">
+    <div class="showcase-panel rv">
+      <div class="showcase-bar">
+        <div class="seg" role="tablist" aria-label="Screens">
+          <button type="button" role="tab" aria-selected="true" aria-controls="showcase-stage" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority.">Today</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="Tasks and events on the same month. Drop a task on another day and it moves there.">Calendar</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="The same list as a board, with every list one swipe away on iPhone.">Board</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="showcase-stage" tabindex="-1" data-caption="A focus session on the Reef. Stay with it and something grows.">Reef</button>
+        </div>
+        <p class="showcase-cap" id="showcase-cap" aria-live="polite">Today on Mac and iPhone. Every task with its time, tags and priority.</p>
       </div>
-      <div class="hero-phone" aria-hidden="true">
-        <div class="phone-shell">
-          <img src="assets/iphone-tasks.png" width="560" height="1217"
-            alt="">
+      <div class="showcase-stage" id="showcase-stage" role="tabpanel">
+        <button class="window" type="button" data-full="assets/img/mac-tasks-2560.webp" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority." aria-label="Enlarge screenshot">
+          <img class="on" src="assets/img/mac-tasks-1440.webp" data-full="assets/img/mac-tasks-2560.webp" width="1440" height="900" alt="Weektide on Mac: the Today view with a clean list of tasks, each with its time, tags and priority.">
+          <img src="assets/img/mac-calendar-1440.webp" data-full="assets/img/mac-calendar-2560.webp" width="1440" height="900" loading="lazy" alt="Weektide's calendar on Mac showing July in month view, with tasks and events together on one grid.">
+          <img src="assets/img/mac-board-1440.webp" data-full="assets/img/mac-board-2560.webp" width="1440" height="900" loading="lazy" alt="Weektide's board view on Mac: today's tasks in columns by priority.">
+          <img src="assets/img/mac-grove-1440.webp" data-full="assets/img/mac-grove-2560.webp" width="1440" height="900" loading="lazy" alt="The Reef on Mac: a focus timer counting down with a Sea Sprout growing inside the ring.">
+        </button>
+        <div class="handset" aria-hidden="true">
+          <div class="handset-screen">
+            <img class="on" src="assets/img/iphone-tasks-560.webp" width="560" height="1217" alt="">
+            <img src="assets/img/iphone-calendar-560.webp" width="560" height="1217" loading="lazy" alt="">
+            <img src="assets/img/iphone-drawer-560.webp" width="560" height="1217" loading="lazy" alt="">
+            <img src="assets/img/iphone-grove-560.webp" width="560" height="1217" loading="lazy" alt="">
+          </div>
         </div>
       </div>
     </div>
-
-    <p class="hero-scen" aria-label="Made for weeks like these">
-      <span>When the roster drops on a Thursday</span>
-      <span>Placement weeks and exam weeks</span>
-      <span>Knowing when you&rsquo;re both free</span>
-      <span>Groceries, bills, and whose turn the bins are</span>
-    </p>
   </div>
-</header>
+</section>
 
-<!-- ============ Bento feature grid ============ -->
-<section id="features">
+<!-- ================= Features ================= -->
+<section id="features" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">Everything in its place</span>
+      <p class="kicker">Everything in its place</p>
       <h2>The calendar shows your week. Weektide plans it.</h2>
       <p class="lede">Tasks, events, habits and focus on one grid, so a week that never
       looks the same twice still fits in a single view.</p>
     </div>
 
-    <div class="bento">
-      <!-- flagship: shared week -->
-      <article class="tile tile-flag rv rv-scale">
-        <h3>The week you share</h3>
-        <p>See when you&rsquo;re both free before you promise anything new.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="week">
-            <div class="col">
-              <span class="dl">Mon</span>
-              <div class="ev g">Lab report<br>16:00</div>
-              <div class="cell"></div>
+    <div class="features-list">
+
+      <!-- 01 Quick add -->
+      <article class="feature">
+        <div class="feature-copy rv">
+          <p class="num">01 <span aria-hidden="true">/</span> Capture</p>
+          <h3>Add in a sentence.</h3>
+          <p>Type it like you&rsquo;d say it. Weektide files the date, time, tag, priority and
+          repeat rule before you finish the sentence.</p>
+          <ul class="points">
+            <li><strong>Plain words for time.</strong> Tomorrow, next Friday, in 3 days, 5pm, noon.</li>
+            <li><strong>Symbols for the rest.</strong> <span class="mono">#tag</span>, <span class="mono">@list</span>, <span class="mono">!high</span>, <span class="mono">for 45m</span>, <span class="mono">every month</span>.</li>
+            <li><strong>&#8984;N on Mac.</strong> Quick add lives in the menu bar too.</li>
+          </ul>
+        </div>
+        <div class="feature-media rv" style="--d:.08s">
+          <div class="qa">
+            <div class="qa-label"><span>Try it here</span><span class="qa-live">Parses as you type</span></div>
+            <label class="qa-field">
+              <span class="vh">Type a task in plain words</span>
+              <span class="qa-plus" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span>
+              <input id="qa-input" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"
+                placeholder="Pay rent tomorrow 5pm #bills !high every month"
+                data-example="Pay rent tomorrow 5pm #bills !high every month">
+            </label>
+            <div class="qa-ticket" aria-live="polite">
+              <p class="qa-title" id="qa-title">Pay rent</p>
+              <dl class="qa-rows">
+                <div><dt>When</dt><dd id="qa-when"><b>Tomorrow, 5 pm</b></dd></div>
+                <div><dt>Repeats</dt><dd id="qa-repeat"><b>Every month</b></dd></div>
+                <div><dt>Tags</dt><dd id="qa-tags"><b>#bills</b></dd></div>
+                <div><dt>List</dt><dd id="qa-list" class="none">&mdash;</dd></div>
+                <div><dt>Priority</dt><dd id="qa-pri"><b class="p3">High</b></dd></div>
+                <div><dt>Takes</dt><dd id="qa-dur" class="none">&mdash;</dd></div>
+              </dl>
             </div>
-            <div class="col">
-              <span class="dl">Tue</span>
-              <div class="cell"></div>
-              <div class="ev busy">Busy · 2h</div>
-            </div>
-            <div class="col">
-              <span class="dl">Wed</span>
-              <div class="ev share">Groceries<span class="avdot"></span></div>
-              <div class="cell"></div>
-            </div>
-            <div class="col">
-              <span class="dl">Thu</span>
-              <div class="cell"></div>
-              <div class="cell"></div>
-            </div>
-            <div class="col">
-              <span class="dl">Fri</span>
-              <div class="ev a">Weekend<br>cabin</div>
-              <div class="cell"></div>
+            <div class="qa-try" aria-label="Examples to try">
+              <button type="button" data-qa="Lab report friday 4pm #uni !med for 2h">Lab report friday 4pm #uni !med for 2h</button>
+              <button type="button" data-qa="Bins every tuesday at 7 @Home">Bins every tuesday at 7 @Home</button>
+              <button type="button" data-qa="Call the dentist in 3 days noon !low">Call the dentist in 3 days noon !low</button>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- quick-add typing (signature motion #1) -->
-      <article class="tile tile-order rv rv-scale">
-        <h3>Add in a sentence</h3>
-        <p>Type it like you&rsquo;d say it. Weektide files the rest.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="qa-box">
-            <span class="qa-plus"></span>
-            <span class="qa-typed"><span id="qa-text"></span><span class="qa-caret"></span></span>
-          </div>
-          <div class="qa-chips" id="qa-chips">
-            <span class="vz-chip c-date" data-i="0">Tomorrow 17:00</span>
-            <span class="vz-chip c-tag" data-i="1">#bills</span>
-            <span class="vz-chip c-pri" data-i="2">High</span>
-            <span class="vz-chip c-rep" data-i="3">Repeats</span>
-          </div>
+      <!-- 02 Calendar -->
+      <article class="feature flip" id="calendar">
+        <div class="feature-copy rv">
+          <p class="num">02 <span aria-hidden="true">/</span> Plan</p>
+          <h3>Tasks and calendar, one grid.</h3>
+          <p>Your to-dos sit on the same month as your events, so you see what the week
+          already holds before you add anything to it.</p>
+          <ul class="points">
+            <li><strong>Drag to reschedule.</strong> Drop a task on another day and it moves there.</li>
+            <li><strong>Durations block real time.</strong> A 90-minute task takes 90 minutes on the timeline.</li>
+            <li><strong>Apple Calendar built in</strong>, on the same grid from first launch.</li>
+          </ul>
         </div>
-      </article>
-
-      <!-- busy, without why -->
-      <article class="tile rv rv-scale">
-        <h3>Busy, without why</h3>
-        <p>A private task shows up only as Busy.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="stack">
-            <div class="blk g">Yoga class<span class="t">09:00</span></div>
-            <div class="blk busy">
-              <span style="display:inline-flex;align-items:center;gap:6px">
-                <svg class="lockico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                Busy</span><span class="t">15:00</span></div>
-            <div class="blk g">Dinner<span class="t">19:30</span></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- recovery -->
-      <article class="tile rv rv-scale">
-        <h3>Didn&rsquo;t go to plan?</h3>
-        <p>One calm review of what slipped, instead of a screen of red.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="recov">
-            <div class="vz-card" style="display:flex;align-items:center;gap:9px">
-              <span class="vz-check"></span>
-              <span style="flex:1;font-size:12px;color:var(--ink)">Submit lab report</span>
-              <span class="pill" style="margin:0">Tomorrow</span>
-            </div>
-            <div class="vz-card" style="display:flex;align-items:center;gap:9px">
-              <span class="vz-check"></span>
-              <span style="flex:1;font-size:12px;color:var(--ink)">Water the plants</span>
-              <span class="vz-mut" style="font-size:11px">Let go</span>
-            </div>
-            <span class="pill">Tomorrow · 2h planned</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- paste, then approve -->
-      <article class="tile tile-order rv rv-scale">
-        <h3>Paste, then approve</h3>
-        <p>Turn an email or roster into tasks you approve.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="paste-lines">
-            <div class="ln" style="width:92%"></div>
-            <div class="ln" style="width:78%"></div>
-            <div class="ln" style="width:85%"></div>
-          </div>
-          <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
-          <div class="vz-card" style="display:flex;flex-direction:column;gap:8px">
-            <span class="vz-row"><span class="vz-check done"></span><span style="color:var(--ink)">Placement starts Mon</span></span>
-            <span class="vz-row"><span class="vz-check done"></span><span style="color:var(--ink)">Uniform fitting Wed</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- yours, offline -->
-      <article class="tile rv rv-scale">
-        <div class="tile-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-        </div>
-        <h3>Yours, offline</h3>
-        <p>Your data lives on your device. Sync is optional, and off until you say so.</p>
-      </article>
-
-      <!-- habits -->
-      <article class="tile tile-order rv rv-scale">
-        <h3>Habits that hold</h3>
-        <p>Gentle streaks and a month you can see at a glance.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="heat">
-            <i class="l2"></i><i class="l1"></i><i class="l3"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i class="l3"></i>
-            <i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i>
-            <i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i></i>
-          </div>
-        </div>
-      </article>
-
-      <!-- lists reach the calendar (wide) -->
-      <article class="tile tile-wide rv rv-scale">
-        <h3>Lists that reach the calendar</h3>
-        <p>Give a list item a date and it lands on the month, in the list&rsquo;s own colour.</p>
-        <div class="viz" aria-hidden="true">
-          <div class="reach">
-            <div class="list-item"><span class="swatch" style="background:var(--amber)"></span>Trip &mdash; Sat</div>
-            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></span>
-            <div class="mini-month">
-              <i><span class="d">1</span></i><i><span class="d">2</span></i><i><span class="d">3</span></i><i><span class="d">4</span></i><i><span class="d">5</span></i><i><span class="d">6</span></i><i class="mark" style="background:rgba(232,184,75,0.14)"><span class="d">7</span><span class="dot" style="background:var(--amber)"></span></i>
-              <i><span class="d">8</span></i><i><span class="d">9</span></i><i><span class="d">10</span></i><i><span class="d">11</span></i><i><span class="d">12</span></i><i><span class="d">13</span></i><i><span class="d">14</span></i>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Calendar editorial block ============ -->
-<section id="calendar">
-  <div class="wrap">
-    <div class="row rv">
-      <div class="row-media">
-        <div class="frame" style="position:relative">
-          <span class="glowpad" style="position:absolute;inset:-12%;z-index:-1;background:radial-gradient(60% 60% at 50% 40%, var(--glow), transparent 72%);filter:blur(34px)" aria-hidden="true"></span>
-          <button class="shot" type="button" data-caption="Tasks and calendar on one grid"
-            aria-label="Enlarge screenshot: the calendar in month view">
-            <img src="assets/mac-calendar.png" width="2560" height="1600"
-              alt="Weektide's calendar on Mac showing July in month view, with tasks and events sitting together on one grid.">
-            <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
+        <div class="feature-media rv" style="--d:.08s">
+          <button class="shot" type="button" data-full="assets/img/mac-calendar-2560.webp" data-caption="Tasks and calendar on one grid" aria-label="Enlarge screenshot: the calendar in month view">
+            <img src="assets/img/mac-calendar-1440.webp" width="1440" height="900" loading="lazy" alt="Weektide's calendar on Mac showing July in month view, with tasks and events sitting together on one grid.">
           </button>
         </div>
+      </article>
+
+      <!-- 03 Sharing -->
+      <article class="feature" id="sharing">
+        <div class="feature-copy rv">
+          <p class="num">03 <span aria-hidden="true">/</span> Share</p>
+          <h3>Share it with the person you plan with.</h3>
+          <p>Connect with the people you plan with, each by their own invitation.
+          You accept every connection, you choose what&rsquo;s shared, and everything
+          else stays yours.</p>
+          <ul class="points">
+            <li><strong>A shared calendar</strong>, so you can see when you&rsquo;re both free.</li>
+            <li><strong>Shared lists</strong> for groceries, chores, the trip. Hand a task over with a note.</li>
+            <li><strong>An activity feed</strong> of what changed, so nobody has to ask twice.</li>
+          </ul>
+        </div>
+        <div class="feature-media rv" style="--d:.08s">
+          <div class="cards two">
+            <div class="card">
+              <div class="card-head">
+                <h4>Handed over, with a note</h4>
+                <span class="avatars" aria-hidden="true"><i>Y</i><i>A</i></span>
+              </div>
+              <div class="viz" aria-hidden="true">
+                <div class="mini"><span class="check done"></span><span class="grow">Bin night</span><span class="pill">Alex has it</span></div>
+                <div class="mini"><span class="check"></span><span class="grow">Groceries</span><span class="pill quiet">Yours</span></div>
+                <p class="quote">&ldquo;Could you take this?&rdquo;</p>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Busy, without why</h4>
+              <p>A private task shows up only as Busy.</p>
+              <div class="viz" aria-hidden="true">
+                <div class="mini"><span class="grow">Yoga class</span><span class="time">09:00</span></div>
+                <div class="mini busy">
+                  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="9" height="6" rx="1.6"/><path d="M4.5 6V4.4a2.5 2.5 0 0 1 5 0V6"/></svg>
+                  <span class="grow">Busy</span><span class="time">15:00</span>
+                </div>
+                <div class="mini"><span class="grow">Dinner</span><span class="time">19:30</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 For days that fall apart -->
+      <div class="fallapart" id="new">
+        <div class="fallapart-head rv">
+          <div>
+            <p class="num">04 <span aria-hidden="true">/</span> Recover <span class="tag">New</span></p>
+            <h3>For days that fall apart.</h3>
+          </div>
+          <p>Every planner is designed for the day that goes well. These are for the other
+          kind, and they&rsquo;re all in the app today.</p>
+        </div>
+        <div class="cards four">
+          <div class="card rv">
+            <h4>Didn&rsquo;t go to plan?</h4>
+            <p>One calm review of everything hanging over today: move it, shorten it, hand it over, or drop it.</p>
+            <div class="viz" aria-hidden="true">
+              <div class="mini"><span class="check"></span><span class="grow">Submit lab report</span><span class="pill">Tomorrow</span></div>
+              <div class="mini"><span class="check"></span><span class="grow">Water the plants</span><span class="pill quiet">Let go</span></div>
+            </div>
+          </div>
+          <div class="card rv" style="--d:.06s">
+            <h4>Add from text</h4>
+            <p>Paste an email, a roster or an announcement. Only what you approve is added, all on your device.</p>
+            <div class="viz" aria-hidden="true">
+              <div class="paper">Hi all, placement <mark>starts Mon 7am</mark>. Uniform fitting is <mark>Wed 2pm</mark>&hellip;</div>
+              <svg class="arrow-down" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m0 0 4-4m-4 4-4-4"/></svg>
+              <div class="mini"><span class="check done"></span><span class="grow">Placement starts</span><span class="time">Mon</span></div>
+              <div class="mini"><span class="check done"></span><span class="grow">Uniform fitting</span><span class="time">Wed</span></div>
+            </div>
+          </div>
+          <div class="card rv" style="--d:.12s">
+            <h4>A calendar that shows its load</h4>
+            <p>Each day shows how full it is, before you promise anything new.</p>
+            <div class="viz" aria-hidden="true">
+              <div class="load">
+                <div><i style="--h:35%"></i><span>M</span></div>
+                <div><i style="--h:60%"></i><span>T</span></div>
+                <div class="full"><i style="--h:94%"></i><span>W</span></div>
+                <div><i style="--h:22%"></i><span>T</span></div>
+                <div><i style="--h:70%"></i><span>F</span></div>
+                <div><i style="--h:12%"></i><span>S</span></div>
+                <div><i style="--h:44%"></i><span>S</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card rv" style="--d:.18s">
+            <h4>More than one person</h4>
+            <p>Family, a housemate, whoever you plan with. Each connection is its own invitation.</p>
+            <div class="viz" aria-hidden="true">
+              <div class="mini"><span class="avatars"><i>A</i></span><span class="grow">Alex</span><span class="pill">Connected</span></div>
+              <div class="mini"><span class="avatars"><i>M</i></span><span class="grow">Mum</span><span class="pill">Connected</span></div>
+              <div class="mini"><span class="avatars"><i>J</i></span><span class="grow">Jo</span><span class="pill sun">Invited</span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="row-copy">
-        <span class="eyebrow">Everything in its place</span>
-        <h3 class="row-head">Tasks and calendar, one grid.</h3>
-        <p>Your to-dos sit on the same month as your events, so you see what the week
-        already holds before you add anything to it.</p>
-        <ul class="row-points">
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Drag to reschedule.</strong> Drop a task on another day and it moves there.</li>
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Durations block real time.</strong> A 90-minute task takes 90 minutes on the timeline.</li>
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Apple Calendar built in</strong>, on the same grid from first launch.</li>
+
+      <!-- 05–07 The steady parts -->
+      <div class="trio">
+        <div class="card rv">
+          <h4>Habits that hold</h4>
+          <p>Gentle streaks and a month you can see at a glance.</p>
+          <div class="viz" aria-hidden="true">
+            <div class="heat">
+              <i class="l2"></i><i class="l1"></i><i class="l3"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i>
+              <i></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i>
+              <i class="l2"></i><i></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card rv" style="--d:.06s">
+          <h4>Lists that reach the calendar</h4>
+          <p>Give a list item a date and it lands on the month, in the list&rsquo;s own colour.</p>
+          <div class="viz" aria-hidden="true">
+            <div class="reach">
+              <div class="mini"><span class="swatch"></span>Trip, Sat</div>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m0 0-4-4m4 4-4 4"/></svg>
+              <div class="month">
+                <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="hit">6</i><i>7</i>
+                <i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card rv" style="--d:.12s">
+          <h4>Yours, offline</h4>
+          <p>Your data lives on your device. Sync is optional, and off until you say so.</p>
+          <div class="viz" aria-hidden="true">
+            <div class="device-row">
+              <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="26" height="17" rx="2.5"/><path d="M12 28h10M17 23v5"/><path d="m13 14.5 3 3 5.5-6"/></svg>
+              <p class="mono">No account needed.<br>No ads. No tracking code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= The Reef ================= -->
+<svg class="waterline" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 80L0 48.5L20 49.1L40 48.2L60 46.3L80 43.9L100 41.8L120 40.2L140 39.5L160 39.6L180 40.1L200 40.6L220 40.5L240 39.4L260 36.9L280 33.2L300 28.5L320 23.5L340 18.8L360 15.2L380 13.3L400 13.5L420 15.8L440 19.9L460 25.2L480 30.9L500 36.3L520 40.7L540 43.7L560 45.1L580 45.1L600 44.2L620 42.8L640 41.6L660 41L680 41.2L700 42.2L720 43.5L740 44.7L760 45.2L780 44.6L800 42.4L820 38.6L840 33.7L860 28L880 22.4L900 17.6L920 14.4L940 13.2L960 14L980 16.8L1000 21.1L1020 26L1040 31L1060 35.2L1080 38.3L1100 40.1L1120 40.7L1140 40.4L1160 39.8L1180 39.5L1200 39.8L1220 40.9L1240 42.8L1260 45.1L1280 47.3L1300 48.8L1320 49L1340 47.6L1360 44.3L1380 39.5L1400 33.7L1420 27.5L1440 21.9L1440 80Z"/></svg>
+<section class="sea reef" id="reef">
+  <span id="grove"></span>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--x:7%;--s:9px;--t:15s;--dl:0s"></i>
+    <i style="--x:19%;--s:5px;--t:19s;--dl:4s"></i>
+    <i style="--x:44%;--s:7px;--t:17s;--dl:8s"></i>
+    <i style="--x:63%;--s:11px;--t:21s;--dl:2s"></i>
+    <i style="--x:81%;--s:6px;--t:16s;--dl:10s"></i>
+    <i style="--x:93%;--s:8px;--t:20s;--dl:6s"></i>
+  </div>
+  <div class="wrap">
+    <div class="reef-top">
+      <div class="rv">
+        <p class="kicker">The Reef</p>
+        <h2>Focus, grown on a reef.</h2>
+        <p class="lede">Start a focus session and a reef species begins to grow. Finish the session
+        and it joins your reef. Quit early and it bleaches.
+        <strong>The longer you focus, the grander it grows.</strong></p>
+        <ul class="reef-facts">
+          <li><span>01</span><span><strong>Finish a session</strong> and the species is yours.</span></li>
+          <li><span>02</span><span><strong>Quit early</strong> and it bleaches.</span></li>
+          <li><span>03</span><span><strong>Finished minutes</strong> become points.</span></li>
         </ul>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Sharing ============ -->
-<section id="sharing">
-  <div class="wrap">
-    <div class="row flip rv">
-      <div class="row-media">
-        <div class="share-viz">
-          <div class="share-av" aria-hidden="true">
-            <span class="a a1">Y</span>
-            <span class="a a2">A</span>
-            <span class="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          </div>
-          <div class="share-task" aria-hidden="true">
-            <span class="vz-check done" style="width:18px;height:18px"></span>
-            <span>Bin night</span>
-            <span class="who">Alex has it</span>
-          </div>
-          <p class="share-note" aria-hidden="true">&ldquo;Could you take this?&rdquo; Handed over, with a note.</p>
+      <div class="timer rv" id="timer" style="--d:.1s" role="img" aria-label="Illustration: a 25-minute focus timer. As it counts down, a Sea Sprout grows through five stages.">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-bg" cx="50" cy="50" r="47"/>
+          <circle class="ring" cx="50" cy="50" r="47" pathLength="295.31"/>
+        </svg>
+        <div class="timer-stage" aria-hidden="true">
+          <img src="assets/img/reef-sprout-2.webp" width="480" height="480" alt="">
+          <img src="assets/img/reef-sprout-3.webp" width="480" height="480" alt="">
+          <img src="assets/img/reef-sprout-4.webp" width="480" height="480" alt="">
+          <img src="assets/img/reef-sprout-5.webp" width="480" height="480" alt="">
+          <img class="on" src="assets/img/reef-sprout-6.webp" width="480" height="480" alt="">
         </div>
-      </div>
-      <div class="row-copy">
-        <span class="eyebrow">Plan it together</span>
-        <h3 class="row-head">Share it with the person you plan with.</h3>
-        <p>Connect with the people you plan with, each by their own invitation.
-        You accept every connection, you choose what&rsquo;s shared, and everything
-        else stays yours.</p>
-        <ul class="row-points">
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>A shared calendar</strong>, so you can see when you&rsquo;re both free.</li>
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>Shared lists</strong> for groceries, chores, the trip. Hand a task over with a note.</li>
-          <li><span class="dash" aria-hidden="true">&mdash;</span><strong>An activity feed</strong> of what changed, so nobody has to ask twice.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ The Reef ============ -->
-<div class="hill top" aria-hidden="true">
-  <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100 L0 56 C240 8 480 8 720 44 C960 80 1200 84 1440 40 L1440 100 Z" fill="var(--band-top)"/></svg>
-</div>
-<section class="band" id="grove">
-  <div class="wrap">
-    <div class="grove-head rv">
-      <span class="eyebrow">The Reef</span>
-      <h2>Focus, grown on a reef.</h2>
-      <p class="lede">Start a focus session and a reef species begins to grow. Finish the session
-      and it joins your reef. Quit early and it bleaches.
-      <strong>The longer you focus, the grander it grows.</strong></p>
-    </div>
-
-    <div class="grow" id="grow" aria-hidden="true">
-      <div class="grow-inner">
-        <div class="grow-stage" id="grow-stage">
-          <img src="assets/plants/plant-sprout-2.png" alt="" data-s="0">
-          <img src="assets/plants/plant-sprout-3.png" alt="" data-s="1">
-          <img src="assets/plants/plant-sprout-4.png" alt="" data-s="2">
-          <img src="assets/plants/plant-sprout-5.png" alt="" data-s="3">
-          <img src="assets/plants/plant-sprout-6.png" alt="" class="on" data-s="4">
-        </div>
-        <p class="grow-cap">It grows for as long as you stay focused.</p>
-        <div class="grow-track" id="grow-track">
-          <i class="on"></i><i></i><i></i><i></i><i></i>
+        <div class="timer-read" aria-hidden="true">
+          <p class="timer-clock" id="timer-clock">00:00</p>
+          <p class="timer-note" id="timer-note">Settled into your reef</p>
         </div>
       </div>
     </div>
 
-    <div class="grove-facts rv">
-      <p class="gfact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.6 2.7-6.2 6.5-6.2-.2 3.8-2.9 6.2-6.5 6.2Z"/><path d="M12 13c0-3.6-2.7-6.2-6.5-6.2.2 3.8 2.9 6.2 6.5 6.2Z"/></svg>
-        <span><strong>Finish a session</strong> and the species is yours.</span>
-      </p>
-      <p class="gfact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c5.5 0 8-3.8 8-9V7"/><path d="M15 7c0-1.8 1.4-3.2 3.5-3.2C18.4 5.8 17 7.4 15 7Z"/><path d="m5 13 2.5 2.5M8 12l-2 3"/></svg>
-        <span><strong>Quit early</strong> and it bleaches.</span>
-      </p>
-      <p class="gfact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg>
-        <span><strong>Finished minutes</strong> become points.</span>
-      </p>
-    </div>
+    <figure class="reef-shot rv">
+      <button class="shot" type="button" data-full="assets/img/mac-grove-2560.webp" data-caption="A focus session on the Reef" aria-label="Enlarge screenshot: a focus session on the Reef">
+        <img src="assets/img/mac-grove-1440.webp" width="1440" height="900" loading="lazy" alt="The Reef on Mac: a dark focus screen with a session timer counting down and a Sea Sprout growing in the middle of the ring.">
+      </button>
+      <figcaption>The Reef on Mac, mid-session</figcaption>
+    </figure>
 
-    <div class="grove-shot rv">
-      <div class="frame">
-        <button class="shot" type="button" data-caption="A focus session on the Reef"
-          aria-label="Enlarge screenshot: a focus session on the Reef">
-          <img src="assets/mac-grove.png" width="1800" height="1125"
-            alt="The Reef on Mac: a dark focus screen with a session timer counting down and a reef species growing in the middle of the scene.">
-          <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-        </button>
+    <div class="descent">
+      <div class="descent-head rv">
+        <h3>28 species.<br>Five tiers down.</h3>
+        <p>The rarer the species, the deeper the water it comes from.
+        <strong>Every one is earned with focus.</strong></p>
       </div>
+      <ol class="tiers">
+        <li class="tier rv" style="--i:0">
+          <span class="depth">Tier 1</span>
+          <img src="assets/img/reef-daisy-6.webp" width="160" height="160" loading="lazy" alt="">
+          <span class="name">Shallows</span>
+          <span class="eg">6 species, like the Sea Anemone</span>
+        </li>
+        <li class="tier rv" style="--i:1;--d:.06s">
+          <span class="depth">Tier 2</span>
+          <img src="assets/img/reef-lavender-6.webp" width="160" height="160" loading="lazy" alt="">
+          <span class="name">Seagrass</span>
+          <span class="eg">7 species to find</span>
+        </li>
+        <li class="tier rv" style="--i:2;--d:.12s">
+          <span class="depth">Tier 3</span>
+          <img src="assets/img/reef-maple-6.webp" width="160" height="160" loading="lazy" alt="">
+          <span class="name">Reef</span>
+          <span class="eg">8 species, like the Red Gorgonian</span>
+        </li>
+        <li class="tier rv" style="--i:3;--d:.18s">
+          <span class="depth">Tier 4</span>
+          <img src="assets/img/reef-sakura-6.webp" width="160" height="160" loading="lazy" alt="">
+          <span class="name">Deep Reef</span>
+          <span class="eg">4 species to find</span>
+        </li>
+        <li class="tier rv" style="--i:4;--d:.24s">
+          <span class="depth">Tier 5</span>
+          <img src="assets/img/reef-lotus-6.webp" width="160" height="160" loading="lazy" alt="">
+          <span class="name">Abyss</span>
+          <span class="eg">3 species, like the Moon Jelly</span>
+        </li>
+      </ol>
     </div>
-
-    <div class="tiers rv" role="list" aria-label="Species tiers, from shallow to deep">
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-daisy-6.png" alt="" aria-hidden="true"></span><span class="name">Shallows</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lavender-6.png" alt="" aria-hidden="true"></span><span class="name">Seagrass</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-maple-6.png" alt="" aria-hidden="true"></span><span class="name">Reef</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-sakura-6.png" alt="" aria-hidden="true"></span><span class="name">Deep Reef</span></div>
-      <div class="tier" role="listitem"><span class="tier-badge"><img src="assets/plants/plant-lotus-6.png" alt="" aria-hidden="true"></span><span class="name">Abyss</span></div>
-    </div>
-    <p class="tiers-note rv"><strong>28 species · five tiers.</strong> Earn them with focus,
-    or unlock the one you can&rsquo;t wait for.</p>
   </div>
 </section>
-<div class="hill bottom" aria-hidden="true">
-  <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 0 L0 44 C240 84 480 84 720 48 C960 12 1200 12 1440 52 L1440 0 Z" fill="var(--band-top)"/></svg>
-</div>
+<svg class="waterline up" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="color:var(--sea-5)"><path fill="currentColor" d="M0 0L0 36.1L20 36.2L40 37.7L60 40.7L80 45.1L100 50.4L120 56L140 61L160 64.8L180 66.8L200 66.6L220 64.4L240 60.5L260 55.6L280 50.3L300 45.5L320 41.7L340 39.2L360 38.1L380 38.1L400 38.8L420 39.5L440 39.8L460 39.4L480 38.1L500 36.3L520 34.2L540 32.5L560 31.9L580 32.7L600 35.2L620 39.4L640 44.8L660 50.8L680 56.7L700 61.5L720 64.8L740 66.1L760 65.3L780 62.7L800 58.9L820 54.5L840 50.3L860 46.8L880 44.4L900 43.2L920 42.9L940 43.1L960 43.2L980 42.9L1000 41.7L1020 39.5L1040 36.7L1060 33.5L1080 30.7L1100 28.9L1120 28.7L1140 30.3L1160 33.8L1180 38.9L1200 44.9L1220 51.1L1240 56.7L1260 61L1280 63.5L1300 64L1320 62.8L1340 60.2L1360 56.9L1380 53.6L1400 50.8L1420 48.9L1440 47.9L1440 0Z"/></svg>
 
-<!-- ============ iPhone ============ -->
-<section id="iphone">
+<!-- ================= iPhone ================= -->
+<section id="iphone" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec-head center rv">
-      <span class="eyebrow">In your pocket</span>
+      <p class="kicker">In your pocket</p>
       <h2>The same Weektide, pocket-sized.</h2>
       <p class="lede">Tasks, calendar, habits and the Reef, built for iPhone.
       Pinch the calendar from a full year down to a single day. It arrives with the
       App&nbsp;Store release.</p>
     </div>
-    <div class="phones">
-      <figure class="phone rv">
-        <div class="phone-frame">
-          <button class="shot" type="button" data-caption="Today, at a glance"
-            aria-label="Enlarge screenshot: today's tasks on iPhone">
-            <img src="assets/iphone-tasks.png" width="560" height="1217" alt="Weektide's Next 7 Days list on iPhone, grouped into Today, Tomorrow and This week, with times and priorities across the coming week.">
-            <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-          </button>
-        </div>
-        <figcaption>Today, at a glance</figcaption>
-      </figure>
-      <figure class="phone rv" style="--d:.08s">
-        <div class="phone-frame">
-          <button class="shot" type="button" data-caption="Pinch from year to day"
-            aria-label="Enlarge screenshot: the year calendar on iPhone">
-            <img src="assets/iphone-year.png" width="560" height="1217" alt="Weektide's calendar on iPhone zoomed out to a full year. Pinch to move between year, month, week and day.">
-            <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-          </button>
-        </div>
-        <figcaption>Pinch from year to day</figcaption>
-      </figure>
-      <figure class="phone rv" style="--d:.16s">
-        <div class="phone-frame">
-          <button class="shot" type="button" data-caption="Every list, one swipe away"
-            aria-label="Enlarge screenshot: the lists drawer on iPhone">
-            <img src="assets/iphone-drawer.png" width="560" height="1217" alt="Weektide's lists drawer on iPhone: smart lists, your lists expanding in place, and a personal/shared scope switch.">
-            <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-          </button>
-        </div>
-        <figcaption>Every list, one swipe away</figcaption>
-      </figure>
-      <figure class="phone rv" style="--d:.24s">
-        <div class="phone-frame">
-          <button class="shot" type="button" data-caption="A reef to grow"
-            aria-label="Enlarge screenshot: the focus timer on iPhone">
-            <img src="assets/iphone-grove.png" width="560" height="1217" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, a young reef species previewed inside the ring, and the caption '25 min grows a mature Sea Sprout'.">
-            <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
-          </button>
-        </div>
-        <figcaption>A reef to grow</figcaption>
-      </figure>
-    </div>
   </div>
+  <div class="phones" tabindex="0" role="group" aria-label="iPhone screenshots, scroll sideways for more">
+    <figure class="phone rv">
+      <button class="bezel" type="button" data-full="assets/img/iphone-tasks-1206.webp" data-caption="Today, at a glance" aria-label="Enlarge screenshot: today's tasks on iPhone">
+        <img src="assets/img/iphone-tasks-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's Today list on iPhone, with times, tags and shared tasks.">
+      </button>
+      <figcaption>Today, at a glance</figcaption>
+    </figure>
+    <figure class="phone rv" style="--d:.05s">
+      <button class="bezel" type="button" data-full="assets/img/iphone-calendar-560.webp" data-caption="Month on top, the day underneath" aria-label="Enlarge screenshot: the month calendar on iPhone">
+        <img src="assets/img/iphone-calendar-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's calendar on iPhone: July in month view above an agenda of the selected day.">
+      </button>
+      <figcaption>Month on top, the day underneath</figcaption>
+    </figure>
+    <figure class="phone rv" style="--d:.1s">
+      <button class="bezel" type="button" data-full="assets/img/iphone-year-560.webp" data-caption="Pinch from year to day" aria-label="Enlarge screenshot: the year calendar on iPhone">
+        <img src="assets/img/iphone-year-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's calendar on iPhone zoomed out to a full year. Pinch to move between year, month, week and day.">
+      </button>
+      <figcaption>Pinch from year to day</figcaption>
+    </figure>
+    <figure class="phone rv" style="--d:.15s">
+      <button class="bezel" type="button" data-full="assets/img/iphone-drawer-560.webp" data-caption="Every list, one swipe away" aria-label="Enlarge screenshot: the lists drawer on iPhone">
+        <img src="assets/img/iphone-drawer-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's lists drawer on iPhone: smart lists, your lists, tags, and a personal or shared scope switch.">
+      </button>
+      <figcaption>Every list, one swipe away</figcaption>
+    </figure>
+    <figure class="phone rv" style="--d:.2s">
+      <button class="bezel" type="button" data-full="assets/img/iphone-habits-560.webp" data-caption="Habits, a week at a time" aria-label="Enlarge screenshot: habits on iPhone">
+        <img src="assets/img/iphone-habits-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's habits on iPhone: today's progress, streaks, and a row of check-ins for each day of the week.">
+      </button>
+      <figcaption>Habits, a week at a time</figcaption>
+    </figure>
+    <figure class="phone rv" style="--d:.25s">
+      <button class="bezel" type="button" data-full="assets/img/iphone-grove-1206.webp" data-caption="A reef to grow" aria-label="Enlarge screenshot: the focus timer on iPhone">
+        <img src="assets/img/iphone-grove-560.webp" width="560" height="1217" loading="lazy" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, with a Brain Coral previewed inside the ring.">
+      </button>
+      <figcaption>A reef to grow</figcaption>
+    </figure>
+  </div>
+  <p class="phones-hint" aria-hidden="true">Swipe for more</p>
 </section>
 
-<!-- ============ Pricing ============ -->
+<!-- ================= Pricing ================= -->
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head center rv">
-      <span class="eyebrow">Pricing</span>
+      <p class="kicker">Pricing</p>
       <h2>Free where it counts.</h2>
       <p class="lede">The free app is <strong>the complete core</strong>, and it stays free.
       Plus adds sync and sharing.</p>
     </div>
     <div class="plans">
-      <div class="plan free rv">
-        <span class="plan-name">Free</span>
-        <p class="price-num">$0</p>
+      <div class="plan rv">
+        <div class="plan-top"><span class="plan-name">Free</span></div>
+        <p class="price"><sup>$</sup>0</p>
         <p class="plan-sub">Forever, on your Mac</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Unlimited</strong> tasks, lists and tags</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Natural-language <strong>quick add</strong></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Boards, matrix</strong>, group &amp; sort, pins</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Apple Calendar</strong> on the same grid</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Habits</strong> with streaks and heatmaps</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>The <strong>full Reef</strong> focus system</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Widgets</strong> and the menu-bar quick add</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Unlimited</strong> tasks, lists and tags</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span>Natural-language <strong>quick add</strong></span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Boards, matrix</strong>, group &amp; sort, pins</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Apple Calendar</strong> on the same grid</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Habits</strong> with streaks and heatmaps</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span>The <strong>full Reef</strong> focus system</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Widgets</strong> and the menu-bar quick add</span></li>
         </ul>
         <a class="btn" href="Weektide.dmg" download>Download free</a>
       </div>
       <div class="plan plus rv" style="--d:.08s">
-        <span class="trial-badge">1-month free trial</span>
-        <span class="plan-name">Weektide Plus</span>
-        <p class="price-num">US$1.99<span class="per"> / month</span></p>
+        <div class="plan-top"><span class="plan-name">Weektide Plus</span><span class="tag">1-month free trial</span></div>
+        <p class="price"><sup>US$</sup>1.99<small>/ month</small></p>
         <p class="plan-sub">Everything free for the first month</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Everything in Free</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Cloud sync</strong> across your devices</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Sharing</strong> with the person you plan with</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>&ldquo;Show as Busy&rdquo;</strong> shares the time and hides the task</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Task templates</strong> &amp; saved filters</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><strong>Premium Reef scenes</strong></span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span>Everything in Free</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Cloud sync</strong> across your devices</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Sharing</strong> with the person you plan with</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>&ldquo;Show as Busy&rdquo;</strong> shares the time and hides the task</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Task templates</strong> &amp; saved filters</span></li>
+          <li><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 3.5 3.5L14 5"/></svg><span><strong>Premium Reef scenes</strong></span></li>
         </ul>
         <a class="btn" href="Weektide.dmg" download>Start with the free app</a>
       </div>
     </div>
     <p class="plans-note rv">No ads, ever. Cancel anytime and your data stays on your device.</p>
-    <div class="promise rv" style="--d:.12s">
-      <span class="eyebrow">The pricing promise</span>
-      <p class="promise-line">People who subscribe today keep this price for as long as they
-      stay subscribed: <strong>early supporters keep their price for life</strong>. Nothing you
-      pay for is ever taken away, and your data exports free, always.</p>
+    <div class="promise rv">
+      <p class="kicker">The pricing promise</p>
+      <p>People who subscribe today keep this price for as long as they stay subscribed:
+      <em>early supporters keep their price for life.</em> Nothing you pay for is ever taken
+      away, and your data exports free, always.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="support">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Support</span>
-      <h2>Need a hand?</h2>
-      <p class="lede">Email <a href="mailto:hello@weektide.com">hello@weektide.com</a> and you'll
-      hear back from the person who builds Weektide. Bug reports, questions about your
-      subscription, account deletion, or anything else — all welcome.</p>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Questions</span>
+<!-- ================= FAQ + Support ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <p class="kicker">Questions</p>
       <h2>The honest answers.</h2>
+      <div class="support" id="support">
+        <h3>Need a hand?</h3>
+        <p>Email <a href="mailto:hello@weektide.com">hello@weektide.com</a> and you&rsquo;ll
+        hear back from the person who builds Weektide. Bug reports, questions about your
+        subscription, account deletion, or anything else: all welcome.</p>
+      </div>
     </div>
-    <div class="faq rv">
+    <div class="faq rv" style="--d:.08s">
       <details>
-        <summary>Is Weektide really free?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>Is Weektide really free?<i aria-hidden="true"></i></summary>
         <div class="ans">Yes. The free app is the whole core. You get unlimited tasks,
         lists and tags, the natural-language quick add, Apple Calendar on the same grid,
         habits with streaks and heatmaps, the entire Reef, widgets and the menu-bar quick
         add. Nothing in Free expires.</div>
       </details>
       <details>
-        <summary>What does Plus add?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>What does Plus add?<i aria-hidden="true"></i></summary>
         <div class="ans">Plus adds cloud sync across your devices, sharing with
         the person you plan with, &ldquo;Show as Busy&rdquo; for tasks you keep private, task templates
         and saved filters, and premium Reef scenes. US$1.99 a month, after a 1-month free
         trial of everything.</div>
       </details>
       <details>
-        <summary>Why the extra step on first launch?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>Why the extra step on first launch?<i aria-hidden="true"></i></summary>
         <div class="ans">Weektide is a direct download rather than an App Store build, so
         macOS asks you to confirm the first launch. Open Weektide once (macOS shows a notice),
         then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click
@@ -1615,17 +624,13 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         after that is normal.</div>
       </details>
       <details>
-        <summary>When is the iPhone app coming?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>When is the iPhone app coming?<i aria-hidden="true"></i></summary>
         <div class="ans">It&rsquo;s built: tasks, calendar, habits and the Reef all run on
         iPhone today, and it arrives with the App Store release. With sync turned on, your
         Mac and iPhone stay in step from day one.</div>
       </details>
       <details>
-        <summary>Where is Weektide heading?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>Where is Weektide heading?<i aria-hidden="true"></i></summary>
         <div class="ans">Toward a planner that understands hard weeks. It will pull commitments
         out of rosters and emails as proposals you approve, plan around real energy
         rather than empty calendar space, and recover the day calmly when it collapses.
@@ -1635,9 +640,7 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
         Weektide is built around.</div>
       </details>
       <details>
-        <summary>Where does my data live?
-          <svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
+        <summary>Where does my data live?<i aria-hidden="true"></i></summary>
         <div class="ans">On your device. Weektide works completely offline, and nothing leaves
         your Mac unless you turn on sync or sharing. Both are optional and under your control.
         The full detail is in the <a href="privacy.html">privacy policy</a>.</div>
@@ -1646,65 +649,59 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
   </div>
 </section>
 
-<!-- ============ Download ============ -->
-<div class="hill top" aria-hidden="true">
-  <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100 L0 48 C240 84 480 88 720 52 C960 16 1200 12 1440 50 L1440 100 Z" fill="var(--band-top)"/></svg>
-</div>
-<section class="band" id="download">
-  <div class="wrap">
-    <div class="dl-grid">
-      <div class="rv">
-        <span class="eyebrow">Download</span>
-        <h2>Slide it into Applications. That&rsquo;s the install.</h2>
-        <div class="dl-cta">
-          <a class="btn" href="Weektide.dmg" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-            Download Weektide for Mac
-          </a>
-          <span class="dl-meta">About 9&nbsp;MB · macOS 15 or later</span>
-        </div>
+<!-- ================= Download ================= -->
+<svg class="waterline" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 80L0 48.5L20 49.1L40 48.2L60 46.3L80 43.9L100 41.8L120 40.2L140 39.5L160 39.6L180 40.1L200 40.6L220 40.5L240 39.4L260 36.9L280 33.2L300 28.5L320 23.5L340 18.8L360 15.2L380 13.3L400 13.5L420 15.8L440 19.9L460 25.2L480 30.9L500 36.3L520 40.7L540 43.7L560 45.1L580 45.1L600 44.2L620 42.8L640 41.6L660 41L680 41.2L700 42.2L720 43.5L740 44.7L760 45.2L780 44.6L800 42.4L820 38.6L840 33.7L860 28L880 22.4L900 17.6L920 14.4L940 13.2L960 14L980 16.8L1000 21.1L1020 26L1040 31L1060 35.2L1080 38.3L1100 40.1L1120 40.7L1140 40.4L1160 39.8L1180 39.5L1200 39.8L1220 40.9L1240 42.8L1260 45.1L1280 47.3L1300 48.8L1320 49L1340 47.6L1360 44.3L1380 39.5L1400 33.7L1420 27.5L1440 21.9L1440 80Z"/></svg>
+<section class="sea download" id="download">
+  <div class="wrap download-grid">
+    <div class="rv">
+      <p class="kicker">Download</p>
+      <h2>Slide it into Applications. That&rsquo;s the install.</h2>
+      <div class="download-cta">
+        <a class="btn" href="Weektide.dmg" download>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>
+          Download Weektide for Mac
+        </a>
+        <span class="mono">About 11&nbsp;MB · macOS 15 or later</span>
       </div>
-      <ol class="steps rv" style="--d:.1s">
-        <li><span class="step-num" aria-hidden="true">1</span>
-          <span><strong>Open the download.</strong> The installer window appears with everything you need.</span></li>
-        <li><span class="step-num" aria-hidden="true">2</span>
-          <span><strong>Slide Weektide into Applications.</strong> The installer window shows the way, and that&rsquo;s the whole install.</span></li>
-        <li><span class="step-num" aria-hidden="true">3</span>
-          <span><strong>First launch:</strong> open Weektide, dismiss the macOS notice, then click <strong>Open Anyway</strong> in System Settings → Privacy &amp; Security. You do this once, then it opens normally.</span></li>
-      </ol>
     </div>
+    <ol class="steps rv" style="--d:.1s">
+      <li><span aria-hidden="true">1</span>
+        <span><strong>Open the download.</strong> The installer window appears with everything you need.</span></li>
+      <li><span aria-hidden="true">2</span>
+        <span><strong>Slide Weektide into Applications.</strong> The installer window shows the way, and that&rsquo;s the whole install.</span></li>
+      <li><span aria-hidden="true">3</span>
+        <span><strong>First launch:</strong> open Weektide, dismiss the macOS notice, then click <strong>Open Anyway</strong> in System Settings → Privacy &amp; Security. You do this once, then it opens normally.</span></li>
+    </ol>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div class="foot-brand">
-      <img src="assets/icon-192.png" alt="">
-      <span>Weektide</span>
-    </div>
-    <p>© 2026 Weektide</p>
-    <div class="links">
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+    <nav class="foot-links" aria-label="Footer">
       <a href="shared-life-planner.html">What is a shared life planner?</a>
+      <a href="building-next.html">Building next</a>
       <a href="privacy.html">Privacy</a>
-      <a href="https://github.com/MrMaster08/weektide-site/issues">Support</a>
-    </div>
+      <a href="#support">Support</a>
+    </nav>
+    <p class="foot-note">© 2026 Weektide · Built in Perth</p>
   </div>
 </footer>
 
-<!-- ============ Mobile nav sheet ============ -->
-<dialog class="navsheet" id="navsheet" aria-label="Menu">
-  <div class="navsheet-panel">
-    <div class="navsheet-top">
-      <a class="brand" href="#"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
-      <button class="nav-close" type="button" aria-label="Close menu" autofocus>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+<!-- Mobile menu -->
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <a class="brand" href="./"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
       </button>
     </div>
-    <div class="navsheet-links">
+    <div class="sheet-links">
       <a href="#features">Features</a>
-      <a href="#grove">Reef</a>
+      <a href="#reef">The Reef</a>
       <a href="#pricing">Pricing</a>
       <a href="building-next.html">What&rsquo;s next</a>
       <a href="#faq">FAQ</a>
@@ -1713,361 +710,17 @@ dialog.lb :focus-visible { outline-color: var(--band-grn); }
   </div>
 </dialog>
 
-<!-- ============ Screenshot lightbox ============ -->
-<dialog class="lb" id="lightbox" aria-label="Screenshot, enlarged view">
-  <button class="lb-close" type="button" aria-label="Close" autofocus>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+<!-- Screenshot lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot, enlarged">
+  <button class="icon-btn" type="button" data-close aria-label="Close">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
   </button>
-  <figure class="lb-fig">
-    <img class="lb-img" id="lb-img" alt="">
-    <figcaption class="lb-cap" id="lb-cap" hidden></figcaption>
+  <figure>
+    <img alt="">
+    <figcaption hidden></figcaption>
   </figure>
 </dialog>
 
-<!-- ============ What's new ============ -->
-<dialog class="wn" id="whatsnew" aria-labelledby="wn-title">
-  <div class="wn-panel">
-    <button class="wn-close" type="button" aria-label="Close" autofocus>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <span class="eyebrow">What&rsquo;s new</span>
-    <h2 class="wn-title" id="wn-title">For days that fall apart.</h2>
-    <ul class="wn-list">
-      <li><span><strong>Didn&rsquo;t go to plan?</strong> One calm review of everything
-      hanging over today: move it, shorten it, hand it over, or drop it.</span></li>
-      <li><span><strong>Add from text.</strong> Paste an email, a roster, or an announcement,
-      and Weektide proposes the commitments it finds. Only what you approve is added,
-      all on your device.</span></li>
-      <li><span><strong>Busy, without why.</strong> Mark a private task &ldquo;Show as
-      Busy&rdquo; and whoever you share with sees the time is taken, while the task stays private.</span></li>
-      <li><span><strong>Share with more than one person.</strong> Family, a housemate,
-      whoever you plan with: each connection is its own invitation.</span></li>
-      <li><span><strong>A calendar that shows its load.</strong> List items land in their
-      list&rsquo;s colour, each day shows how full it is, and you can see who&rsquo;s
-      taking what.</span></li>
-    </ul>
-    <p class="wn-foot">All in today&rsquo;s free download.</p>
-  </div>
-</dialog>
-
-<script>
-(function () {
-  "use strict";
-
-  /* Sticky nav: hairline appears once the page scrolls. */
-  var bar = document.getElementById("navbar");
-  var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* Scroll reveal — skipped for reduced-motion users; page is fully visible with JS off. */
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var targets = document.querySelectorAll(".rv");
-  if (reduced || !("IntersectionObserver" in window)) {
-    targets.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-    targets.forEach(function (el) { io.observe(el); });
-
-    /* Safety net: if observer callbacks never arrive (throttled/occluded renderers,
-       reader modes, saved pages), reveal anything the viewport has reached anyway —
-       content must never be reachable-but-invisible. Retires itself once done. */
-    var rescue = function () {
-      var pending = 0;
-      targets.forEach(function (el) {
-        if (el.classList.contains("in")) { return; }
-        if (el.getBoundingClientRect().top < window.innerHeight + 40) {
-          el.classList.add("in");
-        } else {
-          pending += 1;
-        }
-      });
-      if (pending === 0) {
-        window.removeEventListener("scroll", rescue);
-        window.clearInterval(rescueTimer);
-      }
-    };
-    window.addEventListener("scroll", rescue, { passive: true });
-    var rescueTimer = window.setInterval(rescue, 900);
-  }
-})();
-
-/* Anonymous download counter: fire-and-forget ping when the DMG button is
-   clicked. The endpoint just inserts a timestamped row. */
-(function () {
-  "use strict";
-  var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-  document.querySelectorAll('a[href$="Weektide.dmg"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        fetch(API_URL + "/api/telemetry/download", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "dmg" })
-        }).catch(function () {});
-      } catch (e) { /* never block the download */ }
-    });
-  });
-})();
-
-/* Hero glow parallax — the single sanctioned hero parallax: the radial glow
-   drifts slower than the scroll. Skipped for reduced-motion. */
-(function () {
-  "use strict";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var glow = document.getElementById("hero-glow");
-  if (!glow) return;
-  var ticking = false;
-  var apply = function () {
-    ticking = false;
-    var y = window.scrollY;
-    if (y > 900) return;
-    glow.style.transform = "translateX(-50%) translateY(" + (y * 0.28) + "px)";
-  };
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(apply); }
-  }, { passive: true });
-})();
-
-/* Quick-add tile — signature motion #1: the sentence types itself and chips
-   pop in as tokens are recognised; loops with a long pause. Reduced-motion
-   shows the full static state. */
-(function () {
-  "use strict";
-  var text = document.getElementById("qa-text");
-  var chipsBox = document.getElementById("qa-chips");
-  if (!text || !chipsBox) return;
-  var chips = Array.prototype.slice.call(chipsBox.querySelectorAll(".vz-chip"));
-  var full = "Pay rent tomorrow 5pm #bills !high every month";
-  /* chip index -> character count at which it should appear
-     "Pay rent tomorrow 5pm #bills !high every month" (46 chars) */
-  var marks = [
-    { at: 21, i: 0 },  /* ...tomorrow 5pm -> Tomorrow 17:00 */
-    { at: 28, i: 1 },  /* #bills */
-    { at: 34, i: 2 },  /* !high -> High */
-    { at: 41, i: 3 }   /* every... -> Repeats */
-  ];
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function showAll() {
-    text.textContent = full;
-    chips.forEach(function (c) { c.classList.add("on"); });
-  }
-  if (reduced.matches) { showAll(); return; }
-
-  var started = false;
-  function run() {
-    if (started) return;
-    started = true;
-    var n = 0;
-    function step() {
-      n += 1;
-      text.textContent = full.slice(0, n);
-      marks.forEach(function (m) { if (n >= m.at) chips[m.i].classList.add("on"); });
-      if (n < full.length) {
-        window.setTimeout(step, 55 + Math.random() * 45);
-      } else {
-        window.setTimeout(reset, 2600);
-      }
-    }
-    function reset() {
-      text.textContent = "";
-      chips.forEach(function (c) { c.classList.remove("on"); });
-      n = 0;
-      window.setTimeout(step, 700);
-    }
-    step();
-  }
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } });
-    }, { threshold: 0.4 });
-    io.observe(chipsBox);
-  } else {
-    run();
-  }
-})();
-
-/* Reef growth — signature motion #2: the species grows as you scroll through
-   the band. Crossfades sprout-2..6 by scroll progress. Reduced-motion pins
-   the final stage. */
-(function () {
-  "use strict";
-  var grow = document.getElementById("grow");
-  var stage = document.getElementById("grow-stage");
-  var track = document.getElementById("grow-track");
-  if (!grow || !stage) return;
-  var imgs = Array.prototype.slice.call(stage.querySelectorAll("img"));
-  var ticks = track ? Array.prototype.slice.call(track.querySelectorAll("i")) : [];
-  var last = imgs.length - 1;
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    imgs.forEach(function (im, i) { im.classList.toggle("on", i === last); });
-    return;
-  }
-
-  var current = -1;
-  function setStage(idx) {
-    if (idx === current) return;
-    current = idx;
-    imgs.forEach(function (im, i) { im.classList.toggle("on", i === idx); });
-    ticks.forEach(function (t, i) { t.classList.toggle("on", i <= idx); });
-  }
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var r = grow.getBoundingClientRect();
-    var vh = window.innerHeight;
-    /* progress across the scrollable span of the band (0 at entry, 1 near exit) */
-    var span = r.height - vh;
-    if (span <= 0) span = r.height;
-    var p = (-r.top) / span;
-    if (p < 0) p = 0; if (p > 1) p = 1;
-    setStage(Math.min(last, Math.round(p * last)));
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
-  update();
-})();
-
-/* Dialogs: mobile nav sheet + screenshot lightbox + what's-new pop-up.
-   Focus is trapped by the native <dialog>; open/close animations are skipped
-   for reduced-motion users. The lightbox zooms FLIP-style from the clicked
-   thumbnail and lands back on it when closed. */
-(function () {
-  "use strict";
-  var lb = document.getElementById("lightbox");
-  var wn = document.getElementById("whatsnew");
-  var wnBtn = document.getElementById("wn-open");
-  var sheet = document.getElementById("navsheet");
-  var navBtn = document.getElementById("nav-toggle");
-  var hasDialog = lb && typeof lb.showModal === "function";
-  if (!hasDialog) {
-    if (wnBtn) wnBtn.hidden = true;
-    return;
-  }
-  document.documentElement.classList.add("lbx");
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  /* Scroll lock: freeze the page behind a dialog, compensating for any
-     scrollbar so nothing shifts. */
-  function lock() {
-    var gap = window.innerWidth - document.documentElement.clientWidth;
-    document.documentElement.classList.add("modal-open");
-    if (gap > 0) document.body.style.paddingRight = gap + "px";
-  }
-  function unlock() {
-    document.documentElement.classList.remove("modal-open");
-    document.body.style.paddingRight = "";
-  }
-
-  /* Play a dialog's closing animation, then really close it. */
-  function settle(dlg, ms, prep) {
-    if (dlg.classList.contains("closing")) return;
-    if (reduced.matches) { dlg.close(); return; }
-    dlg.classList.add("closing");
-    if (prep) prep();
-    window.setTimeout(function () {
-      dlg.classList.remove("closing");
-      dlg.close();
-    }, ms);
-  }
-
-  /* --- Mobile nav sheet --- */
-  if (sheet && navBtn) {
-    var closeSheet = function () { settle(sheet, 220); };
-    navBtn.addEventListener("click", function () { lock(); sheet.showModal(); });
-    sheet.addEventListener("close", unlock);
-    sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(); });
-    sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
-    sheet.querySelector(".nav-close").addEventListener("click", closeSheet);
-    sheet.querySelectorAll(".navsheet-links a").forEach(function (a) {
-      a.addEventListener("click", function () { closeSheet(); });
-    });
-  }
-
-  /* --- Lightbox --- */
-  var lbImg = document.getElementById("lb-img");
-  var lbCap = document.getElementById("lb-cap");
-  var lastThumb = null;
-
-  function transformTo(thumb) {
-    var a = thumb.getBoundingClientRect();
-    var b = lbImg.getBoundingClientRect();
-    if (!a.width || !b.width) return "";
-    return "translate(" +
-      (a.left + a.width / 2 - b.left - b.width / 2) + "px," +
-      (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" +
-      (a.width / b.width) + ")";
-  }
-
-  function openLightbox(btn) {
-    var img = btn.querySelector("img");
-    if (!img) return;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt || "";
-    var cap = btn.getAttribute("data-caption") || "";
-    lbCap.textContent = cap;
-    lbCap.hidden = !cap;
-    lastThumb = img;
-    lock();
-    lb.showModal();
-    if (reduced.matches) return;
-    var flip = function () {
-      var t = transformTo(lastThumb);
-      if (!t) return;
-      lbImg.style.transition = "none";
-      lbImg.style.transform = t;
-      void lbImg.offsetWidth; /* flush, then release into the transition */
-      lbImg.style.transition = "";
-      lbImg.style.transform = "";
-    };
-    if (lbImg.complete && lbImg.naturalWidth) flip();
-    else lbImg.addEventListener("load", flip, { once: true });
-  }
-
-  function closeLightbox() {
-    settle(lb, 330, function () {
-      if (lastThumb) lbImg.style.transform = transformTo(lastThumb);
-    });
-  }
-
-  lb.addEventListener("close", function () {
-    lbImg.style.transform = "";
-    unlock();
-  });
-  lb.addEventListener("cancel", function (e) { e.preventDefault(); closeLightbox(); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
-  lb.querySelector(".lb-close").addEventListener("click", closeLightbox);
-  document.querySelectorAll("button.shot").forEach(function (btn) {
-    btn.addEventListener("click", function () { openLightbox(btn); });
-  });
-
-  /* --- What's new --- */
-  if (wn && wnBtn && typeof wn.showModal === "function") {
-    var closeWhatsNew = function () { settle(wn, 230); };
-    wnBtn.addEventListener("click", function () { lock(); wn.showModal(); });
-    wn.addEventListener("close", unlock);
-    wn.addEventListener("cancel", function (e) { e.preventDefault(); closeWhatsNew(); });
-    wn.addEventListener("click", function (e) { if (e.target === wn) closeWhatsNew(); });
-    wn.querySelector(".wn-close").addEventListener("click", closeWhatsNew);
-  } else if (wnBtn) {
-    wnBtn.hidden = true;
-  }
-})();
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>

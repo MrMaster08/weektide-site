@@ -4,312 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Weektide</title>
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C120E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FAF9F3" media="(prefers-color-scheme: light)">
+<meta name="description" content="Everything Weektide does with data, in plain words. Your plans live on your device; sync is optional.">
+<link rel="canonical" href="https://weektide.com/privacy.html">
+<meta property="og:site_name" content="Weektide">
+<meta property="og:title" content="Privacy — Weektide">
+<meta property="og:description" content="Everything Weektide does with data, in plain words. Your plans live on your device; sync is optional.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weektide.com/privacy.html">
+<meta property="og:image" content="https://weektide.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F6F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06161F" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   WEEKTIDE — botanical premium, dark-first.
-   Tokens are copied verbatim from index.html so every page reads
-   as one system; the warm-cream light scheme overrides below.
-   ============================================================ */
-:root {
-  color-scheme: dark;
-  --paper: #0A0F0C;
-  --paper-2: #0C120E;
-  --ink: #EDF3EC;
-  --ink-2: #A7BDAF;
-  --ink-3: #7E9587;
-  --line: rgba(237, 243, 236, 0.11);
-  --line-2: rgba(237, 243, 236, 0.16);
-  --line-soft: rgba(237, 243, 236, 0.07);
-  --accent: #6FDDA1;
-  --accent-2: #86E9B4;
-  --accent-ink: #052A1D;
-  --accent-soft: rgba(111, 221, 161, 0.14);
-  --accent-line: rgba(111, 221, 161, 0.34);
-  --eyebrow: #4FC58A;
-  --grn: #2FA968;
-  --grn-deep: #17753F;
-  --grn-dark: #0B3D24;
-  --card: #10160F;
-  --card-2: #131B15;
-  --ring: rgba(237, 246, 239, 0.13);
-  --btn-bg: var(--accent);
-  --btn-ink: var(--accent-ink);
-  --btn-hover: var(--accent-2);
-  --amber: #E8B84B;
-  --nav-bg: rgba(10, 15, 12, 0.72);
-  --focus: var(--accent);
-  --sel-bg: rgba(111, 221, 161, 0.30);
-  --glow: rgba(66, 200, 130, 0.24);
-  --nav-shadow: 0 14px 40px -30px rgba(2, 24, 14, 0.7);
-  --btn-shadow: 0 1px 2px rgba(3, 20, 12, 0.4);
-  --btn-shadow-hover: 0 2px 6px rgba(3, 20, 12, 0.35), 0 18px 40px -16px rgba(66, 200, 130, 0.45);
-  --btn-shadow-active: 0 1px 2px rgba(3, 20, 12, 0.5);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --paper: #FAF9F3;
-    --paper-2: #F4F2E8;
-    --ink: #0F1F16;
-    --ink-2: #43584C;
-    --ink-3: #5B6C61;
-    --line: rgba(15, 31, 22, 0.12);
-    --line-2: rgba(15, 31, 22, 0.18);
-    --line-soft: rgba(15, 31, 22, 0.07);
-    --accent: #17753F;
-    --accent-2: #0B3D24;
-    --accent-ink: #FFFFFF;
-    --accent-soft: rgba(23, 117, 63, 0.10);
-    --accent-line: rgba(23, 117, 63, 0.30);
-    --eyebrow: #1C7A44;
-    --card: #FFFFFF;
-    --card-2: #FFFFFF;
-    --ring: rgba(15, 31, 22, 0.14);
-    --btn-bg: var(--accent);
-    --btn-ink: #FFFFFF;
-    --btn-hover: #0B3D24;
-    --nav-bg: rgba(250, 249, 243, 0.8);
-    --focus: #17753F;
-    --sel-bg: rgba(47, 169, 104, 0.24);
-    --glow: rgba(23, 117, 63, 0.14);
-    --nav-shadow: 0 12px 32px -26px rgba(11, 61, 36, 0.3);
-  }
-}
-
-/* ================= Base ================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.7;
-  font-size: 15px;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-/* Green-cast ambient wash on the dark canvas (behind everything). */
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 22% 0%, rgba(30, 110, 68, 0.16), transparent 60%),
-    radial-gradient(60% 44% at 88% 8%, rgba(24, 96, 60, 0.12), transparent 62%);
-}
-@media (prefers-color-scheme: light) {
-  body::before { background:
-    radial-gradient(70% 50% at 20% 0%, rgba(23, 117, 63, 0.05), transparent 60%),
-    radial-gradient(60% 40% at 90% 6%, rgba(232, 184, 75, 0.05), transparent 62%); }
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
-.navwrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--sel-bg); color: var(--ink); }
-::-moz-selection { background: var(--sel-bg); color: var(--ink); }
-
-.skip {
-  position: absolute; left: -9999px; top: 0; z-index: 200;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 10px 18px; border-radius: 0 0 10px 0;
-  font-weight: 600; text-decoration: none; font-size: 14px;
-}
-.skip:focus-visible { left: 0; }
-
-/* ================= Buttons ================= */
-.btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--btn-bg); color: var(--btn-ink);
-  padding: 14px 28px; border-radius: 999px;
-  font-size: 15px; font-weight: 600; text-decoration: none;
-  box-shadow: var(--btn-shadow);
-  transition: background 0.22s ease,
-              transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn:hover {
-  background: var(--btn-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--btn-shadow-hover);
-}
-.btn:active { transform: translateY(0); transition-duration: 0.1s; box-shadow: var(--btn-shadow-active); }
-.btn.sm { padding: 9px 19px; font-size: 14px; }
-
-/* ================= Nav ================= */
-.navbar {
-  position: sticky; top: 0; z-index: 90;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-.navbar.scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: var(--nav-shadow);
-}
-.navbar nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
-.brand span { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links .btn { margin-left: 10px; }
-
-/* ================= Policy page ================= */
-main { position: relative; padding: clamp(48px, 7vw, 72px) 0 clamp(84px, 10vw, 128px); }
-main::before {
-  content: ""; position: absolute; left: 50%; top: -180px; transform: translateX(-50%);
-  width: min(960px, 120%); height: 520px; z-index: -1; pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 42%, var(--glow), transparent 70%);
-  filter: blur(24px);
-}
-.back {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 14px; font-weight: 600; color: var(--ink-2);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-h1 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(38px, 6vw, 56px); line-height: 1.04;
-  letter-spacing: -0.03em; font-weight: 600; text-wrap: balance;
-  margin: 22px 0 8px;
-}
-h2 {
-  font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto;
-  font-size: clamp(21px, 2.8vw, 25px); line-height: 1.2;
-  letter-spacing: -0.015em; font-weight: 600; text-wrap: balance;
-  margin: 38px 0 8px;
-}
-p, li { font-size: 15px; color: var(--ink-2); }
-p strong, li strong { color: var(--ink); font-weight: 600; }
-ul { padding-left: 22px; margin-top: 6px; }
-main a:not(.back) { color: var(--accent); font-weight: 600; }
-.updated { font-size: 13px; color: var(--ink-3); margin-bottom: 26px; }
-
-/* ================= Reduced motion & responsive ================= */
-@media (prefers-reduced-motion: reduce) {
-  .btn, .navbar { transition: none; }
-  .btn:hover { transform: none; }
-}
-@media (max-width: 640px) {
-  .wrap, .navwrap { padding: 0 20px; }
-}
-</style>
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className = "js";</script>
 </head>
-<body>
-
+<body class="plain">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="navbar" id="navbar">
-  <div class="navwrap">
+<header class="site-head">
+  <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="Weektide app icon"><span>Weektide</span></a>
+      <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
       <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#reef">The Reef</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="building-next.html">What&rsquo;s next</a>
+        <a href="index.html#faq">FAQ</a>
         <a class="btn sm" href="Weektide.dmg" download>Download</a>
       </div>
+      <button class="nav-toggle" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg>
+      </button>
     </nav>
   </div>
-</div>
+</header>
 
 <main id="main">
+<header class="page-head">
   <div class="wrap">
-  <a class="back" href="index.html">← Weektide</a>
-  <h1>Privacy policy</h1>
-  <p class="updated">Last updated 2 July 2026</p>
-
-  <p>Weektide is built to keep your plans yours. This page describes everything the
-  app does with data. It's short because there isn't much to tell.</p>
-
-  <h2>Your data lives on your device</h2>
-  <p>Tasks, lists, habits, focus sessions and settings are stored locally on your
-  Mac or iPhone. Weektide has no advertising, no tracking code, and never sells
-  data. The only thing the app reports home is an anonymous install counter: a
-  random install identifier with the platform, app version, OS version and
-  device model, plus a count of how many times the app has launched, so we know
-  how many devices run Weektide. It never includes your name, email, tasks, or
-  anything you write, and it is never joined to your account. Your content
-  never leaves your device unless you turn on sync.</p>
-
-  <h2>If you create a sync account</h2>
-  <p>Cloud sync is optional. When you create an account, the following is stored
-  on the sync server so your devices (and, if you choose, the people you share with) can stay
-  in sync:</p>
-  <ul>
-    <li>Your email address and display name (to identify your account).</li>
-    <li>The content you sync: tasks, lists, habits, comments and related changes.</li>
-    <li>A securely hashed password, never the password itself.</li>
-  </ul>
-  <p>Sharing only ever includes items you explicitly mark as shared. You can
-  disconnect anyone you share with at any time. You can also delete your
-  account, from Settings → Sync on your Mac or Settings → Account on your
-  iPhone, which immediately removes your account and everything it stores on
-  the sync server. Anything stored on your devices stays there until you delete
-  it on the device.</p>
-
-  <h2>Calendars</h2>
-  <p>Apple Calendar events are read directly on your device and never leave it.
-  Weektide only reads the calendars you choose to display, and your calendar
-  events are never uploaded to the sync server.</p>
-
-  <h2>Purchases</h2>
-  <p>Weektide Plus subscriptions are processed entirely by Apple. Weektide never sees
-  your payment details.</p>
-
-  <h2>Notifications</h2>
-  <p>Reminders and focus-session alerts are scheduled locally on your device.</p>
-
-  <h2>Deleting your data</h2>
-  <p>Settings → Data → Delete All Data erases everything stored by the app on
-  that device, including preferences. Deleting a sync account removes your data
-  from the server.</p>
-
-  <h2>Contact</h2>
-  <p>Questions? Reach out via the <a href="https://github.com/MrMaster08/weektide-site/issues">Weektide support page</a>.</p>
+    <a class="back" href="./"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7H3m0 0 3.5-3.5M3 7l3.5 3.5"/></svg>Weektide</a>
+    <p class="kicker">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated 2 July 2026</p>
   </div>
+</header>
+
+<div class="article">
+  <div class="wrap">
+    <div class="prose">
+      <p>Weektide is built to keep your plans yours. This page describes everything the
+      app does with data. It's short because there isn't much to tell.</p>
+
+      <h2>Your data lives on your device</h2>
+      <p>Tasks, lists, habits, focus sessions and settings are stored locally on your
+      Mac or iPhone. Weektide has no advertising, no tracking code, and never sells
+      data. The only thing the app reports home is an anonymous install counter: a
+      random install identifier with the platform, app version, OS version and
+      device model, plus a count of how many times the app has launched, so we know
+      how many devices run Weektide. It never includes your name, email, tasks, or
+      anything you write, and it is never joined to your account. Your content
+      never leaves your device unless you turn on sync.</p>
+
+      <h2>If you create a sync account</h2>
+      <p>Cloud sync is optional. When you create an account, the following is stored
+      on the sync server so your devices (and, if you choose, the people you share with) can stay
+      in sync:</p>
+      <ul>
+        <li>Your email address and display name (to identify your account).</li>
+        <li>The content you sync: tasks, lists, habits, comments and related changes.</li>
+        <li>A securely hashed password, never the password itself.</li>
+      </ul>
+      <p>Sharing only ever includes items you explicitly mark as shared. You can
+      disconnect anyone you share with at any time. You can also delete your
+      account, from Settings → Sync on your Mac or Settings → Account on your
+      iPhone, which immediately removes your account and everything it stores on
+      the sync server. Anything stored on your devices stays there until you delete
+      it on the device.</p>
+
+      <h2>Calendars</h2>
+      <p>Apple Calendar events are read directly on your device and never leave it.
+      Weektide only reads the calendars you choose to display, and your calendar
+      events are never uploaded to the sync server.</p>
+
+      <h2>Purchases</h2>
+      <p>Weektide Plus subscriptions are processed entirely by Apple. Weektide never sees
+      your payment details.</p>
+
+      <h2>Notifications</h2>
+      <p>Reminders and focus-session alerts are scheduled locally on your device.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Settings → Data → Delete All Data erases everything stored by the app on
+      that device, including preferences. Deleting a sync account removes your data
+      from the server.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Reach out via the <a href="https://github.com/MrMaster08/weektide-site/issues">Weektide support page</a>.</p>
+    </div>
+  </div>
+</div>
 </main>
 
-<script>
-(function () {
-  "use strict";
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Weektide, home"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="shared-life-planner.html">What is a shared life planner?</a>
+      <a href="building-next.html">Building next</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#support">Support</a>
+    </nav>
+    <p class="foot-note">© 2026 Weektide · Built in Perth</p>
+  </div>
+</footer>
 
-  /* Sticky nav: hairline appears once the page scrolls — same as the homepage. */
-  var bar = document.getElementById("navbar");
-  var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-})();
+<!-- Mobile menu -->
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <a class="brand" href="./"><img src="assets/icon-192.png" width="34" height="34" alt=""><span>Weektide</span></a>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+      </button>
+    </div>
+    <div class="sheet-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#reef">The Reef</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="building-next.html">What&rsquo;s next</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn" href="Weektide.dmg" download>Download for Mac, free</a>
+    </div>
+  </div>
+</dialog>
 
-/* Anonymous download counter — same fire-and-forget ping as the homepage. */
-(function () {
-  "use strict";
-  var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-  document.querySelectorAll('a[href$="Weektide.dmg"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        fetch(API_URL + "/api/telemetry/download", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "dmg" })
-        }).catch(function () {});
-      } catch (e) { /* never block the download */ }
-    });
-  });
-})();
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>
