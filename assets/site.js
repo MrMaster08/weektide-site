@@ -1,4 +1,4 @@
-/* Weektide — site script. No dependencies, no tracking.
+/* Weektide — site script. No dependencies, no tracking, no network requests.
    Every block is optional: it looks for its element and leaves quietly if
    the page doesn't have one. */
 (function () {
@@ -54,109 +54,54 @@
     window.addEventListener("beforeprint", function () { targets.forEach(show); });
   })();
 
-  /* ---------- Anonymous download counter ----------
-     A fire-and-forget ping when the DMG link is clicked. The endpoint stores
-     a timestamped row and nothing else. It can never block the download. */
-  (function () {
-    var API_URL = "https://weektide-api-7a9482.azurewebsites.net";
-    $$('a[href$="Weektide.dmg"]').forEach(function (link) {
-      link.addEventListener("click", function () {
-        try {
-          fetch(API_URL + "/api/telemetry/download", {
-            method: "POST",
-            keepalive: true,
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ kind: "dmg" })
-          }).catch(function () {});
-        } catch (e) { /* ignore */ }
-      });
-    });
-  })();
-
   /* ---------- Hero roster: three weeks, no two alike ----------
-     Blocks are [start, end, label] in 24-hour decimals. The "both free"
-     window is computed from the blocks, never hand-placed. */
+     Blocks are [start, end, label] in 24-hour decimals. "you" are your own
+     blocks, "them" is the other person's Busy time, "shared" is a plan on
+     the shared calendar. */
   (function () {
     var root = $("#roster");
     if (!root) { return; }
 
-    var DAY_START = 6, DAY_END = 24;        // the visible axis
-    var WAKE_FROM = 7, WAKE_TO = 22;        // where "free" is worth counting
-    var MIN_FREE = 5;                       // hours
-    var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var DAY_START = 6, DAY_END = 24;
 
     var WEEKS = [
       { you: [[[7, 15.5, "Placement"]], [[7, 15.5, "Placement"]], [[10, 12, "Lecture"], [14, 17, "Lab"]], [[7, 15.5, "Placement"]], [[21, 24, "Night"]], [], [[12, 20, "Shift"]]],
-        them: [[[9, 17, "Work"]], [[13, 21, "Late"]], [[13, 21, "Late"]], [], [[9, 17, "Work"]], [[7, 15, "Early"]], []] },
+        them: [[9, 17], [13, 21], [13, 21], null, [9, 17], [7, 15], null],
+        shared: [[18.5, 21, "Dinner"], null, null, [17, 19.5, "Groceries"], null, [16, 22, "Cabin trip"], [8.5, 11, "Brunch"]] },
       { you: [[], [[14, 22, "Late shift"]], [[14, 22, "Late shift"]], [[9, 12, "Exam"]], [[7, 15.5, "Placement"]], [[7, 15, "Shift"]], []],
-        them: [[[9, 17, "Work"]], [[7, 15, "Early"]], [[7, 15, "Early"]], [], [[13, 21, "Late"]], [[12, 20, "Work"]], []] },
+        them: [[9, 17], [7, 15], [7, 15], null, [13, 21], [12, 20], null],
+        shared: [[18, 20, "Gym"], null, null, [12.5, 15, "Lunch"], null, null, [9, 16, "Beach day"]] },
       { you: [[[21, 24, "Night"]], [[21, 24, "Night"]], [[13, 15, "Lecture"]], [[7, 15.5, "Placement"]], [[7, 15.5, "Placement"]], [], [[12, 20, "Shift"]]],
-        them: [[[9, 17, "Work"]], [[9, 17, "Work"]], [[13, 21, "Late"]], [[7, 15, "Early"]], [], [[9, 13, "Work"]], [[9, 17, "Work"]]] }
+        them: [[9, 17], [9, 17], [13, 21], [7, 15], null, [9, 13], [9, 17]],
+        shared: [null, null, null, [18.5, 21, "Dinner"], [17, 19.5, "Groceries"], [19, 22, "Movie"], null] }
     ];
 
-    var pct = function (t) { return ((t - DAY_START) / (DAY_END - DAY_START) * 100).toFixed(2) + "%"; };
-    var clock = function (t) {
-      var h = Math.floor(t), m = Math.round((t - h) * 60);
-      var suffix = h >= 12 && h < 24 ? "pm" : "am";
-      var h12 = h % 12 === 0 ? 12 : h % 12;
-      return h12 + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + suffix;
-    };
-
-    /* Longest stretch inside waking hours that neither person has blocked. */
-    var freeWindow = function (a, b) {
-      var blocks = a.concat(b).map(function (x) { return [x[0], x[1]]; })
-        .sort(function (p, q) { return p[0] - q[0]; });
-      var best = null, cursor = WAKE_FROM;
-      var consider = function (from, to) {
-        from = Math.max(from, WAKE_FROM); to = Math.min(to, WAKE_TO);
-        if (to - from >= MIN_FREE && (!best || to - from > best[1] - best[0])) { best = [from, to]; }
-      };
-      blocks.forEach(function (blk) {
-        consider(cursor, blk[0]);
-        cursor = Math.max(cursor, blk[1]);
-      });
-      consider(cursor, WAKE_TO);
-      return best;
-    };
-
-    var place = function (el, from, to) {
-      el.style.setProperty("--l", pct(from));
-      el.style.setProperty("--w", (parseFloat(pct(to)) - parseFloat(pct(from))).toFixed(2) + "%");
+    var pct = function (t) { return (t - DAY_START) / (DAY_END - DAY_START) * 100; };
+    var place = function (el, blk) {
+      if (!blk) { el.classList.add("off"); el.style.setProperty("--w", "0%"); return false; }
+      el.style.setProperty("--l", pct(blk[0]).toFixed(2) + "%");
+      el.style.setProperty("--w", (pct(blk[1]) - pct(blk[0])).toFixed(2) + "%");
       el.classList.remove("off");
+      return true;
     };
 
     var rows = $$(".rrow", root);
     var tabs = $$(".roster-tabs button", root);
-    var summary = $("#roster-summary", root);
     var current = 0;
 
     var render = function (index) {
       var week = WEEKS[index];
-      var windows = [];
       rows.forEach(function (row, d) {
-        var free = $(".free", row);
-        var you = $$(".bar.you", row);
-        var them = $$(".bar.them", row);
-        [[you, week.you[d]], [them, week.them[d]]].forEach(function (pair) {
-          pair[0].forEach(function (el, i) {
-            var blk = pair[1][i];
-            if (!blk) { el.classList.add("off"); el.style.setProperty("--w", "0%"); return; }
-            place(el, blk[0], blk[1]);
-            el.textContent = blk[2];
-          });
+        $$(".bar.you", row).forEach(function (el, i) {
+          var blk = week.you[d][i];
+          if (place(el, blk)) { el.textContent = blk[2]; }
         });
-        var win = freeWindow(week.you[d], week.them[d]);
-        if (win) { place(free, win[0], win[1]); windows.push({ day: d, from: win[0], to: win[1] }); }
-        else { free.classList.add("off"); }
+        var busy = $(".bar.them", row);
+        if (place(busy, week.them[d])) { busy.textContent = "Busy"; }
+        var shared = $(".shared", row);
+        if (place(shared, week.shared[d])) { $("span", shared).textContent = week.shared[d][2]; }
       });
       tabs.forEach(function (tab, i) { tab.setAttribute("aria-pressed", i === index ? "true" : "false"); });
-      if (summary) {
-        var longest = windows.slice().sort(function (p, q) { return (q.to - q.from) - (p.to - p.from); })[0];
-        summary.innerHTML = longest
-          ? "<strong>Both free " + windows.length + " time" + (windows.length === 1 ? "" : "s") + ".</strong> Longest: "
-            + DAYS[longest.day] + ", " + clock(longest.from) + " to " + clock(longest.to) + "."
-          : "<strong>No long stretch together this week.</strong>";
-      }
       current = index;
     };
 
