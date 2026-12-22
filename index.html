@@ -19,12 +19,11 @@
 <meta name="twitter:description" content="The shared life planner for schedules that never sit still. Tasks, calendar, habits and focus on Mac and iPhone. Coming to the App Store. Free, no account needed.">
 <meta name="twitter:image" content="https://weektide.com/assets/og.png">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F6F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#06161F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111C22" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.className = "js";</script>
 <script type="application/ld+json">
@@ -113,7 +112,7 @@
       </div>
       <figcaption class="roster-foot">
         <span>See each other&rsquo;s <strong>shared plans and Busy times</strong> before you promise anything new.</span>
-        <span class="mono">Three weeks. No two alike.</span>
+        <span class="fine">Three weeks. No two alike.</span>
       </figcaption>
     </figure>
   </div>
@@ -129,10 +128,10 @@
 <section class="scenarios" aria-label="Made for weeks like these">
   <div class="wrap">
     <ul>
-      <li class="rv"><span>01</span>When the roster drops on a Thursday</li>
-      <li class="rv" style="--d:.06s"><span>02</span>Placement weeks and exam weeks</li>
-      <li class="rv" style="--d:.12s"><span>03</span>Knowing when you&rsquo;re both free</li>
-      <li class="rv" style="--d:.18s"><span>04</span>Groceries, bills, and whose turn the bins are</li>
+      <li><span>01</span>When the roster drops on a Thursday</li>
+      <li><span>02</span>Placement weeks and exam weeks</li>
+      <li><span>03</span>Knowing when you&rsquo;re both free</li>
+      <li><span>04</span>Groceries, bills, and whose turn the bins are</li>
     </ul>
   </div>
 </section>
@@ -140,7 +139,7 @@
 <!-- ================= Showcase ================= -->
 <section class="showcase" id="showcase" aria-label="Weektide on Mac and iPhone">
   <div class="wrap">
-    <div class="showcase-panel rv">
+    <div class="showcase-panel">
       <div class="showcase-bar">
         <div class="seg" role="tablist" aria-label="Screens">
           <button type="button" role="tab" aria-selected="true" aria-controls="showcase-stage" data-caption="Today on Mac and iPhone. Every task with its time, tags and priority.">Today</button>
@@ -173,7 +172,7 @@
 <!-- ================= Features ================= -->
 <section id="features" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <p class="kicker">Everything in its place</p>
       <h2>The calendar shows your week. Weektide plans it.</h2>
       <p class="lede">Tasks, events, habits and focus on one grid, so a week that never
@@ -184,18 +183,18 @@
 
       <!-- 01 Quick add -->
       <article class="feature">
-        <div class="feature-copy rv">
+        <div class="feature-copy">
           <p class="num">01 <span aria-hidden="true">/</span> Capture</p>
           <h3>Add in a sentence.</h3>
           <p>Type it like you&rsquo;d say it. Weektide files the date, time, tag, priority and
           repeat rule before you finish the sentence.</p>
           <ul class="points">
             <li><strong>Plain words for time.</strong> Tomorrow, next Friday, in 3 days, 5pm, noon.</li>
-            <li><strong>Symbols for the rest.</strong> <span class="mono">#tag</span>, <span class="mono">@list</span>, <span class="mono">!high</span>, <span class="mono">for 45m</span>, <span class="mono">every month</span>.</li>
+            <li><strong>Symbols for the rest.</strong> <code>#tag</code> <code>@list</code> <code>!high</code> <code>for 45m</code> <code>every month</code></li>
             <li><strong>&#8984;N on Mac.</strong> Quick add lives in the menu bar too.</li>
           </ul>
         </div>
-        <div class="feature-media rv" style="--d:.08s">
+        <div class="feature-media">
           <div class="qa">
             <div class="qa-label"><span>Try it here</span><span class="qa-live">Parses as you type</span></div>
             <label class="qa-field">
@@ -227,7 +226,7 @@
 
       <!-- 02 Calendar -->
       <article class="feature flip" id="calendar">
-        <div class="feature-copy rv">
+        <div class="feature-copy">
           <p class="num">02 <span aria-hidden="true">/</span> Plan</p>
           <h3>Tasks and calendar, one grid.</h3>
           <p>Your to-dos sit on the same month as your events, so you see what the week
@@ -238,7 +237,7 @@
             <li><strong>Apple Calendar built in</strong>, on the same grid once you connect it.</li>
           </ul>
         </div>
-        <div class="feature-media rv" style="--d:.08s">
+        <div class="feature-media">
           <button class="shot" type="button" data-full="assets/img/mac-calendar-2560.webp" data-caption="Tasks and calendar on one grid" aria-label="Enlarge screenshot: the calendar in month view">
             <img src="assets/img/mac-calendar-1440.webp" width="1440" height="900" loading="lazy" alt="Weektide's calendar on Mac showing July in month view, with tasks and events sitting together on one grid.">
           </button>
@@ -247,7 +246,7 @@
 
       <!-- 03 Sharing -->
       <article class="feature" id="sharing">
-        <div class="feature-copy rv">
+        <div class="feature-copy">
           <p class="num">03 <span aria-hidden="true">/</span> Share</p>
           <h3>Share it with the person you plan with.</h3>
           <p>Connect with the people you plan with, each by their own invitation.
@@ -259,7 +258,7 @@
             <li><strong>An activity feed</strong> of what changed, so nobody has to ask twice.</li>
           </ul>
         </div>
-        <div class="feature-media rv" style="--d:.08s">
+        <div class="feature-media">
           <div class="cards two">
             <div class="card">
               <div class="card-head">
@@ -290,7 +289,7 @@
 
       <!-- 04 For days that fall apart -->
       <div class="fallapart" id="new">
-        <div class="fallapart-head rv">
+        <div class="fallapart-head">
           <div>
             <p class="num">04 <span aria-hidden="true">/</span> Recover <span class="tag">New</span></p>
             <h3>For days that fall apart.</h3>
@@ -299,7 +298,7 @@
           kind. Sharing and &ldquo;Show as Busy&rdquo; need Weektide Plus. The rest is free.</p>
         </div>
         <div class="cards four">
-          <div class="card rv">
+          <div class="card">
             <h4>Didn&rsquo;t go to plan?</h4>
             <p>One calm review of everything hanging over today: move it, shorten it, hand it over, or drop it.</p>
             <div class="viz" aria-hidden="true">
@@ -307,7 +306,7 @@
               <div class="mini"><span class="check"></span><span class="grow">Water the plants</span><span class="pill quiet">Let go</span></div>
             </div>
           </div>
-          <div class="card rv" style="--d:.06s">
+          <div class="card">
             <h4>Add from text</h4>
             <p>Paste an email, a roster or an announcement. Only what you approve is added, all on your device.</p>
             <div class="viz" aria-hidden="true">
@@ -317,21 +316,21 @@
               <div class="mini"><span class="check done"></span><span class="grow">Uniform fitting</span><span class="time">Wed</span></div>
             </div>
           </div>
-          <div class="card rv" style="--d:.12s">
+          <div class="card">
             <h4>A day that shows its load</h4>
             <p>The day view shows how full a day is, before you put more on it.</p>
             <div class="viz" aria-hidden="true">
-              <div class="dayload full"><div><span>Wednesday</span><span class="pill coral">6h 30m planned</span></div><i style="--h:86%"></i></div>
+              <div class="dayload full"><div><span>Wednesday</span><span class="pill clay">6h 30m planned</span></div><i style="--h:86%"></i></div>
               <div class="dayload"><div><span>Thursday</span><span class="pill">1h planned</span></div><i style="--h:14%"></i></div>
             </div>
           </div>
-          <div class="card rv" style="--d:.18s">
+          <div class="card">
             <h4>More than one person</h4>
             <p>Family, a housemate, whoever you plan with. Each connection is its own invitation.</p>
             <div class="viz" aria-hidden="true">
               <div class="mini"><span class="avatars"><i>A</i></span><span class="grow">Alex</span><span class="pill">Connected</span></div>
               <div class="mini"><span class="avatars"><i>M</i></span><span class="grow">Mum</span><span class="pill">Connected</span></div>
-              <div class="mini"><span class="avatars"><i>J</i></span><span class="grow">Jo</span><span class="pill sun">Invited</span></div>
+              <div class="mini"><span class="avatars"><i>J</i></span><span class="grow">Jo</span><span class="pill sand">Invited</span></div>
             </div>
           </div>
         </div>
@@ -339,7 +338,7 @@
 
       <!-- 05–07 The steady parts -->
       <div class="trio">
-        <div class="card rv">
+        <div class="card">
           <h4>Habits that hold</h4>
           <p>Gentle streaks and a month you can see at a glance.</p>
           <div class="viz" aria-hidden="true">
@@ -350,7 +349,7 @@
             </div>
           </div>
         </div>
-        <div class="card rv" style="--d:.06s">
+        <div class="card">
           <h4>Lists that reach the calendar</h4>
           <p>Give a list item a date and it lands on the month, in the list&rsquo;s own colour.</p>
           <div class="viz" aria-hidden="true">
@@ -364,13 +363,13 @@
             </div>
           </div>
         </div>
-        <div class="card rv" style="--d:.12s">
+        <div class="card">
           <h4>Yours, offline</h4>
           <p>Your data lives on your device. Sync is optional, and off until you say so.</p>
           <div class="viz" aria-hidden="true">
             <div class="device-row">
               <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="26" height="17" rx="2.5"/><path d="M12 28h10M17 23v5"/><path d="m13 14.5 3 3 5.5-6"/></svg>
-              <p class="mono">No account needed.<br>No ads. No tracking code.</p>
+              <p class="fine">No account needed.<br>No ads. No tracking code.</p>
             </div>
           </div>
         </div>
@@ -382,19 +381,11 @@
 
 <!-- ================= The Reef ================= -->
 <svg class="waterline" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 80L0 48.5L20 49.1L40 48.2L60 46.3L80 43.9L100 41.8L120 40.2L140 39.5L160 39.6L180 40.1L200 40.6L220 40.5L240 39.4L260 36.9L280 33.2L300 28.5L320 23.5L340 18.8L360 15.2L380 13.3L400 13.5L420 15.8L440 19.9L460 25.2L480 30.9L500 36.3L520 40.7L540 43.7L560 45.1L580 45.1L600 44.2L620 42.8L640 41.6L660 41L680 41.2L700 42.2L720 43.5L740 44.7L760 45.2L780 44.6L800 42.4L820 38.6L840 33.7L860 28L880 22.4L900 17.6L920 14.4L940 13.2L960 14L980 16.8L1000 21.1L1020 26L1040 31L1060 35.2L1080 38.3L1100 40.1L1120 40.7L1140 40.4L1160 39.8L1180 39.5L1200 39.8L1220 40.9L1240 42.8L1260 45.1L1280 47.3L1300 48.8L1320 49L1340 47.6L1360 44.3L1380 39.5L1400 33.7L1420 27.5L1440 21.9L1440 80Z"/></svg>
-<section class="sea reef" id="reef">
+<section class="deep reef" id="reef">
   <span id="grove"></span>
-  <div class="bubbles" aria-hidden="true">
-    <i style="--x:7%;--s:9px;--t:15s;--dl:0s"></i>
-    <i style="--x:19%;--s:5px;--t:19s;--dl:4s"></i>
-    <i style="--x:44%;--s:7px;--t:17s;--dl:8s"></i>
-    <i style="--x:63%;--s:11px;--t:21s;--dl:2s"></i>
-    <i style="--x:81%;--s:6px;--t:16s;--dl:10s"></i>
-    <i style="--x:93%;--s:8px;--t:20s;--dl:6s"></i>
-  </div>
   <div class="wrap">
     <div class="reef-top">
-      <div class="rv">
+      <div>
         <p class="kicker">The Reef</p>
         <h2>Focus, grown on a reef.</h2>
         <p class="lede">Start a focus session and a reef species begins to grow. Finish the session
@@ -406,7 +397,7 @@
           <li><span>03</span><span><strong>Finished minutes</strong> become points.</span></li>
         </ul>
       </div>
-      <div class="timer rv" id="timer" style="--d:.1s" role="img" aria-label="Illustration: a 25-minute focus timer. As it counts down, a Sea Sprout grows through five stages.">
+      <div class="timer" id="timer" role="img" aria-label="Illustration: a 25-minute focus timer. As it counts down, a Sea Sprout grows through five stages.">
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle class="ring-bg" cx="50" cy="50" r="47"/>
           <circle class="ring" cx="50" cy="50" r="47" pathLength="295.31"/>
@@ -425,7 +416,7 @@
       </div>
     </div>
 
-    <figure class="reef-shot rv">
+    <figure class="reef-shot">
       <button class="shot" type="button" data-full="assets/img/mac-grove-2560.webp" data-caption="A focus session on the Reef" aria-label="Enlarge screenshot: a focus session on the Reef">
         <img src="assets/img/mac-grove-1440.webp" width="1440" height="900" loading="lazy" alt="The Reef on Mac: a dark focus screen with a session timer counting down and a Sea Sprout growing in the middle of the ring.">
       </button>
@@ -433,37 +424,37 @@
     </figure>
 
     <div class="descent">
-      <div class="descent-head rv">
+      <div class="descent-head">
         <h3>28 species.<br>Five tiers down.</h3>
         <p>The rarer the species, the deeper the water it comes from.
         <strong>Focus to earn points,</strong> then spend them on the species you want next.</p>
       </div>
       <ol class="tiers">
-        <li class="tier rv" style="--i:0">
+        <li class="tier" style="--i:0">
           <span class="depth">Tier 1</span>
           <img src="assets/img/reef-daisy-6.webp" width="160" height="160" loading="lazy" alt="">
           <span class="name">Shallows</span>
           <span class="eg">6 species, like the Sea Anemone</span>
         </li>
-        <li class="tier rv" style="--i:1;--d:.06s">
+        <li class="tier" style="--i:1">
           <span class="depth">Tier 2</span>
           <img src="assets/img/reef-lavender-6.webp" width="160" height="160" loading="lazy" alt="">
           <span class="name">Seagrass</span>
           <span class="eg">7 species to find</span>
         </li>
-        <li class="tier rv" style="--i:2;--d:.12s">
+        <li class="tier" style="--i:2">
           <span class="depth">Tier 3</span>
           <img src="assets/img/reef-maple-6.webp" width="160" height="160" loading="lazy" alt="">
           <span class="name">Reef</span>
           <span class="eg">8 species, like the Red Gorgonian</span>
         </li>
-        <li class="tier rv" style="--i:3;--d:.18s">
+        <li class="tier" style="--i:3">
           <span class="depth">Tier 4</span>
           <img src="assets/img/reef-sakura-6.webp" width="160" height="160" loading="lazy" alt="">
           <span class="name">Deep Reef</span>
           <span class="eg">4 species to find</span>
         </li>
-        <li class="tier rv" style="--i:4;--d:.24s">
+        <li class="tier" style="--i:4">
           <span class="depth">Tier 5</span>
           <img src="assets/img/reef-lotus-6.webp" width="160" height="160" loading="lazy" alt="">
           <span class="name">Abyss</span>
@@ -473,12 +464,12 @@
     </div>
   </div>
 </section>
-<svg class="waterline up" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="color:var(--sea-5)"><path fill="currentColor" d="M0 0L0 36.1L20 36.2L40 37.7L60 40.7L80 45.1L100 50.4L120 56L140 61L160 64.8L180 66.8L200 66.6L220 64.4L240 60.5L260 55.6L280 50.3L300 45.5L320 41.7L340 39.2L360 38.1L380 38.1L400 38.8L420 39.5L440 39.8L460 39.4L480 38.1L500 36.3L520 34.2L540 32.5L560 31.9L580 32.7L600 35.2L620 39.4L640 44.8L660 50.8L680 56.7L700 61.5L720 64.8L740 66.1L760 65.3L780 62.7L800 58.9L820 54.5L840 50.3L860 46.8L880 44.4L900 43.2L920 42.9L940 43.1L960 43.2L980 42.9L1000 41.7L1020 39.5L1040 36.7L1060 33.5L1080 30.7L1100 28.9L1120 28.7L1140 30.3L1160 33.8L1180 38.9L1200 44.9L1220 51.1L1240 56.7L1260 61L1280 63.5L1300 64L1320 62.8L1340 60.2L1360 56.9L1380 53.6L1400 50.8L1420 48.9L1440 47.9L1440 0Z"/></svg>
+<svg class="waterline up" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0L0 36.1L20 36.2L40 37.7L60 40.7L80 45.1L100 50.4L120 56L140 61L160 64.8L180 66.8L200 66.6L220 64.4L240 60.5L260 55.6L280 50.3L300 45.5L320 41.7L340 39.2L360 38.1L380 38.1L400 38.8L420 39.5L440 39.8L460 39.4L480 38.1L500 36.3L520 34.2L540 32.5L560 31.9L580 32.7L600 35.2L620 39.4L640 44.8L660 50.8L680 56.7L700 61.5L720 64.8L740 66.1L760 65.3L780 62.7L800 58.9L820 54.5L840 50.3L860 46.8L880 44.4L900 43.2L920 42.9L940 43.1L960 43.2L980 42.9L1000 41.7L1020 39.5L1040 36.7L1060 33.5L1080 30.7L1100 28.9L1120 28.7L1140 30.3L1160 33.8L1180 38.9L1200 44.9L1220 51.1L1240 56.7L1260 61L1280 63.5L1300 64L1320 62.8L1340 60.2L1360 56.9L1380 53.6L1400 50.8L1420 48.9L1440 47.9L1440 0Z"/></svg>
 
 <!-- ================= iPhone ================= -->
 <section id="iphone" style="padding-bottom:0">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head center">
       <p class="kicker">In your pocket</p>
       <h2>The same Weektide, pocket-sized.</h2>
       <p class="lede">Tasks, calendar, habits and the Reef, built for iPhone.
@@ -487,37 +478,37 @@
     </div>
   </div>
   <div class="phones" tabindex="0" role="group" aria-label="iPhone screenshots, scroll sideways for more">
-    <figure class="phone rv">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-tasks-1206.webp" data-caption="Today, at a glance" aria-label="Enlarge screenshot: today's tasks on iPhone">
         <img src="assets/img/iphone-tasks-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's Today list on iPhone, with times, tags and shared tasks.">
       </button>
       <figcaption>Today, at a glance</figcaption>
     </figure>
-    <figure class="phone rv" style="--d:.05s">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-calendar-560.webp" data-caption="Month on top, the day underneath" aria-label="Enlarge screenshot: the month calendar on iPhone">
         <img src="assets/img/iphone-calendar-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's calendar on iPhone: July in month view above an agenda of the selected day.">
       </button>
       <figcaption>Month on top, the day underneath</figcaption>
     </figure>
-    <figure class="phone rv" style="--d:.1s">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-year-560.webp" data-caption="Pinch from year to day" aria-label="Enlarge screenshot: the year calendar on iPhone">
         <img src="assets/img/iphone-year-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's calendar on iPhone zoomed out to a full year. Pinch to move between year, month, week and day.">
       </button>
       <figcaption>Pinch from year to day</figcaption>
     </figure>
-    <figure class="phone rv" style="--d:.15s">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-drawer-560.webp" data-caption="Every list, one swipe away" aria-label="Enlarge screenshot: the lists drawer on iPhone">
         <img src="assets/img/iphone-drawer-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's lists drawer on iPhone: smart lists, your lists, tags, and a personal or shared scope switch.">
       </button>
       <figcaption>Every list, one swipe away</figcaption>
     </figure>
-    <figure class="phone rv" style="--d:.2s">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-habits-560.webp" data-caption="Habits, a week at a time" aria-label="Enlarge screenshot: habits on iPhone">
         <img src="assets/img/iphone-habits-560.webp" width="560" height="1217" loading="lazy" alt="Weektide's habits on iPhone: today's progress, streaks, and a row of check-ins for each day of the week.">
       </button>
       <figcaption>Habits, a week at a time</figcaption>
     </figure>
-    <figure class="phone rv" style="--d:.25s">
+    <figure class="phone">
       <button class="bezel" type="button" data-full="assets/img/iphone-grove-1206.webp" data-caption="A reef to grow" aria-label="Enlarge screenshot: the focus timer on iPhone">
         <img src="assets/img/iphone-grove-560.webp" width="560" height="1217" loading="lazy" alt="The Reef's focus timer on iPhone: 25 minutes on the dial, with a Brain Coral previewed inside the ring.">
       </button>
@@ -530,14 +521,14 @@
 <!-- ================= Pricing ================= -->
 <section id="pricing">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head center">
       <p class="kicker">Pricing</p>
       <h2>Free where it counts.</h2>
       <p class="lede">The free app is <strong>the complete core</strong>, and it stays free.
       Plus adds Weektide Cloud sync and sharing.</p>
     </div>
     <div class="plans">
-      <div class="plan rv">
+      <div class="plan">
         <div class="plan-top"><span class="plan-name">Free</span></div>
         <p class="price"><sup>$</sup>0</p>
         <p class="plan-sub">Forever, on Mac and iPhone</p>
@@ -553,7 +544,7 @@
         </ul>
         <span class="btn soon">Coming to the App Store</span>
       </div>
-      <div class="plan plus rv" style="--d:.08s">
+      <div class="plan plus">
         <div class="plan-top"><span class="plan-name">Weektide Plus</span><span class="tag">1-month free trial</span></div>
         <p class="price"><sup>US$</sup>1.99<small>/ month</small></p>
         <p class="plan-sub">Everything free for the first month</p>
@@ -568,8 +559,8 @@
         <span class="btn soon">Coming to the App Store</span>
       </div>
     </div>
-    <p class="plans-note rv">No ads, ever. Cancel anytime and your data stays on your device.</p>
-    <div class="promise rv">
+    <p class="plans-note">No ads, ever. Cancel anytime and your data stays on your device.</p>
+    <div class="promise">
       <p class="kicker">The pricing promise</p>
       <p>People who subscribe today keep this price for as long as they stay subscribed:
       <em>early supporters keep their price for life.</em> Nothing you pay for is ever taken
@@ -581,7 +572,7 @@
 <!-- ================= FAQ + Support ================= -->
 <section id="faq" style="padding-top:0">
   <div class="wrap faq-grid">
-    <div class="faq-side rv">
+    <div class="faq-side">
       <p class="kicker">Questions</p>
       <h2>The honest answers.</h2>
       <div class="support" id="support">
@@ -591,7 +582,7 @@
         subscription, account deletion, or anything else: all welcome.</p>
       </div>
     </div>
-    <div class="faq rv" style="--d:.08s">
+    <div class="faq">
       <details>
         <summary>Is Weektide really free?<i aria-hidden="true"></i></summary>
         <div class="ans">Yes. The free app is the whole core. You get unlimited tasks,
@@ -643,18 +634,18 @@
 
 <!-- ================= App Store ================= -->
 <svg class="waterline" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 80L0 48.5L20 49.1L40 48.2L60 46.3L80 43.9L100 41.8L120 40.2L140 39.5L160 39.6L180 40.1L200 40.6L220 40.5L240 39.4L260 36.9L280 33.2L300 28.5L320 23.5L340 18.8L360 15.2L380 13.3L400 13.5L420 15.8L440 19.9L460 25.2L480 30.9L500 36.3L520 40.7L540 43.7L560 45.1L580 45.1L600 44.2L620 42.8L640 41.6L660 41L680 41.2L700 42.2L720 43.5L740 44.7L760 45.2L780 44.6L800 42.4L820 38.6L840 33.7L860 28L880 22.4L900 17.6L920 14.4L940 13.2L960 14L980 16.8L1000 21.1L1020 26L1040 31L1060 35.2L1080 38.3L1100 40.1L1120 40.7L1140 40.4L1160 39.8L1180 39.5L1200 39.8L1220 40.9L1240 42.8L1260 45.1L1280 47.3L1300 48.8L1320 49L1340 47.6L1360 44.3L1380 39.5L1400 33.7L1420 27.5L1440 21.9L1440 80Z"/></svg>
-<section class="sea appstore" id="app-store">
+<section class="deep appstore" id="app-store">
   <span id="download"></span>
   <div class="wrap appstore-grid">
-    <div class="rv">
+    <div>
       <p class="kicker">App Store</p>
       <h2>Coming to your Mac and iPhone.</h2>
       <div class="appstore-cta">
         <span class="btn soon">Coming to the App Store</span>
-        <span class="mono">macOS 15 or later · iOS 18 or later</span>
+        <span class="fine">macOS 15 or later · iOS 18 or later</span>
       </div>
     </div>
-    <ol class="steps rv" style="--d:.1s">
+    <ol class="steps">
       <li><span aria-hidden="true">1</span>
         <span><strong>Open it and add a task.</strong> It&rsquo;s free, and you don&rsquo;t need an account.</span></li>
       <li><span aria-hidden="true">2</span>

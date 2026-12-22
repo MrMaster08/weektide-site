@@ -28,32 +28,6 @@
     });
   })();
 
-  /* ---------- Reveal on scroll ---------- */
-  (function () {
-    var targets = $$(".rv");
-    if (!targets.length) { return; }
-    var show = function (el) { el.classList.add("in"); };
-    if (reduceMotion || !("IntersectionObserver" in window)) { targets.forEach(show); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    targets.forEach(function (el) { io.observe(el); });
-    /* Safety net: nothing the viewport has reached may stay invisible
-       (print, restored scroll positions, anchor jumps). */
-    var rescue = function () {
-      var pending = 0;
-      targets.forEach(function (el) {
-        if (el.classList.contains("in")) { return; }
-        if (el.getBoundingClientRect().top < window.innerHeight) { show(el); } else { pending += 1; }
-      });
-      if (!pending) { window.clearInterval(timer); }
-    };
-    var timer = window.setInterval(rescue, 1000);
-    window.addEventListener("beforeprint", function () { targets.forEach(show); });
-  })();
-
   /* ---------- Hero roster: three weeks, no two alike ----------
      Blocks are [start, end, label] in 24-hour decimals. "you" are your own
      blocks, "them" is the other person's Busy time, "shared" is a plan on
@@ -334,7 +308,7 @@
     var title = $("#qa-title");
     var cells = { when: $("#qa-when"), repeat: $("#qa-repeat"), tags: $("#qa-tags"), list: $("#qa-list"), pri: $("#qa-pri"), dur: $("#qa-dur") };
     var PRIORITY = [null, ["Low", "p1"], ["Medium", "p2"], ["High", "p3"]];
-    var RING = ["", "var(--tide)", "var(--sun)", "var(--coral-bright)"];
+    var RING = ["", "var(--accent)", "var(--sand-mid)", "var(--clay-mid)"];
 
     var set = function (cell, html) {
       if (!cell) { return; }

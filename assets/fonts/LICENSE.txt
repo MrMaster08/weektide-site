@@ -1,15 +1,7 @@
-The fonts in this folder are open-source typefaces, self-hosted so the site
-makes no third-party font requests. Each is licensed under the SIL Open Font
+The font in this folder is an open-source typeface, self-hosted so the site
+makes no third-party font requests. It is licensed under the SIL Open Font
 License, Version 1.1 (https://openfontlicense.org).
 
-Bricolage Grotesque
-  Copyright 2022 The Bricolage Grotesque Project Authors
-  https://github.com/ateliertriay/bricolage
-
-Figtree
-  Copyright 2022 The Figtree Project Authors
-  https://github.com/erikdkennedy/figtree
-
-Geist Mono
-  Copyright 2024 The Geist Project Authors
-  https://github.com/vercel/geist-font
+Hanken Grotesk
+  Copyright 2021 The Hanken Grotesk Project Authors
+  https://github.com/marcologous/hanken-grotesk
