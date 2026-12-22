@@ -322,7 +322,7 @@
     var title = $("#qa-title");
     var cells = { when: $("#qa-when"), repeat: $("#qa-repeat"), tags: $("#qa-tags"), list: $("#qa-list"), pri: $("#qa-pri"), dur: $("#qa-dur") };
     var PRIORITY = [null, ["Low", "p1"], ["Medium", "p2"], ["High", "p3"]];
-    var RING = ["", "var(--accent)", "var(--sand-mid)", "var(--clay-mid)"];
+    var RING = ["", "var(--sky-deep)", "var(--butter-deep)", "var(--peach-deep)"];
 
     var set = function (cell, html) {
       if (!cell) { return; }
